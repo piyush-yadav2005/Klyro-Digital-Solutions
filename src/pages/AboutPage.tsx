@@ -6,6 +6,18 @@ import {
 } from '../data/klyroContent';
 import { EcosystemTopology } from '../components/EcosystemTopology';
 import { Tilt3DCard } from '../components/Tilt3DCard';
+import {
+  AuroraField,
+  ChartChip,
+  GlideGraph,
+  GridCurtain,
+  SpectrumRule,
+} from '../components/Ambient';
+import {
+  SPECTRUM_GRADIENT_LIGHT_TEXT,
+  SPECTRUM_GRADIENT_TEXT,
+  getTone,
+} from '../theme/tones';
 
 interface AboutPageProps {
   onNavigate: (path: string) => void;
@@ -15,14 +27,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   return (
     <div className="bg-[#F7F7F5] text-[#111113]">
       {/* Architectural Header Split */}
-      <section className="studio-alabaster-glow border-b border-[#E2E2DF] py-16 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden studio-alabaster-glow py-16 sm:py-24">
+        <AuroraField variant="hero" />
+        <GridCurtain variant="light" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
               About KLYRO · Belvo Ventures Group (BVG)
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111113] leading-tight text-balance">
-              Built inside Belvo Ventures Group to engineer connected hardware for tomorrow.
+              Built inside Belvo Ventures Group to engineer{' '}
+              <span className={SPECTRUM_GRADIENT_TEXT}>connected hardware</span> for tomorrow.
             </h1>
             <p className="text-base text-[#52525B] leading-relaxed">
               KLYRO is a hardware technology venture under{' '}
@@ -57,11 +72,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
         </div>
       </section>
+      <SpectrumRule />
 
       {/* Interactive Ecosystem Topology */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-24 space-y-8">
         <div className="space-y-2 max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
             01. Group & Platform Topology
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111113]">
@@ -74,32 +90,51 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
       {/* Brand Positioning Hierarchy inside Anodized Graphite Studio Stage */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
-        <div className="rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 space-y-8">
-          <div className="space-y-2 max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D97706]">
-              02. Brand Architecture
+        <div className="relative overflow-hidden rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 space-y-8">
+          <AuroraField variant="dark" />
+          <GridCurtain variant="dark" />
+          <GlideGraph tone="spectrum" variant="dark" className="opacity-45" />
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCD34D]">
+                02. Brand Architecture
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
+                Four distinct pillars under{' '}
+                <span className={SPECTRUM_GRADIENT_LIGHT_TEXT}>one hardware identity</span>.
+              </h2>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
-              Four distinct pillars under one hardware identity.
-            </h2>
+            <ChartChip
+              dark
+              label="Vertical Horizon"
+              value="4 + 6"
+              delta="Unified BVG"
+              tone="violet"
+              mode="bars"
+              data={[2, 4, 4, 6, 8, 10]}
+            />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {BRAND_PILLARS.map((pillar) => (
-              <Tilt3DCard
-                key={pillar.name}
-                className="rounded-2xl border border-[#27272A] bg-[#1C1C20] p-6 sm:p-7 hover:border-[#1D4ED8]"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-zinc-400">
-                    <span className="font-medium text-[#D97706]">{pillar.role}</span>
-                    <span className="font-mono">{pillar.parent}</span>
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {BRAND_PILLARS.map((pillar, idx) => {
+              const pTone = getTone(idx);
+              return (
+                <Tilt3DCard
+                  key={pillar.name}
+                  className="rounded-2xl border border-white/10 bg-[#1C1C20]/95 p-6 sm:p-7 hover:border-white/25"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs text-zinc-400">
+                      <span className={`font-medium ${pTone.darkInk}`}>{pillar.role}</span>
+                      <span className="font-mono">{pillar.parent}</span>
+                    </div>
+                    <h3 className="font-display text-xl font-bold text-white">{pillar.name}</h3>
+                    <p className="text-sm text-zinc-400 leading-relaxed">{pillar.description}</p>
                   </div>
-                  <h3 className="font-display text-xl font-bold text-white">{pillar.name}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{pillar.description}</p>
-                </div>
-              </Tilt3DCard>
-            ))}
+                </Tilt3DCard>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -107,7 +142,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       {/* Future Business Model */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-24 space-y-8">
         <div className="space-y-2 max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0369A1] font-medium">
             03. Commercial Architecture
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111113]">
@@ -116,22 +151,25 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {BUSINESS_MODELS.map((model, idx) => (
-            <Tilt3DCard
-              key={model.title}
-              className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 hover:border-[#1D4ED8]/50"
-            >
-              <div className="space-y-2">
-                <div className="font-mono text-xs text-[#1D4ED8] tabular-nums font-semibold">
-                  {String(idx + 1).padStart(2, '0')}.
+          {BUSINESS_MODELS.map((model, idx) => {
+            const mTone = getTone(idx);
+            return (
+              <Tilt3DCard
+                key={model.title}
+                className={`rounded-2xl border ${mTone.border} bg-[#FFFFFF] p-6 ${mTone.hoverBorder}`}
+              >
+                <div className="space-y-2">
+                  <div className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-xs tabular-nums font-semibold ${mTone.pastel}`}>
+                    {String(idx + 1).padStart(2, '0')}.
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-[#111113]">
+                    {model.title}
+                  </h3>
+                  <p className="text-sm text-[#52525B] leading-relaxed">{model.detail}</p>
                 </div>
-                <h3 className="font-display text-base font-semibold text-[#111113]">
-                  {model.title}
-                </h3>
-                <p className="text-sm text-[#52525B] leading-relaxed">{model.detail}</p>
-              </div>
-            </Tilt3DCard>
-          ))}
+              </Tilt3DCard>
+            );
+          })}
         </div>
       </section>
 

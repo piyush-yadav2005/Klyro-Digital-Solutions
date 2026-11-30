@@ -37,16 +37,41 @@
 .studio-alabaster-glow {
   background-color: #F7F7F5;
   background-image:
-    radial-gradient(ellipse 60% 50% at 75% 28%, rgba(29, 78, 216, 0.055) 0%, transparent 72%),
-    radial-gradient(ellipse 45% 40% at 15% 20%, rgba(17, 17, 19, 0.03) 0%, transparent 70%);
+    radial-gradient(ellipse 60% 50% at 75% 28%, rgba(109, 40, 217, 0.045) 0%, transparent 72%),
+    radial-gradient(ellipse 45% 40% at 15% 20%, rgba(2, 132, 199, 0.04) 0%, transparent 70%);
 }
 
 /* Precision Anodized Graphite Hardware Stage */
 .anodized-stage {
   background-color: #141416;
   background-image:
-    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(29, 78, 216, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 45% 40% at 85% 90%, rgba(217, 119, 6, 0.07) 0%, transparent 70%);
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(109, 40, 217, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 90%, rgba(217, 119, 6, 0.08) 0%, transparent 70%);
+}
+
+/* Six-Accent Spectrum Rule & Console Rail */
+.spectrum-rule {
+  background: linear-gradient(
+    90deg,
+    #6D28D9 0%,
+    #C026D3 20%,
+    #E11D48 40%,
+    #D97706 60%,
+    #059669 80%,
+    #0284C7 100%
+  );
+}
+
+.spectrum-rail {
+  background: linear-gradient(
+    180deg,
+    #6D28D9 0%,
+    #C026D3 20%,
+    #E11D48 40%,
+    #D97706 60%,
+    #059669 80%,
+    #0284C7 100%
+  );
 }
 
 /* Architectural CAD Blueprint Hairline Grid */
@@ -64,13 +89,117 @@
   background-size: 20px 20px;
 }
 
-@keyframes grid-drift {
+/* Transform/Opacity-Only Ambient Keyframes */
+@keyframes aurora-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(42px, -28px, 0) scale(1.09);
+    opacity: 0.94;
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-38px, 30px, 0) scale(0.95);
+    opacity: 0.9;
+  }
+}
+
+@keyframes aurora-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translate3d(26px, 24px, 0) scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes grid-curtain-pan {
   0% {
-    background-position: 0px 0px;
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    background-position: 0px 48px;
+    transform: translate3d(-40px, -40px, 0);
   }
+}
+
+@keyframes glide-trace-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes glide-bar-breathe {
+  0%, 100% {
+    transform: scaleY(0.84);
+    opacity: 0.52;
+  }
+  50% {
+    transform: scaleY(1.08);
+    opacity: 0.88;
+  }
+}
+
+@keyframes signal-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-aurora-a {
+  animation: aurora-drift-a 24s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-aurora-b {
+  animation: aurora-drift-b 29s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-aurora-c {
+  animation: aurora-drift-c 34s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-grid-curtain {
+  animation: grid-curtain-pan 26s linear infinite;
+}
+
+.animate-glide-trace {
+  animation: glide-trace-sweep 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-glide-bar {
+  transform-origin: bottom center;
+  animation: glide-bar-breathe 5.2s ease-in-out infinite;
+}
+
+.animate-signal-marquee {
+  animation: signal-marquee 34s linear infinite;
+}
+
+.signal-marquee-group:hover .animate-signal-marquee {
+  animation-play-state: paused;
 }
 
 .perspective-floor-grid-cad {
@@ -80,7 +209,6 @@
   background-size: 48px 48px;
   transform: perspective(760px) rotateX(64deg);
   transform-origin: center top;
-  animation: grid-drift 8s linear infinite;
 }
 
 .perspective-floor-grid-graphite {
@@ -90,16 +218,21 @@
   background-size: 48px 48px;
   transform: perspective(760px) rotateX(64deg);
   transform-origin: center top;
-  animation: grid-drift 8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .perspective-floor-grid-cad,
-  .perspective-floor-grid-graphite {
-    animation: none;
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-aurora-c,
+  .animate-grid-curtain,
+  .animate-glide-trace,
+  .animate-glide-bar,
+  .animate-signal-marquee {
+    animation: none !important;
+    transform: none !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

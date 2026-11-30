@@ -5,6 +5,14 @@ import { Nexus3DMockup } from '../components/Nexus3DMockup';
 import { NexusSimulator } from '../components/NexusSimulator';
 import { StatusIndicator } from '../components/StatusIndicator';
 import { Tilt3DCard } from '../components/Tilt3DCard';
+import {
+  AuroraField,
+  ChartChip,
+  GlideGraph,
+  GridCurtain,
+  SpectrumRule,
+} from '../components/Ambient';
+import { SPECTRUM_GRADIENT_LIGHT_TEXT, getTone } from '../theme/tones';
 
 interface NexusPageProps {
   nexusProduct?: Product;
@@ -80,60 +88,86 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
   }
 
   return (
-    <div className="bg-[#F7F7F5] text-[#111113] py-10 sm:py-16 space-y-24">
+    <div className="bg-[#F7F7F5] text-[#111113] space-y-20 pb-16">
       {/* Anodized Graphite Hardware Stage Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.14em] text-[#D97706]">
-              <span>Initial Flagship Product</span>
-              <StatusIndicator status="Coming Soon" showLaunchHint onDarkStage />
+      <div>
+        <section className="relative overflow-hidden bg-[#141416] anodized-stage text-white py-14 sm:py-20">
+          <AuroraField variant="dark" />
+          <GridCurtain variant="dark" />
+          <GlideGraph tone="sky" variant="dark" className="opacity-45" />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.14em] text-[#FCD34D]">
+                <span>Initial Flagship Product</span>
+                <StatusIndicator status="Coming Soon" showLaunchHint onDarkStage />
+              </div>
+
+              <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-tight">
+                <span className={SPECTRUM_GRADIENT_LIGHT_TEXT}>KLYRO NEXUS</span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+                A smart workplace and institutional management terminal engineered for the entrances of corporate offices, schools, colleges, and multi-branch establishments.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <ChartChip
+                  dark
+                  label="Decode Latency"
+                  value="142 ms"
+                  delta="Edge Core"
+                  tone="sky"
+                  mode="bars"
+                  data={[48, 44, 52, 60, 58, 72]}
+                />
+                <ChartChip
+                  dark
+                  label="Target Rollout"
+                  value="01 Jan 2027"
+                  delta="Pilot Open"
+                  tone="amber"
+                  data={[25, 38, 52, 64, 78, 92]}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#nexus-simulator"
+                  className="px-6 py-3.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+                >
+                  Try Interactive Terminal
+                </a>
+                <a
+                  href="#book-nexus-demo"
+                  className="px-6 py-3.5 rounded-xl bg-[#1C1C20] hover:bg-[#27272A] text-white text-sm font-medium border border-white/15 transition-colors whitespace-nowrap shrink-0"
+                >
+                  Book Early Demonstration
+                </a>
+              </div>
+
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+                <div>
+                  Target Launch:{' '}
+                  <span className="text-[#FCD34D] font-semibold font-mono">
+                    1 January 2027
+                  </span>
+                </div>
+                <div>
+                  Series:{' '}
+                  <span className="text-white font-medium">
+                    Entrance Hardware Platform
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white leading-tight">
-              KLYRO NEXUS
-            </h1>
-
-            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
-              A smart workplace and institutional management terminal engineered for the entrances of corporate offices, schools, colleges, and multi-branch establishments.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#nexus-simulator"
-                className="px-6 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
-              >
-                Try Interactive Terminal
-              </a>
-              <a
-                href="#book-nexus-demo"
-                className="px-6 py-3.5 rounded-xl bg-[#1C1C20] hover:bg-[#27272A] text-white text-sm font-medium border border-[#27272A] transition-colors whitespace-nowrap shrink-0"
-              >
-                Book Early Demonstration
-              </a>
-            </div>
-
-            <div className="pt-4 border-t border-[#27272A] flex flex-wrap items-center gap-6 text-xs text-zinc-400">
-              <div>
-                Target Launch:{' '}
-                <span className="text-[#F59E0B] font-semibold font-mono">
-                  1 January 2027
-                </span>
-              </div>
-              <div>
-                Series:{' '}
-                <span className="text-white font-medium">
-                  Entrance Hardware Platform
-                </span>
-              </div>
+            <div className="lg:col-span-6">
+              <Nexus3DMockup compact />
             </div>
           </div>
-
-          <div className="lg:col-span-6">
-            <Nexus3DMockup compact />
-          </div>
-        </div>
-      </section>
+        </section>
+        <SpectrumRule />
+      </div>
 
       {/* Interactive Product Demonstration Section */}
       <section id="nexus-simulator" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
@@ -158,7 +192,7 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
       {/* Proposed Capabilities Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="space-y-2 max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
             02. Proposed Capabilities
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111113]">
@@ -167,21 +201,24 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {capabilities.map((cap, idx) => (
-            <Tilt3DCard
-              key={cap}
-              className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-5 hover:border-[#1D4ED8]/50"
-            >
-              <div className="space-y-2">
-                <div className="font-mono text-xs text-[#1D4ED8] tabular-nums font-semibold">
-                  {String(idx + 1).padStart(2, '0')}.
+          {capabilities.map((cap, idx) => {
+            const cTone = getTone(idx);
+            return (
+              <Tilt3DCard
+                key={cap}
+                className={`rounded-2xl border ${cTone.border} bg-[#FFFFFF] p-5 ${cTone.hoverBorder}`}
+              >
+                <div className="space-y-2">
+                  <div className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-xs tabular-nums font-semibold ${cTone.pastel}`}>
+                    {String(idx + 1).padStart(2, '0')}.
+                  </div>
+                  <div className="font-display text-sm font-semibold text-[#111113]">
+                    {cap}
+                  </div>
                 </div>
-                <div className="font-display text-sm font-semibold text-[#111113]">
-                  {cap}
-                </div>
-              </div>
-            </Tilt3DCard>
-          ))}
+              </Tilt3DCard>
+            );
+          })}
         </div>
       </section>
 
@@ -189,7 +226,7 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0369A1] font-medium">
               03. Hardware Engineering
             </div>
             <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#111113]">
@@ -213,19 +250,19 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#E2E2DF] text-xs text-[#52525B]">
             <div className="flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-[#1D4ED8]" />
+              <Cpu className="w-4 h-4 text-[#6D28D9]" />
               <span>Edge Compute</span>
             </div>
             <div className="flex items-center gap-2">
-              <Wifi className="w-4 h-4 text-[#1D4ED8]" />
+              <Wifi className="w-4 h-4 text-[#0284C7]" />
               <span>PoE+ & Wi-Fi 6</span>
             </div>
             <div className="flex items-center gap-2">
-              <Shield className="w-4 h-4 text-[#1D4ED8]" />
+              <Shield className="w-4 h-4 text-[#059669]" />
               <span>Encrypted Sync</span>
             </div>
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#1D4ED8]" />
+              <Layers className="w-4 h-4 text-[#D97706]" />
               <span>Cloud API Ready</span>
             </div>
           </div>
@@ -234,13 +271,14 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
         {/* Demo Booking Form */}
         <div
           id="book-nexus-demo"
-          className="lg:col-span-5 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
+          className="relative overflow-hidden lg:col-span-5 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
         >
-          <div className="flex items-center gap-2 text-xs font-medium text-[#1D4ED8]">
+          <AuroraField variant="warm" className="opacity-45" />
+          <div className="relative z-10 flex items-center gap-2 text-xs font-medium text-[#B45309]">
             <Calendar className="w-4 h-4" />
             <span>Schedule Live Demo · Pilot Cohort</span>
           </div>
-          <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#111113]">
+          <h3 className="relative z-10 font-display text-xl font-bold tracking-[-0.02em] text-[#111113]">
             Book a KLYRO NEXUS Demonstration
           </h3>
 

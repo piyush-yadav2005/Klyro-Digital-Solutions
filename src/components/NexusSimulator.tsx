@@ -8,6 +8,8 @@ import {
   QrCode,
   RefreshCw,
 } from 'lucide-react';
+import { ChartChip, GlideGraph, Sparkline } from './Ambient';
+import { TONES } from '../theme/tones';
 
 interface AttendanceRecord {
   id: string;
@@ -99,6 +101,7 @@ export function NexusSimulator() {
 
   return (
     <div className="rounded-3xl border border-[#E2E2DF] bg-[#FFFFFF] overflow-hidden shadow-[0_12px_40px_-15px_rgba(17,17,19,0.08)]">
+      <div aria-hidden="true" className="h-[3px] w-full spectrum-rule" />
       {/* Studio White Simulator Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-b border-[#E2E2DF] bg-[#F7F7F5]">
         <div className="flex items-center gap-1 p-1 bg-[#FFFFFF] rounded-xl border border-[#E2E2DF]">
@@ -107,7 +110,7 @@ export function NexusSimulator() {
             onClick={() => setActiveTab('terminal')}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'terminal'
-                ? 'bg-[#1D4ED8] text-white shadow-2xs'
+                ? `${TONES.violet.solid} shadow-2xs`
                 : 'text-[#52525B] hover:text-[#111113]'
             }`}
           >
@@ -118,7 +121,7 @@ export function NexusSimulator() {
             onClick={() => setActiveTab('digital-id')}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'digital-id'
-                ? 'bg-[#1D4ED8] text-white shadow-2xs'
+                ? `${TONES.sky.solid} shadow-2xs`
                 : 'text-[#52525B] hover:text-[#111113]'
             }`}
           >
@@ -129,7 +132,7 @@ export function NexusSimulator() {
             onClick={() => setActiveTab('dashboard')}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'dashboard'
-                ? 'bg-[#1D4ED8] text-white shadow-2xs'
+                ? `${TONES.mint.solid} shadow-2xs`
                 : 'text-[#52525B] hover:text-[#111113]'
             }`}
           >
@@ -138,12 +141,12 @@ export function NexusSimulator() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Building2 className="w-4 h-4 text-[#1D4ED8]" />
+          <Building2 className={`w-4 h-4 ${TONES.amber.ink}`} />
           <select
             aria-label="Select branch location"
             value={selectedBranch}
             onChange={(e) => setSelectedBranch(e.target.value)}
-            className="text-xs font-medium text-[#111113] bg-[#FFFFFF] border border-[#E2E2DF] rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+            className="text-xs font-medium text-[#111113] bg-[#FFFFFF] border border-[#E2E2DF] rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#6D28D9]"
           >
             {BRANCHES.map((branch) => (
               <option key={branch} value={branch}>
@@ -157,24 +160,25 @@ export function NexusSimulator() {
       {/* Main Interactive Frame */}
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Left: Recessed Anodized Graphite Tablet Hardware Screen */}
-        <div className="lg:col-span-7 p-6 sm:p-8 bg-[#141416] flex flex-col justify-between text-[#FAFAFA]">
-          <div className="flex items-center justify-between text-xs text-zinc-400 mb-6">
+        <div className="relative overflow-hidden lg:col-span-7 p-6 sm:p-8 bg-[#141416] flex flex-col justify-between text-[#FAFAFA]">
+          <GlideGraph tone="spectrum" variant="dark" className="opacity-45" />
+          <div className="relative z-10 flex items-center justify-between text-xs text-zinc-400 mb-6">
             <span className="font-display font-semibold tracking-[0.2em] text-white">
               KLYRO NEXUS · {selectedBranch}
             </span>
-            <span className="font-mono tabular-nums text-[#059669]">
+            <span className="font-mono tabular-nums text-[#6EE7B7]">
               {lastLatency ? `${lastLatency} ms optical read` : 'Ready'}
             </span>
           </div>
 
           {activeTab === 'terminal' && (
-            <div className="rounded-2xl border border-white/10 bg-[#1B1B1F] p-6 space-y-6">
+            <div className="relative z-10 rounded-2xl border border-white/10 bg-[#1B1B1F]/95 backdrop-blur-sm p-6 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center gap-6">
                 <div className="w-28 h-28 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0">
                   <QrCode className="w-24 h-24 text-[#111113]" strokeWidth={1.6} />
                 </div>
                 <div className="space-y-2">
-                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#D97706]">
+                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#FCD34D]">
                     ACTIVE EMPLOYEE PASS SIMULATION
                   </div>
                   <div className="text-lg font-display font-semibold text-white">
@@ -199,7 +203,7 @@ export function NexusSimulator() {
                   type="button"
                   disabled={submitting}
                   onClick={() => handleSimulateScan('CHECK_IN')}
-                  className="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 disabled:opacity-60 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 disabled:opacity-60 cursor-pointer"
                 >
                   {submitting ? 'Syncing Terminal...' : 'Simulate QR Check-In'}
                 </button>
@@ -216,9 +220,9 @@ export function NexusSimulator() {
           )}
 
           {activeTab === 'digital-id' && (
-            <div className="rounded-2xl border border-white/10 bg-[#1B1B1F] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div className="relative z-10 rounded-2xl border border-white/10 bg-[#1B1B1F]/95 backdrop-blur-sm p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="space-y-2">
-                <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#60A5FA]">
+                <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#7DD3FC]">
                   <CreditCard className="w-4 h-4" />
                   <span>Cryptographic Digital Employee ID</span>
                 </div>
@@ -239,40 +243,47 @@ export function NexusSimulator() {
           )}
 
           {activeTab === 'dashboard' && (
-            <div className="rounded-2xl border border-white/10 bg-[#1B1B1F] p-6 space-y-4">
+            <div className="relative z-10 rounded-2xl border border-white/10 bg-[#1B1B1F]/95 backdrop-blur-sm p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-display font-semibold text-white">
                   Multi-Branch Summary
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#059669]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6EE7B7]">
                   LIVE SYNC
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-4 pt-2 border-t border-white/10">
-                <div>
-                  <div className="text-xs text-zinc-400">Active Branches</div>
-                  <div className="text-xl font-display font-semibold text-white tabular-nums mt-1">
-                    03
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-zinc-400">Checked In</div>
-                  <div className="text-xl font-display font-semibold text-[#059669] tabular-nums mt-1">
-                    {records.filter((r) => r.action === 'CHECK_IN').length + 146}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-zinc-400">Overtime Alerts</div>
-                  <div className="text-xl font-display font-semibold text-[#D97706] tabular-nums mt-1">
-                    {records.filter((r) => r.overtime !== '00h 00m').length}
-                  </div>
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-white/10">
+                <ChartChip
+                  dark
+                  label="Branches"
+                  value="03"
+                  delta="Synced"
+                  tone="violet"
+                  data={[1, 2, 2, 3, 3]}
+                />
+                <ChartChip
+                  dark
+                  label="Checked In"
+                  value={`${records.filter((r) => r.action === 'CHECK_IN').length + 146}`}
+                  delta="+98%"
+                  tone="mint"
+                  mode="bars"
+                  data={[112, 128, 134, 141, 148]}
+                />
+                <ChartChip
+                  dark
+                  label="Overtime"
+                  value={`${records.filter((r) => r.overtime !== '00h 00m').length}`}
+                  delta="Tracked"
+                  tone="amber"
+                  data={[1, 3, 2, 2, 1]}
+                />
               </div>
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-zinc-400">
-            <span className="font-mono text-[11px] text-[#D97706]">TARGET LAUNCH: 1 JANUARY 2027</span>
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-zinc-400">
+            <span className="font-mono text-[11px] text-[#FCD34D]">TARGET LAUNCH: 1 JANUARY 2027</span>
             <span className="font-mono text-[11px]">API: /api/v1/nexus/checkin</span>
           </div>
         </div>
@@ -280,11 +291,14 @@ export function NexusSimulator() {
         {/* Right: Studio White Centralised HR & Working Hours Feed */}
         <div className="lg:col-span-5 p-6 sm:p-8 bg-[#FFFFFF] flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#E2E2DF]">
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h4 className="font-display text-sm font-semibold text-[#111113]">
                 Centralised Attendance & HR Feed
               </h4>
-              <Bell className="w-4 h-4 text-[#1D4ED8]" />
+              <div className="flex items-center gap-2">
+                <Sparkline data={[32, 48, 44, 62, 58, 76, 84]} tone="sky" width={54} height={20} />
+                <Bell className={`w-4 h-4 ${TONES.violet.ink}`} />
+              </div>
             </div>
 
             <div className="divide-y divide-[#E2E2DF]">
@@ -319,7 +333,7 @@ export function NexusSimulator() {
               <Clock className="w-3.5 h-3.5 text-[#52525B]" />
               Working hours & overtime telemetry
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#059669] tabular-nums">
+            <span className={`font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums ${TONES.mint.ink}`}>
               SYNCED
             </span>
           </div>

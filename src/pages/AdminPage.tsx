@@ -20,6 +20,13 @@ import type {
 } from '../types/klyro';
 import { StatusIndicator } from '../components/StatusIndicator';
 import { HardwareVisual } from '../components/HardwareVisual';
+import {
+  AuroraField,
+  ChartChip,
+  GridCurtain,
+  SpectrumRule,
+} from '../components/Ambient';
+import { SPECTRUM_GRADIENT_TEXT, TONES, type ToneKey } from '../theme/tones';
 
 interface AdminPageProps {
   store: StoreData;
@@ -253,75 +260,125 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
     }
   }
 
-  const navItems: Array<{ id: AdminSection; label: string; count: number; icon: typeof Boxes }> = [
-    { id: 'products', label: 'Products', count: store.products.length, icon: Boxes },
-    { id: 'categories', label: 'Categories', count: store.categories.length, icon: FolderPlus },
-    { id: 'enquiries', label: 'Enquiries & Leads', count: store.enquiries.length, icon: Inbox },
-    { id: 'demos', label: 'Demo Bookings', count: store.demos.length, icon: CalendarClock },
-    { id: 'updates', label: 'Announcements & Blog', count: store.updates.length, icon: Newspaper },
-    { id: 'tickets', label: 'Support Tickets', count: store.tickets.length, icon: LifeBuoy },
+  const navItems: Array<{
+    id: AdminSection;
+    label: string;
+    count: number;
+    tone: ToneKey;
+    icon: typeof Boxes;
+  }> = [
+    { id: 'products', label: 'Products', count: store.products.length, tone: 'violet', icon: Boxes },
+    { id: 'categories', label: 'Categories', count: store.categories.length, tone: 'sky', icon: FolderPlus },
+    { id: 'enquiries', label: 'Enquiries & Leads', count: store.enquiries.length, tone: 'coral', icon: Inbox },
+    { id: 'demos', label: 'Demo Bookings', count: store.demos.length, tone: 'amber', icon: CalendarClock },
+    { id: 'updates', label: 'Announcements & Blog', count: store.updates.length, tone: 'magenta', icon: Newspaper },
+    { id: 'tickets', label: 'Support Tickets', count: store.tickets.length, tone: 'mint', icon: LifeBuoy },
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      {/* Top Breadcrumb Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2E2DF]">
-        <div>
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
-            KLYRO Platform · Admin Dashboard
+    <div className="bg-[#F7F7F5] text-[#111113]">
+      {/* Console Hero Header */}
+      <section className="relative overflow-hidden studio-alabaster-glow py-10 sm:py-12">
+        <AuroraField variant="soft" />
+        <GridCurtain variant="light" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
+                KLYRO Platform · Admin Dashboard
+              </div>
+              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111113] mt-1">
+                Dynamic Hardware &{' '}
+                <span className={SPECTRUM_GRADIENT_TEXT}>Lead Operations Console</span>
+              </h1>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/products')}
+              className="px-4 py-2 rounded-xl border border-[#E2E2DF] bg-[#FFFFFF] hover:border-[#6D28D9]/50 text-xs font-medium text-[#111113] whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto transition-colors"
+            >
+              View Public Catalogue →
+            </button>
           </div>
-          <h1 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#111113] mt-1">
-            Dynamic Hardware & Lead Operations Console
-          </h1>
-        </div>
-        <button
-          type="button"
-          onClick={() => onNavigate('/products')}
-          className="px-4 py-2 rounded-xl border border-[#E2E2DF] bg-[#FFFFFF] hover:border-[#1D4ED8]/50 text-xs font-medium text-[#111113] whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto transition-colors"
-        >
-          View Public Catalogue →
-        </button>
-      </div>
 
-      {feedback && (
-        <div className="mt-4 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-2.5 text-xs font-medium text-[#059669]">
-          {feedback}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <ChartChip
+              label="Hardware SKUs"
+              value={`${store.products.length}`}
+              delta={`${store.categories.length} Tracks`}
+              tone="violet"
+              mode="bars"
+              data={[2, 3, 4, 5, 6, store.products.length]}
+            />
+            <ChartChip
+              label="Enterprise Leads"
+              value={`${store.enquiries.length}`}
+              delta="Pipeline"
+              tone="coral"
+              data={[1, 2, 2, 3, 4, store.enquiries.length]}
+            />
+            <ChartChip
+              label="NEXUS Demos"
+              value={`${store.demos.length}`}
+              delta="01 Jan 2027"
+              tone="amber"
+              data={[1, 1, 2, 2, 3, store.demos.length]}
+            />
+            <ChartChip
+              label="Support Tickets"
+              value={`${store.tickets.length}`}
+              delta="99.9% SLA"
+              tone="mint"
+              mode="bars"
+              data={[3, 2, 2, 1, 2, store.tickets.length]}
+            />
+          </div>
         </div>
-      )}
-      {errorMsg && (
-        <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
-          {errorMsg}
-        </div>
-      )}
+      </section>
+      <SpectrumRule />
 
-      <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Sidebar */}
-        <aside className="lg:col-span-3 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-3 space-y-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSection(item.id)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
-                  section === item.id
-                    ? 'bg-[#1D4ED8] text-white'
-                    : 'text-[#52525B] hover:bg-[#F7F7F5] hover:text-[#111113]'
-                }`}
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <Icon className="w-4 h-4" />
-                  <span>{item.label}</span>
-                </span>
-                <span className="font-mono tabular-nums opacity-85">{item.count}</span>
-              </button>
-            );
-          })}
-        </aside>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        {feedback && (
+          <div className="mb-4 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-2.5 text-xs font-medium text-[#059669]">
+            {feedback}
+          </div>
+        )}
+        {errorMsg && (
+          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
+            {errorMsg}
+          </div>
+        )}
 
-        {/* Main Workspace */}
-        <div className="lg:col-span-9 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Gradient Console Rail Sidebar */}
+          <aside className="relative overflow-hidden lg:col-span-3 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-3 pl-4 space-y-1">
+            <div aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-1.5 spectrum-rail" />
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const t = TONES[item.tone];
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSection(item.id)}
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                    section === item.id
+                      ? t.solid
+                      : 'text-[#52525B] hover:bg-[#F7F7F5] hover:text-[#111113]'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <Icon className="w-4 h-4" />
+                    <span>{item.label}</span>
+                  </span>
+                  <span className="font-mono tabular-nums opacity-85">{item.count}</span>
+                </button>
+              );
+            })}
+          </aside>
+
+          {/* Main Workspace */}
+          <div className="lg:col-span-9 space-y-6">
           {section === 'products' && (
             <>
               <form
@@ -791,7 +848,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
         >
           <div className="w-full max-w-lg rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b border-[#E2E2DF]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6]">
                 Catalogue Card Preview
               </span>
               <button
@@ -813,7 +870,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2 text-xs text-[#52525B]">
-                <span className="text-[#1D4ED8] font-medium">{previewProduct.categoryName}</span>
+                <span className="text-[#5B21B6] font-medium">{previewProduct.categoryName}</span>
                 <span className="font-mono tabular-nums">{previewProduct.targetLaunch}</span>
               </div>
               <h2 className="font-display text-xl font-bold text-[#111113]">
@@ -836,7 +893,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                     setPreviewProduct(null);
                     onNavigate(target);
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-semibold cursor-pointer"
                 >
                   Open Live Page
                 </button>
@@ -852,6 +909,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

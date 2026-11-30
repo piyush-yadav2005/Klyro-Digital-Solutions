@@ -3,6 +3,14 @@ import { Cpu, FlaskConical, Layers, Radio, Wrench, Lightbulb } from 'lucide-reac
 import type { LabUpdate } from '../types/klyro';
 import { DepthGrid3D } from '../components/DepthGrid3D';
 import { Tilt3DCard } from '../components/Tilt3DCard';
+import {
+  AuroraField,
+  GlideGraph,
+  GridCurtain,
+  Sparkline,
+  SpectrumRule,
+} from '../components/Ambient';
+import { SPECTRUM_GRADIENT_LIGHT_TEXT, getTone } from '../theme/tones';
 
 interface LabsPageProps {
   updates: LabUpdate[];
@@ -46,67 +54,84 @@ export function LabsPage({ updates }: LabsPageProps) {
   const activeUpdate = updates.find((u) => u.id === selectedUpdateId) ?? updates[0];
 
   return (
-    <div className="bg-[#F7F7F5] text-[#111113] py-10 sm:py-16 space-y-20">
+    <div className="bg-[#F7F7F5] text-[#111113] pb-16 space-y-20">
       {/* Anodized Graphite Hardware R&D Stage */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 space-y-12">
-          <div className="pointer-events-none opacity-45">
+      <div>
+        <section className="relative overflow-hidden bg-[#141416] anodized-stage text-white py-14 sm:py-20">
+          <AuroraField variant="dark" />
+          <GridCurtain variant="dark" />
+          <GlideGraph tone="spectrum" variant="dark" className="opacity-45" />
+          <div className="pointer-events-none opacity-35">
             <DepthGrid3D tone="graphite" />
           </div>
 
-          <div className="relative z-10 space-y-4 max-w-3xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D97706]">
-              KLYRO LABS · Hardware R&D Division
-            </div>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white text-balance">
-              Continuous research into what hardware becomes next.
-            </h1>
-            <p className="text-base text-zinc-400 leading-relaxed max-w-2xl">
-              KLYRO LABS operates as our dedicated engineering and prototyping division under Belvo Ventures Group—investigating edge AI sensors, IoT connectivity, and multi-category devices beyond our initial product line.
-            </p>
-          </div>
-
-          <div className="relative z-10 space-y-6">
-            <div className="space-y-1">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">
-                01. Research Tracks
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+            <div className="space-y-4 max-w-3xl">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCD34D]">
+                KLYRO LABS · Hardware R&D Division
               </div>
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-white">
-                Active engineering mandates inside KLYRO LABS
-              </h2>
+              <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white text-balance">
+                Continuous research into{' '}
+                <span className={SPECTRUM_GRADIENT_LIGHT_TEXT}>what hardware becomes next</span>.
+              </h1>
+              <p className="text-base text-zinc-300 leading-relaxed max-w-2xl">
+                KLYRO LABS operates as our dedicated engineering and prototyping division under Belvo Ventures Group—investigating edge AI sensors, IoT connectivity, and multi-category devices beyond our initial product line.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {LAB_STREAMS.map((stream) => {
-                const Icon = stream.icon;
-                return (
-                  <Tilt3DCard
-                    key={stream.title}
-                    className="rounded-2xl border border-[#27272A] bg-[#1C1C20] p-6 hover:border-[#1D4ED8]"
-                  >
-                    <div className="space-y-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#141416] border border-[#27272A] flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-[#D97706]" />
+            <div className="space-y-6">
+              <div className="space-y-1">
+                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">
+                  01. Research Tracks
+                </div>
+                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-white">
+                  Active engineering mandates inside KLYRO LABS
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {LAB_STREAMS.map((stream, idx) => {
+                  const Icon = stream.icon;
+                  const sTone = getTone(idx);
+                  return (
+                    <Tilt3DCard
+                      key={stream.title}
+                      className="rounded-2xl border border-white/10 bg-[#1C1C20]/95 p-6 hover:border-white/25"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${sTone.darkPastel}`}>
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <Sparkline
+                            data={[30 + idx * 4, 42, 55, 64, 78 + idx * 2]}
+                            tone={sTone.id}
+                            mode="bars"
+                            width={52}
+                            height={20}
+                          />
+                        </div>
+                        <h3 className="font-display text-lg font-semibold text-white">
+                          {stream.title}
+                        </h3>
+                        <p className="text-sm text-zinc-400 leading-relaxed">
+                          {stream.detail}
+                        </p>
                       </div>
-                      <h3 className="font-display text-lg font-semibold text-white">
-                        {stream.title}
-                      </h3>
-                      <p className="text-sm text-zinc-400 leading-relaxed">
-                        {stream.detail}
-                      </p>
-                    </div>
-                  </Tilt3DCard>
-                );
-              })}
+                    </Tilt3DCard>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <SpectrumRule />
+      </div>
 
       {/* Blog & Innovation Updates */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 space-y-8">
         <div className="space-y-2 max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
             02. Engineering Journal
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111113]">
@@ -116,34 +141,39 @@ export function LabsPage({ updates }: LabsPageProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-3">
-            {updates.map((upd) => (
-              <button
-                key={upd.id}
-                type="button"
-                onClick={() => setSelectedUpdateId(upd.id)}
-                className={`w-full text-left rounded-2xl border p-5 transition-all cursor-pointer ${
-                  activeUpdate?.id === upd.id
-                    ? 'border-[#1D4ED8] bg-[#FFFFFF] shadow-sm'
-                    : 'border-[#E2E2DF] bg-[#FFFFFF]/70 hover:bg-[#FFFFFF]'
-                }`}
-              >
-                <div className="flex items-center gap-2 text-xs text-[#52525B]">
-                  <span className="text-[#1D4ED8] font-medium">{upd.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">{upd.publishedAt}</span>
-                </div>
-                <div className="font-display text-base font-semibold text-[#111113] mt-1">
-                  {upd.title}
-                </div>
-              </button>
-            ))}
+            {updates.map((upd, idx) => {
+              const uTone = getTone(idx);
+              const isActive = activeUpdate?.id === upd.id;
+              return (
+                <button
+                  key={upd.id}
+                  type="button"
+                  onClick={() => setSelectedUpdateId(upd.id)}
+                  className={`w-full text-left rounded-2xl border p-5 transition-all cursor-pointer ${
+                    isActive
+                      ? `${uTone.border} bg-[#FFFFFF] shadow-sm`
+                      : `border-[#E2E2DF] bg-[#FFFFFF]/80 hover:bg-[#FFFFFF] ${uTone.hoverBorder}`
+                  }`}
+                >
+                  <div className="flex items-center gap-2 text-xs text-[#52525B]">
+                    <span className={`font-medium ${uTone.ink}`}>{upd.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">{upd.publishedAt}</span>
+                  </div>
+                  <div className="font-display text-base font-semibold text-[#111113] mt-1">
+                    {upd.title}
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
           <div className="lg:col-span-7">
             {activeUpdate ? (
-              <article className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-10 space-y-5">
+              <article className="relative overflow-hidden rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-10 space-y-5">
+                <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[3px] spectrum-rule" />
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#52525B]">
-                  <span className="font-medium text-[#1D4ED8]">{activeUpdate.category}</span>
+                  <span className="font-medium text-[#5B21B6]">{activeUpdate.category}</span>
                   <span aria-hidden="true">·</span>
                   <span className="font-mono tabular-nums">{activeUpdate.publishedAt}</span>
                   <span aria-hidden="true">·</span>

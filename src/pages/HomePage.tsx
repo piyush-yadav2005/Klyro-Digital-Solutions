@@ -23,6 +23,24 @@ import { Nexus3DMockup } from '../components/Nexus3DMockup';
 import { HardwareVisual } from '../components/HardwareVisual';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import {
+  AuroraField,
+  ChartChip,
+  GlideGraph,
+  GridCurtain,
+  SignalTicker,
+  Sparkline,
+  SpectrumRule,
+  type SignalTickerItem,
+} from '../components/Ambient';
+import {
+  SPECTRUM_GRADIENT_LIGHT_TEXT,
+  SPECTRUM_GRADIENT_TEXT,
+  TONE_ORDER,
+  TONES,
+  getCapabilityTone,
+  getTone,
+} from '../theme/tones';
+import {
   KLYRO_EASE,
   RevealBlock,
   RevealItem,
@@ -44,6 +62,15 @@ const SURFACE_META: Record<string, { code: string }> = {
   'biometric-technology': { code: 'K-BIO' },
   'gps-tracking-solutions': { code: 'K-GPS' },
 };
+
+const PLATFORM_TICKER_ITEMS: SignalTickerItem[] = [
+  { label: 'Optical Decode', value: '142 ms', tone: 'violet' },
+  { label: 'NEXUS Target', value: '01 Jan 2027', tone: 'amber' },
+  { label: 'Edge Telemetry Sync', value: '99.98%', tone: 'mint' },
+  { label: 'Sector Blueprints', value: '07 Industries', tone: 'sky' },
+  { label: 'Hardware Horizon', value: '4 + 6 Categories', tone: 'coral' },
+  { label: 'Belvo Ecosystem', value: 'API Mesh Ready', tone: 'magenta' },
+];
 
 const FAQ_ITEMS = [
   {
@@ -138,8 +165,12 @@ export function HomePage({
   return (
     <div className="bg-[#F7F7F5] text-[#111113]">
       {/* Section 1: Architectural Alabaster Hero */}
-      <section className="relative overflow-hidden studio-alabaster-glow pt-14 sm:pt-20 pb-16 border-b border-[#E2E2DF]">
-        <DepthGrid3D tone="alabaster" />
+      <section className="relative overflow-hidden studio-alabaster-glow pt-14 sm:pt-20 pb-16">
+        <AuroraField variant="hero" />
+        <GridCurtain variant="light" />
+        <div className="pointer-events-none opacity-40">
+          <DepthGrid3D tone="alabaster" />
+        </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -149,13 +180,14 @@ export function HomePage({
               transition={{ duration: 0.55, ease: KLYRO_EASE }}
               className="lg:col-span-6 space-y-6"
             >
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
-                A Belvo Ventures Group Venture
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
+                <span className="w-2 h-2 rounded-full bg-[#6D28D9]" aria-hidden="true" />
+                <span>A Belvo Ventures Group Venture</span>
               </div>
 
               <h1 className="font-display text-[clamp(2.5rem,5vw,4.1rem)] font-extrabold tracking-[-0.03em] text-[#111113] leading-[1.04] text-balance">
                 Engineering Tomorrow.{' '}
-                <span className="text-[#1D4ED8]">Connecting Today.</span>
+                <span className={SPECTRUM_GRADIENT_TEXT}>Connecting Today.</span>
               </h1>
 
               <p className="text-base sm:text-lg text-[#52525B] leading-relaxed max-w-xl">
@@ -166,7 +198,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigate('/products')}
-                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
                 >
                   <span>Explore Products</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -174,7 +206,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigate('/about')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFFFF] hover:bg-white/90 text-[#111113] text-sm font-medium border border-[#E2E2DF] hover:border-[#1D4ED8]/40 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFFFF] hover:bg-white/90 text-[#111113] text-sm font-medium border border-[#E2E2DF] hover:border-[#6D28D9]/45 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Discover KLYRO</span>
                   <ArrowRight className="w-4 h-4 text-[#52525B]" />
@@ -207,21 +239,39 @@ export function HomePage({
               Engineered Inside Belvo Ventures Group (BVG)
             </span>
             <div className="flex flex-wrap items-center gap-6 sm:gap-10 font-display text-xs sm:text-sm font-semibold tracking-wider text-[#52525B]">
-              <span className="text-[#111113]">BELVO VENTURES</span>
-              <span>KLYRO NEXUS</span>
-              <span>KLYRO LABS</span>
-              <span>KLYRO FUTURE</span>
-              <span className="text-[#1D4ED8]">7+ INDUSTRIES</span>
+              <span className="inline-flex items-center gap-1.5 text-[#111113]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#6D28D9]" aria-hidden="true" />
+                BELVO VENTURES
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" aria-hidden="true" />
+                KLYRO NEXUS
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C026D3]" aria-hidden="true" />
+                KLYRO LABS
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" aria-hidden="true" />
+                KLYRO FUTURE
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#0369A1]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" aria-hidden="true" />
+                7+ INDUSTRIES
+              </span>
             </div>
           </motion.div>
         </div>
       </section>
 
+      <SpectrumRule />
+      <SignalTicker items={PLATFORM_TICKER_ITEMS} />
+
       {/* Section 2: Explore Our Ecosystem */}
       <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 py-24 space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
               02. Explore Our Ecosystem
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
@@ -235,7 +285,7 @@ export function HomePage({
           <button
             type="button"
             onClick={() => setShowFutureEcosystem((prev) => !prev)}
-            className="px-4 py-2 rounded-xl border border-[#E2E2DF] bg-[#FFFFFF] hover:border-[#1D4ED8]/50 text-xs font-medium text-[#111113] whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto transition-colors"
+            className="px-4 py-2 rounded-xl border border-[#E2E2DF] bg-[#FFFFFF] hover:border-[#6D28D9]/50 text-xs font-medium text-[#111113] whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto transition-colors"
           >
             {showFutureEcosystem ? 'Hide Future Verticals (6)' : 'Expand Future Verticals (6)'}
           </button>
@@ -246,25 +296,30 @@ export function HomePage({
             {initialCategories.map((cat) => {
               const active = cat.slug === selectedSurfaceSlug;
               const meta = SURFACE_META[cat.slug] ?? { code: 'K-SYS' };
+              const tone = getCapabilityTone(cat.slug);
               return (
                 <RevealItem key={cat.id}>
                   <Tilt3DCard maxTilt={4} className="rounded-2xl">
                     <button
                       type="button"
                       onClick={() => setSelectedSurfaceSlug(cat.slug)}
-                      className={`w-full text-left rounded-2xl border p-4 transition-all cursor-pointer ${
+                      className={`relative overflow-hidden w-full text-left rounded-2xl border p-4 transition-all cursor-pointer ${
                         active
-                          ? 'bg-[#FFFFFF] border-[#1D4ED8] shadow-sm'
-                          : 'bg-[#FFFFFF]/70 border-[#E2E2DF] hover:border-[#111113]/25 hover:bg-[#FFFFFF]'
+                          ? `bg-[#FFFFFF] ${tone.border} shadow-sm`
+                          : 'bg-[#FFFFFF]/80 border-[#E2E2DF] hover:border-[#111113]/25 hover:bg-[#FFFFFF]'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-3">
+                      <div
+                        aria-hidden="true"
+                        className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b ${tone.railGradient} ${
+                          active ? 'opacity-100' : 'opacity-40'
+                        }`}
+                      />
+                      <div className="pl-2 flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3">
                           <div
                             className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${
-                              active
-                                ? 'bg-[#1D4ED8] border-[#1D4ED8] text-white'
-                                : 'bg-[#F7F7F5] border-[#E2E2DF] text-[#111113]'
+                              active ? tone.solid : tone.pastel
                             }`}
                           >
                             {surfaceIcon(cat.slug)}
@@ -278,7 +333,7 @@ export function HomePage({
                             </div>
                           </div>
                         </div>
-                        <span className="font-mono text-[10px] text-[#52525B] shrink-0">
+                        <span className={`font-mono text-[10px] font-medium shrink-0 ${active ? tone.ink : 'text-[#52525B]'}`}>
                           {meta.code}
                         </span>
                       </div>
@@ -289,71 +344,89 @@ export function HomePage({
             })}
           </RevealStagger>
 
-          {activeSurface && (
-            <RevealBlock className="lg:col-span-7" delay={0.08}>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeSurface.slug}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.24, ease: KLYRO_EASE }}
-                >
-                  <Tilt3DCard
-                    maxTilt={3}
-                    className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8"
+          {activeSurface && (() => {
+            const surfaceTone = getCapabilityTone(activeSurface.slug);
+            return (
+              <RevealBlock className="lg:col-span-7" delay={0.08}>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeSurface.slug}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24, ease: KLYRO_EASE }}
                   >
-                    <div className="space-y-6">
-                      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E2DF]">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#52525B]">
-                          {SURFACE_META[activeSurface.slug]?.code ?? 'K-SYS'} · Initial Hardware Pillar
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onNavigate('/solutions')}
-                          className="text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] cursor-pointer"
-                        >
-                          Full Solution Architecture →
-                        </button>
-                      </div>
-
-                      <div className="space-y-3">
-                        <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
-                          {activeSurface.name}
-                        </h3>
-                        <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
-                          {activeSurface.summary}
-                        </p>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {activeSurface.capabilities.map((cap) => (
-                          <div
-                            key={cap}
-                            className="rounded-xl border border-[#E2E2DF] bg-[#F7F7F5] px-4 py-3 text-sm text-[#111113]"
+                    <Tilt3DCard
+                      maxTilt={3}
+                      className={`relative overflow-hidden rounded-2xl border ${surfaceTone.border} bg-[#FFFFFF] p-6 sm:p-8`}
+                    >
+                      <div
+                        aria-hidden="true"
+                        className={`h-1 w-full -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-6 bg-gradient-to-r ${surfaceTone.railGradient}`}
+                      />
+                      <div className="space-y-6">
+                        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E2DF]">
+                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md border font-mono text-[11px] uppercase tracking-[0.14em] ${surfaceTone.pastel}`}>
+                            {SURFACE_META[activeSurface.slug]?.code ?? 'K-SYS'} · Initial Hardware Pillar
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('/solutions')}
+                            className={`text-xs font-medium ${surfaceTone.ink} hover:opacity-80 cursor-pointer`}
                           >
-                            · {cap}
-                          </div>
-                        ))}
-                      </div>
+                            Full Solution Architecture →
+                          </button>
+                        </div>
 
-                      <div className="pt-2 flex flex-wrap items-center justify-between gap-4 text-xs text-[#52525B]">
-                        <span>Shared API Mesh · Multi-Branch Sync · Enterprise Ready</span>
-                        <button
-                          type="button"
-                          onClick={() => onNavigate('/products')}
-                          className="inline-flex items-center gap-1.5 font-semibold text-[#1D4ED8] hover:text-[#1E40AF] cursor-pointer"
-                        >
-                          <span>Filter Catalogue</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="space-y-3">
+                            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
+                              {activeSurface.name}
+                            </h3>
+                            <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
+                              {activeSurface.summary}
+                            </p>
+                          </div>
+                          <Sparkline
+                            data={[34, 48, 44, 62, 74, 86]}
+                            tone={surfaceTone.id}
+                            mode="bars"
+                            width={74}
+                            height={28}
+                            className="hidden sm:block mt-1"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          {activeSurface.capabilities.map((cap) => (
+                            <div
+                              key={cap}
+                              className={`rounded-xl border ${surfaceTone.border} ${surfaceTone.surface} px-4 py-3 text-sm text-[#111113] flex items-center gap-2`}
+                            >
+                              <span className={`w-1.5 h-1.5 rounded-full ${surfaceTone.dot} shrink-0`} aria-hidden="true" />
+                              <span>{cap}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="pt-2 flex flex-wrap items-center justify-between gap-4 text-xs text-[#52525B]">
+                          <span>Shared API Mesh · Multi-Branch Sync · Enterprise Ready</span>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('/products')}
+                            className={`inline-flex items-center gap-1.5 font-semibold ${surfaceTone.ink} hover:opacity-80 cursor-pointer`}
+                          >
+                            <span>Filter Catalogue</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  </Tilt3DCard>
-                </motion.div>
-              </AnimatePresence>
-            </RevealBlock>
-          )}
+                    </Tilt3DCard>
+                  </motion.div>
+                </AnimatePresence>
+              </RevealBlock>
+            );
+          })()}
         </div>
 
         {/* Expandable Future Hardware Verticals Bento Grid */}
@@ -366,30 +439,34 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate('/solutions')}
-                className="text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] cursor-pointer"
+                className="text-xs font-medium text-[#5B21B6] hover:opacity-80 cursor-pointer"
               >
                 Explore All 10 Categories →
               </button>
             </div>
             <RevealStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {futureCategories.map((cat) => (
-                <RevealItem key={cat.id}>
-                  <Tilt3DCard
-                    onClick={() => onNavigate('/solutions')}
-                    className="h-full rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-5 hover:border-[#1D4ED8]/50 cursor-pointer"
-                  >
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#1D4ED8]">
-                      Future Vertical
-                    </div>
-                    <div className="font-display text-base font-bold text-[#111113] mt-1">
-                      {cat.name}
-                    </div>
-                    <div className="text-xs text-[#52525B] mt-1.5 line-clamp-2">
-                      {cat.capabilities.slice(0, 3).join(' · ')}
-                    </div>
-                  </Tilt3DCard>
-                </RevealItem>
-              ))}
+              {futureCategories.map((cat) => {
+                const tileTone = getCapabilityTone(cat.slug);
+                return (
+                  <RevealItem key={cat.id}>
+                    <Tilt3DCard
+                      onClick={() => onNavigate('/solutions')}
+                      className={`h-full rounded-2xl border ${tileTone.border} bg-[#FFFFFF] p-5 ${tileTone.hoverBorder} cursor-pointer overflow-hidden`}
+                    >
+                      <div className={`h-0.5 w-12 rounded-full bg-gradient-to-r ${tileTone.railGradient} mb-3`} />
+                      <div className={`font-mono text-[10px] uppercase tracking-[0.14em] ${tileTone.ink}`}>
+                        Future Vertical
+                      </div>
+                      <div className="font-display text-base font-bold text-[#111113] mt-1">
+                        {cat.name}
+                      </div>
+                      <div className="text-xs text-[#52525B] mt-1.5 line-clamp-2">
+                        {cat.capabilities.slice(0, 3).join(' · ')}
+                      </div>
+                    </Tilt3DCard>
+                  </RevealItem>
+                );
+              })}
             </RevealStagger>
           </div>
         )}
@@ -397,35 +474,40 @@ export function HomePage({
 
       {/* Section 3: Featured Product — KLYRO NEXUS (Anodized Graphite Studio Stage) */}
       <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
-        <div className="rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5 space-y-6">
+        <div className="relative overflow-hidden rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <AuroraField variant="dark" />
+          <GridCurtain variant="dark" />
+          <GlideGraph tone="violet" variant="dark" className="opacity-40" />
+
+          <div className="relative z-10 lg:col-span-5 space-y-6">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D97706] font-semibold">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCD34D] font-semibold">
                 03. Featured Product
               </span>
               <StatusIndicator status="Coming Soon" showLaunchHint onDarkStage />
             </div>
 
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white leading-tight">
-              KLYRO NEXUS
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-tight">
+              <span className={SPECTRUM_GRADIENT_LIGHT_TEXT}>KLYRO NEXUS</span>
             </h2>
 
-            <p className="text-base text-zinc-400 leading-relaxed">
+            <p className="text-base text-zinc-300 leading-relaxed">
               Our flagship architectural entrance tablet engineered for offices, schools, colleges, and multi-branch institutions. Click inside the 3D terminal display to preview QR scan check-in, cryptographic digital ID badges, and live overtime telemetry.
             </p>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
               {[
-                'QR check-in & check-out',
-                'Digital employee ID pass',
-                'Working hours & overtime',
-                'Multi-branch HR console',
-              ].map((cap) => (
+                { cap: 'QR check-in & check-out', tone: TONES.violet },
+                { cap: 'Digital employee ID pass', tone: TONES.sky },
+                { cap: 'Working hours & overtime', tone: TONES.amber },
+                { cap: 'Multi-branch HR console', tone: TONES.mint },
+              ].map((item) => (
                 <div
-                  key={cap}
-                  className="rounded-xl border border-[#27272A] bg-[#1C1C20] px-3.5 py-2.5 text-zinc-200 font-medium"
+                  key={item.cap}
+                  className="rounded-xl border border-white/10 bg-[#1C1C20]/90 px-3.5 py-2.5 text-zinc-200 font-medium flex items-center gap-2"
                 >
-                  · {cap}
+                  <span className={`w-1.5 h-1.5 rounded-full ${item.tone.dot} shrink-0`} aria-hidden="true" />
+                  <span>{item.cap}</span>
                 </div>
               ))}
             </div>
@@ -434,141 +516,170 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate('/nexus')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
               >
                 <span>Open Full KLYRO NEXUS Launch</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-              <span className="font-mono text-xs text-[#F59E0B] tabular-nums">
+              <span className="font-mono text-xs text-[#FCD34D] tabular-nums">
                 Target Launch: 1 January 2027
               </span>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="relative z-10 lg:col-span-7">
             <Nexus3DMockup onOpenNexusPage={() => onNavigate('/nexus')} />
           </div>
         </div>
       </RevealSection>
 
       {/* Section 4: Solutions by Industry */}
-      <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 pb-24 space-y-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
-              04. Solutions by Industry
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
-              Engineered for seven sectors from one connected hardware foundation.
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('/industries')}
-            className="text-xs font-semibold text-[#1D4ED8] hover:text-[#1E40AF] whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
-          >
-            View All 7 Industry Blueprints →
-          </button>
-        </div>
-
-        {/* Interactive Industry Segmented Switcher */}
-        <div className="flex flex-wrap gap-2">
-          {INDUSTRIES_DATA.map((ind) => (
-            <button
-              key={ind.slug}
-              type="button"
-              onClick={() => setActiveIndustrySlug(ind.slug)}
-              className={`px-4 py-2 rounded-xl text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
-                activeIndustrySlug === ind.slug
-                  ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
-                  : 'bg-[#FFFFFF] text-[#52525B] border-[#E2E2DF] hover:border-[#1D4ED8]/40 hover:text-[#111113]'
-              }`}
-            >
-              {ind.name}
-            </button>
-          ))}
-        </div>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeIndustry.slug}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: KLYRO_EASE }}
-          >
-            <Tilt3DCard
-              maxTilt={3}
-              className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-6 space-y-4">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8]">
-                    Sector Blueprint · {activeIndustry.name}
-                  </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
-                    {activeIndustry.headline}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
-                    {activeIndustry.summary}
-                  </p>
-                  <div className="pt-2 text-xs text-[#52525B]">
-                    Operational Outcome:{' '}
-                    <span className="font-medium text-[#111113]">
-                      {activeIndustry.deploymentOutcome}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-6 space-y-5 pt-4 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-[#E2E2DF]">
-                  <div className="text-xs font-semibold text-[#111113]">
-                    Deployment Use Cases
-                  </div>
-                  <ul className="space-y-2">
-                    {activeIndustry.challengesSolved.map((item) => (
-                      <li key={item} className="text-sm text-[#52525B]">
-                        · {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="pt-4 border-t border-[#E2E2DF] flex flex-wrap items-center gap-3 text-xs font-mono text-[#111113]">
-                    {activeIndustry.recommendedHardware.map((hw, idx) => (
-                      <span key={hw}>
-                        {idx > 0 && <span className="text-[#A1A1AA] mr-3">·</span>}
-                        {hw}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+      <RevealSection className="relative overflow-hidden py-6 pb-24">
+        <AuroraField variant="soft" className="opacity-75" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0369A1] font-medium">
+                04. Solutions by Industry
               </div>
-            </Tilt3DCard>
-          </motion.div>
-        </AnimatePresence>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
+                Engineered for seven sectors from one connected hardware foundation.
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/industries')}
+              className="text-xs font-semibold text-[#0369A1] hover:opacity-80 whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
+            >
+              View All 7 Industry Blueprints →
+            </button>
+          </div>
+
+          {/* Interactive Industry Segmented Switcher */}
+          <div className="flex flex-wrap gap-2">
+            {INDUSTRIES_DATA.map((ind) => {
+              const tone = getCapabilityTone(ind.slug);
+              const isSelected = activeIndustrySlug === ind.slug;
+              return (
+                <button
+                  key={ind.slug}
+                  type="button"
+                  onClick={() => setActiveIndustrySlug(ind.slug)}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                    isSelected
+                      ? tone.solid
+                      : `bg-[#FFFFFF] text-[#52525B] border-[#E2E2DF] ${tone.hoverBorder} hover:text-[#111113]`
+                  }`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : tone.dot}`}
+                    aria-hidden="true"
+                  />
+                  <span>{ind.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            {(() => {
+              const indTone = getCapabilityTone(activeIndustry.slug);
+              return (
+                <motion.div
+                  key={activeIndustry.slug}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: KLYRO_EASE }}
+                >
+                  <Tilt3DCard
+                    maxTilt={3}
+                    className={`relative overflow-hidden rounded-2xl border ${indTone.border} bg-[#FFFFFF] p-6 sm:p-8`}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className={`h-1 w-full -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-6 bg-gradient-to-r ${indTone.railGradient}`}
+                    />
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                      <div className="lg:col-span-6 space-y-4">
+                        <div className="flex items-center justify-between gap-4">
+                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md border font-mono text-[11px] uppercase tracking-[0.12em] ${indTone.pastel}`}>
+                            Sector Blueprint · {activeIndustry.name}
+                          </span>
+                          <Sparkline
+                            data={[42, 56, 52, 68, 79, 91]}
+                            tone={indTone.id}
+                            width={68}
+                            height={24}
+                          />
+                        </div>
+                        <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
+                          {activeIndustry.headline}
+                        </h3>
+                        <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
+                          {activeIndustry.summary}
+                        </p>
+                        <div className="pt-2 text-xs text-[#52525B]">
+                          Operational Outcome:{' '}
+                          <span className="font-medium text-[#111113]">
+                            {activeIndustry.deploymentOutcome}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="lg:col-span-6 space-y-5 pt-4 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-[#E2E2DF]">
+                        <div className="text-xs font-semibold text-[#111113]">
+                          Deployment Use Cases
+                        </div>
+                        <ul className="space-y-2">
+                          {activeIndustry.challengesSolved.map((item) => (
+                            <li key={item} className="text-sm text-[#52525B] flex items-start gap-2">
+                              <span className={`w-1.5 h-1.5 rounded-full ${indTone.dot} mt-2 shrink-0`} aria-hidden="true" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="pt-4 border-t border-[#E2E2DF] flex flex-wrap items-center gap-3 text-xs font-mono text-[#111113]">
+                          {activeIndustry.recommendedHardware.map((hw, idx) => (
+                            <span key={hw}>
+                              {idx > 0 && <span className="text-[#A1A1AA] mr-3">·</span>}
+                              {hw}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </Tilt3DCard>
+                </motion.div>
+              );
+            })()}
+          </AnimatePresence>
+        </div>
       </RevealSection>
 
       {/* Section 5: Innovation & Research — KLYRO LABS (Anodized Graphite Studio Stage) */}
       <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
         <div className="relative overflow-hidden rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 space-y-12">
-          <div className="pointer-events-none opacity-45">
-            <DepthGrid3D tone="graphite" />
-          </div>
+          <AuroraField variant="dark" />
+          <GridCurtain variant="dark" />
+          <GlideGraph tone="spectrum" variant="dark" className="opacity-45" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D97706]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCD34D]">
                 05. Innovation & Research · KLYRO LABS
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white text-balance">
                 Continuous R&D across edge AI sensors, optics, and IoT prototypes.
               </h2>
-              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                 KLYRO LABS serves as our embedded engineering division inside Belvo Ventures Group—prototyping custom PCB hardware, cryptographic authentication, and industrial telemetry meshes.
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('/labs')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#27272A] bg-[#1C1C20] hover:border-white/30 text-xs font-mono uppercase tracking-[0.12em] text-white whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/15 bg-[#1C1C20] hover:border-[#A78BFA]/60 text-xs font-mono uppercase tracking-[0.12em] text-white whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto transition-colors"
             >
               <span>Enter KLYRO LABS</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -579,18 +690,21 @@ export function HomePage({
             {[
               {
                 icon: FlaskConical,
+                tone: TONES.violet,
                 track: 'Optical & Biometric R&D',
                 title: 'Sub-150ms Edge Optical Verification',
                 desc: 'Dedicated optical lenses and offline-first cryptographic buffering engineered for zero lobby latency.',
               },
               {
                 icon: Cpu,
+                tone: TONES.amber,
                 track: 'Embedded Hardware',
                 title: 'CNC Aluminum & Thermal Prototyping',
                 desc: 'Industrial enclosure design balancing passive cooling, PoE+ power delivery, and architectural minimalism.',
               },
               {
                 icon: Radio,
+                tone: TONES.mint,
                 track: 'IoT & Telemetry Mesh',
                 title: 'LoRaWAN, BLE Mesh & GNSS Telemetry',
                 desc: 'Long-range factory asset monitoring and multi-constellation bus tracking wired directly to cloud APIs.',
@@ -601,13 +715,22 @@ export function HomePage({
                 <Tilt3DCard
                   key={lab.track}
                   onClick={() => onNavigate('/labs')}
-                  className="rounded-2xl border border-[#27272A] bg-[#1C1C20] p-6 hover:border-[#1D4ED8] cursor-pointer"
+                  className="rounded-2xl border border-white/10 bg-[#1C1C20]/95 p-6 hover:border-white/25 cursor-pointer"
                 >
                   <div className="space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#141416] border border-[#27272A] flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-[#D97706]" />
+                    <div className="flex items-center justify-between">
+                      <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${lab.tone.darkPastel}`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <Sparkline
+                        data={[38, 44, 58, 52, 69, 84]}
+                        tone={lab.tone.id}
+                        mode="bars"
+                        width={56}
+                        height={22}
+                      />
                     </div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                    <div className={`font-mono text-[10px] uppercase tracking-[0.14em] ${lab.tone.darkInk}`}>
                       {lab.track}
                     </div>
                     <h3 className="font-display text-lg font-bold text-white">
@@ -624,264 +747,312 @@ export function HomePage({
 
           {updates.length > 0 && (
             <RevealStagger className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-              {updates.slice(0, 4).map((upd) => (
-                <RevealItem key={upd.id}>
-                  <Tilt3DCard
-                    onClick={() => onNavigate('/labs')}
-                    className="h-full rounded-2xl border border-[#27272A] bg-[#1C1C20] p-5 hover:border-white/25 cursor-pointer"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D97706]">
-                        {upd.category}
+              {updates.slice(0, 4).map((upd, idx) => {
+                const updTone = getTone(idx);
+                return (
+                  <RevealItem key={upd.id}>
+                    <Tilt3DCard
+                      onClick={() => onNavigate('/labs')}
+                      className="h-full rounded-2xl border border-white/10 bg-[#1C1C20]/90 p-5 hover:border-white/25 cursor-pointer"
+                    >
+                      <div className="space-y-1.5">
+                        <div className={`font-mono text-[10px] uppercase tracking-[0.14em] ${updTone.darkInk}`}>
+                          {upd.category}
+                        </div>
+                        <div className="font-display text-sm font-semibold text-white">
+                          {upd.title}
+                        </div>
+                        <p className="text-xs text-zinc-400 line-clamp-2">
+                          {upd.summary}
+                        </p>
                       </div>
-                      <div className="font-display text-sm font-semibold text-white">
-                        {upd.title}
-                      </div>
-                      <p className="text-xs text-zinc-400 line-clamp-2">
-                        {upd.summary}
-                      </p>
-                    </div>
-                  </Tilt3DCard>
-                </RevealItem>
-              ))}
+                    </Tilt3DCard>
+                  </RevealItem>
+                );
+              })}
             </RevealStagger>
           )}
         </div>
       </RevealSection>
 
       {/* Section 6: Upcoming Launches — KLYRO FUTURE */}
-      <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 pb-24 space-y-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
-              06. Upcoming Launches · KLYRO FUTURE
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
-              Transparent release pipeline—engineered toward 1 January 2027.
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('/upcoming')}
-            className="text-xs font-semibold text-[#1D4ED8] hover:text-[#1E40AF] whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
-          >
-            Open Full Roadmap Tracker →
-          </button>
-        </div>
-
-        {/* 1 Jan 2027 Launch Countdown Strip */}
-        <div className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D97706] font-semibold">
-                Flagship Target · 1 January 2027
-              </span>
-              <StatusIndicator status="Coming Soon" />
-            </div>
-            <div className="font-display text-lg font-bold text-[#111113]">
-              KLYRO NEXUS Commercial Rollout Horizon
-            </div>
-          </div>
-          <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
-            {[
-              { label: 'DAYS', val: countdown.days },
-              { label: 'HRS', val: countdown.hours },
-              { label: 'MIN', val: countdown.minutes },
-              { label: 'SEC', val: countdown.seconds },
-            ].map((unit) => (
-              <div
-                key={unit.label}
-                className="rounded-xl bg-[#F7F7F5] border border-[#E2E2DF] px-3 sm:px-4 py-2.5 text-center min-w-[64px]"
-              >
-                <div className="font-display text-lg sm:text-xl font-bold tabular-nums text-[#111113]">
-                  {String(unit.val).padStart(2, '0')}
-                </div>
-                <div className="font-mono text-[9px] tracking-[0.14em] text-[#52525B]">
-                  {unit.label}
-                </div>
+      <RevealSection className="relative overflow-hidden pb-24">
+        <AuroraField variant="cool" className="opacity-70" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#047857] font-medium">
+                06. Upcoming Launches · KLYRO FUTURE
               </div>
-            ))}
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
+                Transparent release pipeline—engineered toward 1 January 2027.
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/upcoming')}
+              className="text-xs font-semibold text-[#047857] hover:opacity-80 whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
+            >
+              Open Full Roadmap Tracker →
+            </button>
           </div>
-        </div>
 
-        {/* Pipeline Bento Grid with 3D Hardware Placeholder Stages */}
-        <RevealStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {pipelineProducts.map((prod) => (
-            <RevealItem key={prod.id}>
-              <Tilt3DCard
-                onClick={() =>
-                  onNavigate(prod.slug === 'klyro-nexus' ? '/nexus' : `/products/${prod.slug}`)
-                }
-                className="h-full rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-4 hover:border-[#1D4ED8]/50 cursor-pointer"
-              >
-                <div className="h-full flex flex-col justify-between space-y-4">
-                  <div className="space-y-4">
-                    <HardwareVisual
-                      variant={prod.visualVariant}
-                      name={prod.name}
-                      status={prod.status}
-                      compact
-                    />
-                    <div className="px-2 space-y-2">
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#52525B]">
-                        <span className="font-medium text-[#1D4ED8]">{prod.categoryName}</span>
-                        <span className="font-mono tabular-nums">{prod.targetLaunch}</span>
-                      </div>
-                      <h3 className="font-display text-lg font-bold text-[#111113]">
-                        {prod.name}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed line-clamp-3">
-                        {prod.summary}
-                      </p>
-                    </div>
+          {/* 1 Jan 2027 Launch Countdown Strip */}
+          <div className="relative overflow-hidden rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[3px] spectrum-rule" />
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B45309] font-semibold">
+                  Flagship Target · 1 January 2027
+                </span>
+                <StatusIndicator status="Coming Soon" />
+              </div>
+              <div className="font-display text-lg font-bold text-[#111113]">
+                KLYRO NEXUS Commercial Rollout Horizon
+              </div>
+            </div>
+            <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
+              {[
+                { label: 'DAYS', val: countdown.days, tone: TONES.violet },
+                { label: 'HRS', val: countdown.hours, tone: TONES.amber },
+                { label: 'MIN', val: countdown.minutes, tone: TONES.mint },
+                { label: 'SEC', val: countdown.seconds, tone: TONES.sky },
+              ].map((unit) => (
+                <div
+                  key={unit.label}
+                  className={`rounded-xl ${unit.tone.surface} border ${unit.tone.border} px-3 sm:px-4 py-2.5 text-center min-w-[64px]`}
+                >
+                  <div className={`font-display text-lg sm:text-xl font-bold tabular-nums ${unit.tone.ink}`}>
+                    {String(unit.val).padStart(2, '0')}
                   </div>
-                  <div className="px-2 pt-3 border-t border-[#E2E2DF] flex items-center justify-between text-xs font-medium text-[#111113]">
-                    <span>Inspect Roadmap Entry</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                  <div className="font-mono text-[9px] tracking-[0.14em] text-[#52525B]">
+                    {unit.label}
                   </div>
                 </div>
-              </Tilt3DCard>
-            </RevealItem>
-          ))}
-        </RevealStagger>
+              ))}
+            </div>
+          </div>
+
+          {/* Pipeline Bento Grid with 3D Hardware Placeholder Stages */}
+          <RevealStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pipelineProducts.map((prod, idx) => {
+              const cardTone = getCapabilityTone(prod.categorySlug);
+              return (
+                <RevealItem key={prod.id}>
+                  <Tilt3DCard
+                    onClick={() =>
+                      onNavigate(prod.slug === 'klyro-nexus' ? '/nexus' : `/products/${prod.slug}`)
+                    }
+                    className={`h-full rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-4 ${cardTone.hoverBorder} cursor-pointer overflow-hidden`}
+                  >
+                    <div className="h-full flex flex-col justify-between space-y-4">
+                      <div className="space-y-4">
+                        <HardwareVisual
+                          variant={prod.visualVariant}
+                          name={prod.name}
+                          status={prod.status}
+                          compact
+                        />
+                        <div className="px-2 space-y-2">
+                          <div className="flex items-center justify-between gap-2 text-xs text-[#52525B]">
+                            <span className={`font-medium ${cardTone.ink}`}>{prod.categoryName}</span>
+                            <span className="font-mono tabular-nums">{prod.targetLaunch}</span>
+                          </div>
+                          <div className="flex items-center justify-between gap-3">
+                            <h3 className="font-display text-lg font-bold text-[#111113]">
+                              {prod.name}
+                            </h3>
+                            <Sparkline
+                              data={[22 + idx * 4, 34, 48, 62, 74 + idx * 2]}
+                              tone={cardTone.id}
+                              width={52}
+                              height={18}
+                            />
+                          </div>
+                          <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed line-clamp-3">
+                            {prod.summary}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="px-2 pt-3 border-t border-[#E2E2DF] flex items-center justify-between text-xs font-medium text-[#111113]">
+                        <span>Inspect Roadmap Entry</span>
+                        <ArrowRight className={`w-3.5 h-3.5 ${cardTone.ink}`} />
+                      </div>
+                    </div>
+                  </Tilt3DCard>
+                </RevealItem>
+              );
+            })}
+          </RevealStagger>
+        </div>
       </RevealSection>
 
       {/* Section 7: Why KLYRO? */}
-      <RevealSection className="border-t border-b border-[#E2E2DF] bg-[#FFFFFF] py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-          <div className="space-y-3 max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
-              07. Why KLYRO?
+      <RevealSection className="relative overflow-hidden border-t border-b border-[#E2E2DF] bg-[#FFFFFF] py-24">
+        <AuroraField variant="warm" className="opacity-65" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#BE123C] font-medium">
+                07. Why KLYRO?
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
+                Five architectural pillars behind every connected device we ship.
+              </h2>
+              <p className="text-base text-[#52525B] leading-relaxed">
+                Built under Belvo Ventures Group (BVG) to deliver lasting industrial design, seamless software APIs, and cross-industry scalability.
+              </p>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
-              Five architectural pillars behind every connected device we ship.
-            </h2>
-            <p className="text-base text-[#52525B] leading-relaxed">
-              Built under Belvo Ventures Group (BVG) to deliver lasting industrial design, seamless software APIs, and cross-industry scalability.
-            </p>
+            <ChartChip
+              label="Platform Readiness"
+              value="5 Pillars"
+              delta="BVG Backed"
+              tone="coral"
+              mode="bars"
+              data={[55, 68, 72, 84, 92, 98]}
+              className="self-start md:self-auto"
+            />
           </div>
 
           <RevealStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {WHY_KLYRO_PILLARS.map((pillar, idx) => (
-              <RevealItem key={pillar.index} className={idx === 0 ? 'lg:col-span-2' : ''}>
-                <Tilt3DCard className="h-full rounded-2xl border border-[#E2E2DF] bg-[#F7F7F5] p-6 sm:p-7 hover:border-[#1D4ED8]/40">
-                  <div className="h-full flex flex-col justify-between space-y-6">
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="font-mono text-xs font-semibold text-[#1D4ED8] tabular-nums">
-                        {pillar.index}.
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#52525B]">
-                        {'telemetryCode' in pillar ? pillar.telemetryCode : `Pillar 0${idx + 1}`}
-                      </span>
+            {WHY_KLYRO_PILLARS.map((pillar, idx) => {
+              const pTone = TONES[TONE_ORDER[idx % TONE_ORDER.length]];
+              return (
+                <RevealItem key={pillar.index} className={idx === 0 ? 'lg:col-span-2' : ''}>
+                  <Tilt3DCard className={`relative overflow-hidden h-full rounded-2xl border ${pTone.border} bg-[#F7F7F5] p-6 sm:p-7 ${pTone.hoverBorder}`}>
+                    {idx === 0 && <GlideGraph tone={pTone.id} variant="light" className="opacity-55" />}
+                    <div className="relative z-10 h-full flex flex-col justify-between space-y-6">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className={`inline-flex items-center px-2.5 py-1 rounded-lg border font-mono text-xs font-semibold tabular-nums ${pTone.pastel}`}>
+                          {pillar.index}.
+                        </span>
+                        <span className={`font-mono text-[10px] uppercase tracking-[0.14em] ${pTone.ink}`}>
+                          {'telemetryCode' in pillar ? pillar.telemetryCode : `Pillar 0${idx + 1}`}
+                        </span>
+                      </div>
+                      <div className="space-y-2">
+                        <h3 className="font-display text-xl font-bold text-[#111113]">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-sm text-[#52525B] leading-relaxed">
+                          {pillar.description}
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <h3 className="font-display text-xl font-bold text-[#111113]">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-sm text-[#52525B] leading-relaxed">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  </div>
-                </Tilt3DCard>
-              </RevealItem>
-            ))}
+                  </Tilt3DCard>
+                </RevealItem>
+              );
+            })}
           </RevealStagger>
         </div>
       </RevealSection>
 
       {/* Section 8: FAQ & Contact / Business Enquiries */}
-      <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 py-24 space-y-20">
-        {/* Compact Questions Band */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <RevealBlock className="lg:col-span-4 space-y-3">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8]">
-              Questions
-            </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111113]">
-              Architecture & rollout clarity.
-            </h2>
-            <p className="text-sm text-[#52525B] leading-relaxed">
-              Need onboarding manuals, warranty plans, or enterprise API specs?
-            </p>
-            <button
-              type="button"
-              onClick={() => onNavigate('/support')}
-              className="text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] cursor-pointer"
-            >
-              Visit Support & Documentation Hub →
-            </button>
-          </RevealBlock>
+      <RevealSection className="relative overflow-hidden py-24">
+        <AuroraField variant="warm" className="opacity-55" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
+          {/* Compact Questions Band */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <RevealBlock className="lg:col-span-4 space-y-3">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6]">
+                Questions
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111113]">
+                Architecture & rollout clarity.
+              </h2>
+              <p className="text-sm text-[#52525B] leading-relaxed">
+                Need onboarding manuals, warranty plans, or enterprise API specs?
+              </p>
+              <button
+                type="button"
+                onClick={() => onNavigate('/support')}
+                className="text-xs font-medium text-[#5B21B6] hover:opacity-80 cursor-pointer"
+              >
+                Visit Support & Documentation Hub →
+              </button>
+            </RevealBlock>
 
-          <RevealStagger className="lg:col-span-8 divide-y divide-[#E2E2DF] border-t border-b border-[#E2E2DF]">
-            {FAQ_ITEMS.map((item, idx) => (
-              <RevealItem key={item.q}>
-                <button
-                  type="button"
-                  onClick={() => setOpenFaqIndex(openFaqIndex === idx ? -1 : idx)}
-                  className="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
-                >
-                  <span className="font-display text-sm sm:text-base font-semibold text-[#111113]">
-                    {item.q}
-                  </span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[#52525B] shrink-0 transition-transform ${
-                      openFaqIndex === idx ? 'rotate-180 text-[#1D4ED8]' : ''
-                    }`}
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {openFaqIndex === idx && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.2, ease: KLYRO_EASE }}
+            <RevealStagger className="lg:col-span-8 divide-y divide-[#E2E2DF] border-t border-b border-[#E2E2DF]">
+              {FAQ_ITEMS.map((item, idx) => {
+                const faqTone = getTone(idx);
+                return (
+                  <RevealItem key={item.q}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(openFaqIndex === idx ? -1 : idx)}
+                      className="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                     >
-                      <p className="pb-4 text-sm text-[#52525B] leading-relaxed">
-                        {item.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </RevealItem>
-            ))}
-          </RevealStagger>
+                      <span className="flex items-center gap-3 font-display text-sm sm:text-base font-semibold text-[#111113]">
+                        <span className={`w-1.5 h-1.5 rounded-full ${faqTone.dot} shrink-0`} aria-hidden="true" />
+                        <span>{item.q}</span>
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#52525B] shrink-0 transition-transform ${
+                          openFaqIndex === idx ? `rotate-180 ${faqTone.ink}` : ''
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {openFaqIndex === idx && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.2, ease: KLYRO_EASE }}
+                        >
+                          <p className="pb-4 pl-4 text-sm text-[#52525B] leading-relaxed">
+                            {item.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </RevealItem>
+                );
+              })}
+            </RevealStagger>
+          </div>
+
+          {/* Section 8 Main Conversion Split */}
+          <RevealBlock className="relative overflow-hidden rounded-3xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[3px] spectrum-rule" />
+            <div id="contact-enquiries" className="lg:col-span-5 space-y-5">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6]">
+                08. Contact & Business Enquiries
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
+                Partner with Belvo Ventures Group on your hardware deployment.
+              </h2>
+              <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
+                Request a hardware quotation, schedule a live KLYRO NEXUS product demo, or structure an institutional contract and OEM partnership.
+              </p>
+              <div className="rounded-2xl border border-[#E2E2DF] bg-[#F7F7F5] p-5 space-y-2.5 text-xs text-[#52525B]">
+                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B45309]">
+                  Mumbai HQ & Commercial Models
+                </div>
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#E11D48] mt-0.5 shrink-0" />
+                  <span>{BELVO_HQ_INFO.hqAddress}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#6D28D9]" aria-hidden="true" />
+                  <span>Direct hardware sales & HaaS device subscriptions</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" aria-hidden="true" />
+                  <span>Institutional contracts & Enterprise API integration</span>
+                </div>
+              </div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#111113] pt-1">
+                <ShieldCheck className="w-4 h-4 text-[#059669]" />
+                <span>{BELVO_HQ_INFO.enterpriseEmail}</span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <EnquiryForm products={products} onSuccess={onEnquirySubmitted} />
+            </div>
+          </RevealBlock>
         </div>
-
-        {/* Section 8 Main Conversion Split */}
-        <RevealBlock className="rounded-3xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div id="contact-enquiries" className="lg:col-span-5 space-y-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8]">
-              08. Contact & Business Enquiries
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
-              Partner with Belvo Ventures Group on your hardware deployment.
-            </h2>
-            <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
-              Request a hardware quotation, schedule a live KLYRO NEXUS product demo, or structure an institutional contract and OEM partnership.
-            </p>
-            <div className="rounded-2xl border border-[#E2E2DF] bg-[#F7F7F5] p-5 space-y-2.5 text-xs text-[#52525B]">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8]">
-                Mumbai HQ & Commercial Models
-              </div>
-              <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#1D4ED8] mt-0.5 shrink-0" />
-                <span>{BELVO_HQ_INFO.hqAddress}</span>
-              </div>
-              <div>· Direct hardware sales & HaaS device subscriptions</div>
-              <div>· Institutional contracts & Enterprise API integration</div>
-            </div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#111113] pt-1">
-              <ShieldCheck className="w-4 h-4 text-[#1D4ED8]" />
-              <span>{BELVO_HQ_INFO.enterpriseEmail}</span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <EnquiryForm products={products} onSuccess={onEnquirySubmitted} />
-          </div>
-        </RevealBlock>
       </RevealSection>
     </div>
   );

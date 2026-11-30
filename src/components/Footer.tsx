@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
+import { AuroraField, SpectrumRule } from './Ambient';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -31,8 +32,10 @@ export function Footer({ onNavigate }: FooterProps) {
   }
 
   return (
-    <footer className="border-t border-[#27272A] bg-[#141416] text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <footer className="relative overflow-hidden bg-[#141416] text-white">
+      <SpectrumRule />
+      <AuroraField variant="dark" className="opacity-55" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#27272A]">
           <div className="md:col-span-4 space-y-5">
             <button

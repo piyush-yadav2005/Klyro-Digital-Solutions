@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { QrCode } from 'lucide-react';
+import { ChartChip } from './Ambient';
+import { TONES } from '../theme/tones';
 
 interface Hero3DCenterpieceProps {
   onInspectNexus: () => void;
@@ -71,21 +73,24 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
         [cx + 112, cy + 88, cx + 80, cy + 56],
       ];
 
+      const tracePalette = [TONES.violet.hex, TONES.amber.hex, TONES.mint.hex, TONES.sky.hex];
+
       ctx.lineWidth = 1;
       for (let i = 0; i < traces.length; i += 2) {
         const [x1, y1, x2, y2] = traces[i];
         const [x3, y3, x4, y4] = traces[i + 1];
+        const toneHex = tracePalette[(i / 2) % tracePalette.length];
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
         ctx.lineTo(x4, y4);
-        ctx.strokeStyle = 'rgba(82, 82, 91, 0.28)';
+        ctx.strokeStyle = 'rgba(82, 82, 91, 0.25)';
         ctx.stroke();
 
         // PCB endpoint pad
         ctx.beginPath();
-        ctx.arc(x1, y1, 3, 0, Math.PI * 2);
-        ctx.fillStyle = i === 0 ? '#1D4ED8' : i === 2 ? '#D97706' : i === 4 ? '#059669' : '#52525B';
+        ctx.arc(x1, y1, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = toneHex;
         ctx.fill();
 
         // Traveling signal pulse along trace
@@ -93,8 +98,8 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
         const px = progress < 0.6 ? x1 + (x2 - x1) * (progress / 0.6) : x3 + (x4 - x3) * ((progress - 0.6) / 0.4);
         const py = progress < 0.6 ? y1 + (y2 - y1) * (progress / 0.6) : y3 + (y4 - y3) * ((progress - 0.6) / 0.4);
         ctx.beginPath();
-        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(29, 78, 216, 0.85)';
+        ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = toneHex;
         ctx.fill();
       }
 
@@ -106,14 +111,14 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
         ctx.beginPath();
         ctx.setLineDash(idx === 0 ? [6, 8] : [2, 6]);
         ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.strokeStyle = idx === 0 ? 'rgba(29, 78, 216, 0.26)' : 'rgba(17, 17, 19, 0.16)';
+        ctx.strokeStyle = idx === 0 ? 'rgba(109, 40, 217, 0.28)' : 'rgba(2, 132, 199, 0.22)';
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
       });
 
       // CAD crosshairs at perimeter
-      ctx.strokeStyle = 'rgba(17, 17, 19, 0.18)';
+      ctx.strokeStyle = 'rgba(17, 17, 19, 0.16)';
       ctx.lineWidth = 1;
       [
         [cx - 182, cy, cx - 166, cy],
@@ -162,6 +167,29 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
         aria-hidden="true"
       />
 
+      {/* Floating Telemetry Mini ChartChips */}
+      <div className="hidden sm:block absolute top-3 left-0 z-20 pointer-events-none">
+        <ChartChip
+          label="Optical Decode"
+          value="142 ms"
+          delta="Sub-200ms"
+          tone="violet"
+          mode="bars"
+          data={[42, 38, 52, 48, 64, 58, 72]}
+        />
+      </div>
+
+      <div className="hidden sm:block absolute bottom-3 right-0 z-20 pointer-events-none">
+        <ChartChip
+          label="Edge Telemetry Sync"
+          value="99.98%"
+          delta="PoE+ Live"
+          tone="mint"
+          mode="line"
+          data={[62, 68, 65, 74, 79, 86, 94]}
+        />
+      </div>
+
       {/* 3D Isometric Hardware Module Assembly */}
       <div
         onClick={onInspectNexus}
@@ -184,7 +212,8 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
         />
 
         {/* Mid Layer: Anodized Graphite Hardware Frame */}
-        <div className="relative rounded-2xl bg-[#141416] border border-[#27272A] p-5 text-[#FAFAFA] shadow-2xl">
+        <div className="relative rounded-2xl bg-[#141416] border border-[#27272A] p-5 text-[#FAFAFA] shadow-2xl overflow-hidden">
+          <div aria-hidden="true" className="h-[2px] w-full spectrum-rule mb-4 -mx-5 px-5 opacity-90" />
           {/* Top Machined Telemetry Header */}
           <div
             style={{ transform: 'translateZ(14px)' }}
@@ -196,7 +225,7 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
                 KLY-CORE // MOD-01
               </span>
             </div>
-            <span className="font-mono text-[10px] tracking-[0.14em] text-[#D97706] uppercase font-medium">
+            <span className="font-mono text-[10px] tracking-[0.14em] text-[#FCD34D] uppercase font-medium">
               LAUNCH 01 JAN 2027
             </span>
           </div>
@@ -209,11 +238,11 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
             <div className="relative w-18 h-18 rounded-2xl bg-gradient-to-br from-[#E4E4E7] to-[#A1A1AA] p-[3px] shrink-0 shadow-lg">
               <div className="w-full h-full rounded-[13px] bg-[#FFFFFF] flex items-center justify-center relative">
                 <QrCode className="w-11 h-11 text-[#111113]" strokeWidth={1.7} />
-                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#1D4ED8] border-2 border-[#141416]" />
+                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#6D28D9] border-2 border-[#141416]" />
               </div>
             </div>
             <div className="space-y-1 min-w-0">
-              <div className="font-mono text-[10px] tracking-[0.14em] text-[#D97706] uppercase">
+              <div className="font-mono text-[10px] tracking-[0.14em] text-[#38BDF8] uppercase">
                 OPTICAL + EDGE NODE
               </div>
               <div className="font-display text-lg font-bold text-white truncate">
@@ -230,27 +259,27 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
             style={{ transform: 'translateZ(20px)' }}
             className="grid grid-cols-3 gap-2 pt-3 border-t border-white/10"
           >
-            <div className="rounded-xl bg-[#1C1C20] border border-white/10 p-2.5">
+            <div className="rounded-xl bg-[#1C1C20] border border-[#6D28D9]/40 p-2.5">
               <div className="font-mono text-[9px] tracking-[0.14em] text-zinc-400 uppercase">
                 DECODE
               </div>
-              <div className="font-mono text-sm font-semibold text-white tabular-nums mt-0.5">
+              <div className="font-mono text-sm font-semibold text-[#C4B5FD] tabular-nums mt-0.5">
                 142 ms
               </div>
             </div>
-            <div className="rounded-xl bg-[#1C1C20] border border-white/10 p-2.5">
+            <div className="rounded-xl bg-[#1C1C20] border border-[#D97706]/40 p-2.5">
               <div className="font-mono text-[9px] tracking-[0.14em] text-zinc-400 uppercase">
                 TRACKS
               </div>
-              <div className="font-mono text-sm font-semibold text-[#D97706] tabular-nums mt-0.5">
+              <div className="font-mono text-sm font-semibold text-[#FCD34D] tabular-nums mt-0.5">
                 4 + 6
               </div>
             </div>
-            <div className="rounded-xl bg-[#1C1C20] border border-white/10 p-2.5">
+            <div className="rounded-xl bg-[#1C1C20] border border-[#059669]/40 p-2.5">
               <div className="font-mono text-[9px] tracking-[0.14em] text-zinc-400 uppercase">
                 SECTORS
               </div>
-              <div className="font-mono text-sm font-semibold text-[#059669] tabular-nums mt-0.5">
+              <div className="font-mono text-sm font-semibold text-[#6EE7B7] tabular-nums mt-0.5">
                 07
               </div>
             </div>

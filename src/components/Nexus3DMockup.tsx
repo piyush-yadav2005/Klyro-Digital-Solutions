@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Bell, Building2, CheckCircle2, Clock, CreditCard, QrCode } from 'lucide-react';
+import { Sparkline } from './Ambient';
+import { TONES } from '../theme/tones';
 
 interface Nexus3DMockupProps {
   onOpenNexusPage?: () => void;
@@ -98,8 +100,8 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
 
                 {/* Precision Camera + Ambient Light Lens Array */}
                 <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#1C1C20] border border-white/10">
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#09090B] border border-[#1D4ED8]/70" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#6D28D9]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#09090B] border border-[#0284C7]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
                 </div>
 
@@ -116,7 +118,7 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                   }
                   className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-200 hover:text-white cursor-pointer"
                 >
-                  <Building2 className="w-3 h-3 text-[#D97706]" />
+                  <Building2 className="w-3 h-3 text-[#FBBF24]" />
                   <span>{branch}</span>
                 </button>
               </div>
@@ -127,9 +129,9 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                 style={{ transform: 'translateZ(18px)' }}
               >
                 {[
-                  { id: 'checkin' as const, label: 'QR Scan Check-In' },
-                  { id: 'digital-id' as const, label: 'Digital ID Badge' },
-                  { id: 'branch-hr' as const, label: 'Overtime & Multi-Branch' },
+                  { id: 'checkin' as const, label: 'QR Scan Check-In', tone: TONES.violet },
+                  { id: 'digital-id' as const, label: 'Digital ID Badge', tone: TONES.sky },
+                  { id: 'branch-hr' as const, label: 'Overtime & Multi-Branch', tone: TONES.amber },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -137,7 +139,7 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                     onClick={() => setScreenMode(tab.id)}
                     className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all whitespace-nowrap cursor-pointer ${
                       screenMode === tab.id
-                        ? 'bg-[#1D4ED8] text-white shadow-sm'
+                        ? `${tab.tone.solid} shadow-sm`
                         : 'text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -148,7 +150,7 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
 
               {/* Live Screen Content */}
               <div
-                className="relative z-10 rounded-2xl border border-white/10 bg-[#1B1B1F] p-4 sm:p-5 min-h-[188px] flex flex-col justify-between"
+                className="relative z-10 rounded-2xl border border-white/10 bg-[#1B1B1F] p-4 sm:p-5 min-h-[196px] flex flex-col justify-between"
                 style={{ transform: 'translateZ(26px)' }}
               >
                 {screenMode === 'checkin' && (
@@ -157,7 +159,7 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                       <QrCode className="w-16 h-16 text-[#111113]" strokeWidth={1.65} />
                     </div>
                     <div className="flex-1 min-w-0 space-y-1.5">
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#059669]">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#6EE7B7]">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>OPTICAL CHECK-IN VERIFIED · 142ms</span>
                       </div>
@@ -168,13 +170,21 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                         {branch} Main Entrance · 08:54 AM IST · Offline Encrypted Buffer Ready
                       </div>
                     </div>
+                    <Sparkline
+                      data={[40, 52, 48, 66, 72, 85, 92]}
+                      tone="mint"
+                      mode="bars"
+                      width={74}
+                      height={34}
+                      className="hidden sm:block"
+                    />
                   </div>
                 )}
 
                 {screenMode === 'digital-id' && (
                   <div className="flex items-center justify-between gap-4">
                     <div className="space-y-1.5">
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#60A5FA]">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#7DD3FC]">
                         <CreditCard className="w-3.5 h-3.5" />
                         <span>CRYPTOGRAPHIC SMART CREDENTIAL</span>
                       </div>
@@ -200,25 +210,34 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                       <span className="font-mono text-zinc-300 tracking-[0.12em] uppercase">
                         CENTRALISED HR TELEMETRY
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[#D97706] font-mono">
+                      <span className="inline-flex items-center gap-1 text-[#FCD34D] font-mono">
                         <Bell className="w-3 h-3" />2 HR Alerts
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-2.5">
-                      <div className="rounded-xl bg-[#141416] border border-white/10 p-2.5">
+                      <div className="rounded-xl bg-[#141416] border border-[#6D28D9]/40 p-2.5">
                         <div className="text-[10px] text-zinc-400">Active Branches</div>
-                        <div className="font-display text-lg font-bold text-white tabular-nums">03</div>
-                      </div>
-                      <div className="rounded-xl bg-[#141416] border border-white/10 p-2.5">
-                        <div className="text-[10px] text-zinc-400">On-Time Staff</div>
-                        <div className="font-display text-lg font-bold text-[#059669] tabular-nums">
-                          148
+                        <div className="flex items-end justify-between mt-0.5">
+                          <div className="font-display text-lg font-bold text-[#C4B5FD] tabular-nums">03</div>
+                          <Sparkline data={[2, 2, 3, 3, 3]} tone="violet" width={42} height={18} />
                         </div>
                       </div>
-                      <div className="rounded-xl bg-[#141416] border border-white/10 p-2.5">
+                      <div className="rounded-xl bg-[#141416] border border-[#059669]/40 p-2.5">
+                        <div className="text-[10px] text-zinc-400">On-Time Staff</div>
+                        <div className="flex items-end justify-between mt-0.5">
+                          <div className="font-display text-lg font-bold text-[#6EE7B7] tabular-nums">
+                            148
+                          </div>
+                          <Sparkline data={[110, 124, 136, 142, 148]} tone="mint" mode="bars" width={42} height={18} />
+                        </div>
+                      </div>
+                      <div className="rounded-xl bg-[#141416] border border-[#D97706]/40 p-2.5">
                         <div className="text-[10px] text-zinc-400">Overtime Logged</div>
-                        <div className="font-mono text-lg font-bold text-[#D97706] tabular-nums">
-                          +14.5h
+                        <div className="flex items-end justify-between mt-0.5">
+                          <div className="font-mono text-base font-bold text-[#FCD34D] tabular-nums">
+                            +14.5h
+                          </div>
+                          <Sparkline data={[4, 8, 6, 12, 14]} tone="amber" width={36} height={18} />
                         </div>
                       </div>
                     </div>
@@ -227,7 +246,7 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
 
                 {/* Bottom Terminal Footer */}
                 <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400">
-                  <span className="inline-flex items-center gap-1.5 font-mono tabular-nums text-[#D97706]">
+                  <span className="inline-flex items-center gap-1.5 font-mono tabular-nums text-[#FCD34D]">
                     <Clock className="w-3 h-3" />
                     TARGET LAUNCH: 1 JANUARY 2027
                   </span>
@@ -235,7 +254,7 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                     <button
                       type="button"
                       onClick={onOpenNexusPage}
-                      className="font-mono text-white hover:text-[#60A5FA] cursor-pointer"
+                      className="font-mono text-white hover:text-[#7DD3FC] cursor-pointer"
                     >
                       Open Full Simulator →
                     </button>
