@@ -2,6 +2,8 @@
 
 Flagship web platform for **KLYRO**, a diversified hardware technology venture under **Belvo Ventures Group (BVG)** engineering intelligent hardware and connected systems across corporate workplaces, education, security, mobility, consumer devices, and industrial IoT.
 
+# Live site : https://klyro-digital-solutions.onrender.com****
+
 ## Features
 
 - **Multi-View Hardware Ecosystem (12 Pages):** Home, About & Ecosystem Topology, Products Catalogue, Product Specifications (`/products/:slug`), Solutions Architecture, Industries Blueprints, KLYRO NEXUS Flagship Launch, KLYRO LABS R&D, KLYRO FUTURE Roadmap, Support & API Hub, Contact, and Admin CMS.
