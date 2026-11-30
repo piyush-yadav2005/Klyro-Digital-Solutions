@@ -214,7 +214,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E2E2DF] text-sm">
-                {SITEMAP_BLUEPRINT.map((row) => (
+                {SITEMAP_BLUEPRINT.filter((row) => row.route !== '/products/:slug').map((row) => (
                   <tr key={row.route} className="hover:bg-[#F7F7F5]">
                     <td className="py-3 pr-4 font-medium text-[#111113] whitespace-nowrap">
                       {row.route.includes(':') ? (

@@ -41,7 +41,7 @@ export const BELVO_HQ_INFO = {
   parentCompany: 'Belvo Ventures Group (BVG)',
   brandName: 'KLYRO Hardware Technologies',
   hqCity: 'Mumbai, India',
-  hqAddress: 'Belvo Ventures Group (BVG), Bandra-Kurla Complex (BKC), Mumbai 400051, Maharashtra, India',
+  hqAddress: '1st Floor, 271 Business Park, Model Industrial Estate, Near Virwani Industrial Estate, Off Western Express Highway, Vishveshwar Nagar, Goregaon East, Mumbai, Maharashtra 400063.',
   enterpriseEmail: 'enterprise@klyrotech.com',
   alliancesEmail: 'alliances@belvoventures.com',
   supportEmail: 'support@klyrotech.com',
