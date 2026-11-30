@@ -13,7 +13,12 @@ import {
   ScanFace,
   ShieldCheck,
 } from 'lucide-react';
-import type { LabUpdate, Product, ProductCategory } from '../types/klyro';
+import type {
+  HardwareVisualVariant,
+  LabUpdate,
+  Product,
+  ProductCategory,
+} from '../types/klyro';
 import { BELVO_HQ_INFO, INDUSTRIES_DATA, WHY_KLYRO_PILLARS } from '../data/klyroContent';
 import { StatusIndicator } from '../components/StatusIndicator';
 import { EnquiryForm } from '../components/EnquiryForm';
@@ -61,6 +66,15 @@ const SURFACE_META: Record<string, { code: string }> = {
   'digital-identity-solutions': { code: 'K-DID' },
   'biometric-technology': { code: 'K-BIO' },
   'gps-tracking-solutions': { code: 'K-GPS' },
+};
+
+const FUTURE_VISUAL_MAP: Record<string, HardwareVisualVariant> = {
+  'smart-workplace-devices': 'workplace-hub',
+  'educational-hardware': 'classroom-display',
+  'smart-security-devices': 'security-lock',
+  'gps-mobility-hardware': 'gps-tracker',
+  'consumer-electronics': 'consumer-frame',
+  'industrial-iot-devices': 'iot-sensor',
 };
 
 const PLATFORM_TICKER_ITEMS: SignalTickerItem[] = [
@@ -180,14 +194,16 @@ export function HomePage({
               transition={{ duration: 0.55, ease: KLYRO_EASE }}
               className="lg:col-span-6 space-y-6"
             >
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
+              <div className="pt-3 border-t border-black/10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
                 <span className="w-2 h-2 rounded-full bg-[#6D28D9]" aria-hidden="true" />
                 <span>A Belvo Ventures Group Venture</span>
               </div>
 
-              <h1 className="font-display text-[clamp(2.5rem,5vw,4.1rem)] font-extrabold tracking-[-0.03em] text-[#111113] leading-[1.04] text-balance">
-                Engineering Tomorrow.{' '}
-                <span className={SPECTRUM_GRADIENT_TEXT}>Connecting Today.</span>
+              <h1 className="font-display text-[clamp(2.35rem,4.1vw,3.85rem)] font-extrabold tracking-[-0.04em] text-[#111113] leading-[0.98]">
+                Engineering Tomorrow.
+                <span className={`block w-fit mt-1.5 font-editorial-serif font-normal ${SPECTRUM_GRADIENT_TEXT}`}>
+                  Connecting Today.
+                </span>
               </h1>
 
               <p className="text-base sm:text-lg text-[#52525B] leading-relaxed max-w-xl">
@@ -270,12 +286,13 @@ export function HomePage({
       {/* Section 2: Explore Our Ecosystem */}
       <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 py-24 space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
+          <div className="space-y-3 max-w-2xl pt-4 border-t border-black/10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
               02. Explore Our Ecosystem
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
-              Four initial hardware pillars—built to expand into ten categories.
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113] text-balance">
+              Four initial hardware pillars—built to expand{' '}
+              <span className="font-editorial-serif font-normal">into ten categories</span>.
             </h2>
             <p className="text-base text-[#52525B] leading-relaxed">
               KLYRO is not just an attendance company. QR access, digital identity, biometrics, and GPS telemetry anchor an expanding multi-category hardware platform.
@@ -444,24 +461,34 @@ export function HomePage({
                 Explore All 10 Categories →
               </button>
             </div>
-            <RevealStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <RevealStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {futureCategories.map((cat) => {
                 const tileTone = getCapabilityTone(cat.slug);
+                const visualVariant = FUTURE_VISUAL_MAP[cat.slug] ?? 'iot-sensor';
                 return (
                   <RevealItem key={cat.id}>
                     <Tilt3DCard
                       onClick={() => onNavigate('/solutions')}
-                      className={`h-full rounded-2xl border ${tileTone.border} bg-[#FFFFFF] p-5 ${tileTone.hoverBorder} cursor-pointer overflow-hidden`}
+                      className={`h-full rounded-2xl border ${tileTone.border} bg-[#FFFFFF] p-4 ${tileTone.hoverBorder} cursor-pointer overflow-hidden`}
                     >
-                      <div className={`h-0.5 w-12 rounded-full bg-gradient-to-r ${tileTone.railGradient} mb-3`} />
-                      <div className={`font-mono text-[10px] uppercase tracking-[0.14em] ${tileTone.ink}`}>
-                        Future Vertical
-                      </div>
-                      <div className="font-display text-base font-bold text-[#111113] mt-1">
-                        {cat.name}
-                      </div>
-                      <div className="text-xs text-[#52525B] mt-1.5 line-clamp-2">
-                        {cat.capabilities.slice(0, 3).join(' · ')}
+                      <div className="space-y-3.5">
+                        <HardwareVisual
+                          variant={visualVariant}
+                          name={cat.name}
+                          status="Concept Stage"
+                          compact
+                        />
+                        <div className="px-1.5 pb-1">
+                          <div className={`font-mono text-[10px] uppercase tracking-[0.16em] ${tileTone.ink}`}>
+                            Future Vertical
+                          </div>
+                          <div className="font-display text-base font-bold text-[#111113] mt-1">
+                            {cat.name}
+                          </div>
+                          <div className="text-xs text-[#52525B] mt-1.5 line-clamp-2">
+                            {cat.capabilities.slice(0, 3).join(' · ')}
+                          </div>
+                        </div>
                       </div>
                     </Tilt3DCard>
                   </RevealItem>
@@ -474,20 +501,20 @@ export function HomePage({
 
       {/* Section 3: Featured Product — KLYRO NEXUS (Anodized Graphite Studio Stage) */}
       <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
-        <div className="relative overflow-hidden rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="relative overflow-hidden rounded-3xl bg-[#121215] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <AuroraField variant="dark" />
           <GridCurtain variant="dark" />
           <GlideGraph tone="violet" variant="dark" className="opacity-40" />
 
           <div className="relative z-10 lg:col-span-5 space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCD34D] font-semibold">
+            <div className="pt-3 border-t border-white/15 flex flex-wrap items-center gap-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FCD34D] font-semibold">
                 03. Featured Product
               </span>
               <StatusIndicator status="Coming Soon" showLaunchHint onDarkStage />
             </div>
 
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-tight">
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] leading-[0.96]">
               <span className={SPECTRUM_GRADIENT_LIGHT_TEXT}>KLYRO NEXUS</span>
             </h2>
 
@@ -538,12 +565,13 @@ export function HomePage({
         <AuroraField variant="soft" className="opacity-75" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0369A1] font-medium">
+            <div className="space-y-3 max-w-2xl pt-4 border-t border-black/10">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0369A1] font-medium">
                 04. Solutions by Industry
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
-                Engineered for seven sectors from one connected hardware foundation.
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113] text-balance">
+                Engineered for{' '}
+                <span className="font-editorial-serif font-normal">seven sectors</span> from one connected hardware foundation.
               </h2>
             </div>
             <button
@@ -659,18 +687,19 @@ export function HomePage({
 
       {/* Section 5: Innovation & Research — KLYRO LABS (Anodized Graphite Studio Stage) */}
       <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
-        <div className="relative overflow-hidden rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 space-y-12">
+        <div className="relative overflow-hidden rounded-3xl bg-[#121215] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 space-y-12">
           <AuroraField variant="dark" />
           <GridCurtain variant="dark" />
           <GlideGraph tone="spectrum" variant="dark" className="opacity-45" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCD34D]">
+            <div className="space-y-3 max-w-2xl pt-4 border-t border-white/15">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FCD34D]">
                 05. Innovation & Research · KLYRO LABS
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white text-balance">
-                Continuous R&D across edge AI sensors, optics, and IoT prototypes.
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[0.96] text-white text-balance">
+                Continuous R&D across edge AI sensors,{' '}
+                <span className="font-editorial-serif font-normal text-[#FCD34D]">optics, and IoT prototypes</span>.
               </h2>
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                 KLYRO LABS serves as our embedded engineering division inside Belvo Ventures Group—prototyping custom PCB hardware, cryptographic authentication, and industrial telemetry meshes.
@@ -780,12 +809,13 @@ export function HomePage({
         <AuroraField variant="cool" className="opacity-70" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#047857] font-medium">
+            <div className="space-y-3 max-w-2xl pt-4 border-t border-black/10">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857] font-medium">
                 06. Upcoming Launches · KLYRO FUTURE
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
-                Transparent release pipeline—engineered toward 1 January 2027.
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113] text-balance">
+                Transparent release pipeline—engineered{' '}
+                <span className="font-editorial-serif font-normal">toward 1 January 2027</span>.
               </h2>
             </div>
             <button
@@ -892,12 +922,13 @@ export function HomePage({
         <AuroraField variant="warm" className="opacity-65" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#BE123C] font-medium">
+            <div className="space-y-3 max-w-2xl pt-4 border-t border-black/10">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#BE123C] font-medium">
                 07. Why KLYRO?
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
-                Five architectural pillars behind every connected device we ship.
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113] text-balance">
+                Five architectural pillars behind{' '}
+                <span className="font-editorial-serif font-normal">every connected device</span> we ship.
               </h2>
               <p className="text-base text-[#52525B] leading-relaxed">
                 Built under Belvo Ventures Group (BVG) to deliver lasting industrial design, seamless software APIs, and cross-industry scalability.
@@ -1015,12 +1046,13 @@ export function HomePage({
           {/* Section 8 Main Conversion Split */}
           <RevealBlock className="relative overflow-hidden rounded-3xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[3px] spectrum-rule" />
-            <div id="contact-enquiries" className="lg:col-span-5 space-y-5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6]">
+            <div id="contact-enquiries" className="lg:col-span-5 space-y-5 pt-4 border-t border-black/10">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6]">
                 08. Contact & Business Enquiries
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
-                Partner with Belvo Ventures Group on your hardware deployment.
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113] text-balance">
+                Partner with Belvo Ventures Group on{' '}
+                <span className="font-editorial-serif font-normal">your hardware deployment</span>.
               </h2>
               <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
                 Request a hardware quotation, schedule a live KLYRO NEXUS product demo, or structure an institutional contract and OEM partnership.

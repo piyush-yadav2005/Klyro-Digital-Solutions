@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Switzer", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Switzer", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -13,20 +14,41 @@
     color: #111113;
     scroll-behavior: smooth;
     color-scheme: light;
-    line-height: 1.65;
+    line-height: 1.6;
   }
 
   body {
     background-color: #F7F7F5;
     color: #111113;
-    line-height: 1.65;
+    line-height: 1.6;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+  }
+
+  h3, h4, h5, h6 {
     font-family: var(--font-display);
     text-wrap: balance;
     letter-spacing: -0.03em;
   }
+}
+
+.font-editorial-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.swiss-micro {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .tabular-nums {
@@ -41,12 +63,12 @@
     radial-gradient(ellipse 45% 40% at 15% 20%, rgba(2, 132, 199, 0.04) 0%, transparent 70%);
 }
 
-/* Precision Anodized Graphite Hardware Stage */
+/* Precision Anodized Graphite Hardware Stage (#121215) */
 .anodized-stage {
-  background-color: #141416;
+  background-color: #121215;
   background-image:
     radial-gradient(ellipse 65% 55% at 50% 0%, rgba(109, 40, 217, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 45% 40% at 85% 90%, rgba(217, 119, 6, 0.08) 0%, transparent 70%);
+    radial-gradient(ellipse 45% 40% at 85% 90%, rgba(2, 132, 199, 0.09) 0%, transparent 70%);
 }
 
 /* Six-Accent Spectrum Rule & Console Rail */
@@ -74,6 +96,24 @@
   );
 }
 
+.spectrum-text {
+  background-image: linear-gradient(90deg, #6D28D9 0%, #C026D3 28%, #E11D48 56%, #D97706 78%, #0284C7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-right: 0.08em;
+}
+
+.spectrum-text-light {
+  background-image: linear-gradient(90deg, #A78BFA 0%, #F0ABFC 28%, #FB7185 56%, #FBBF24 78%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-right: 0.08em;
+}
+
 /* Architectural CAD Blueprint Hairline Grid */
 .cad-blueprint-grid {
   background-image:
@@ -89,7 +129,7 @@
   background-size: 20px 20px;
 }
 
-/* Transform/Opacity-Only Ambient Keyframes */
+/* Transform/Opacity-Only Ambient & Hardware Keyframes */
 @keyframes aurora-drift-a {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -169,6 +209,97 @@
   }
 }
 
+@keyframes scan-sweep-y {
+  0%, 100% {
+    transform: translate3d(0, -14px, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, 14px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes nexus-scan-sweep {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 420%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes nfc-wave-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes aperture-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aperture-rotate-rev {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes led-breathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes circuit-pulse-x {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes topology-packet-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
 .animate-aurora-a {
   animation: aurora-drift-a 24s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
@@ -202,6 +333,38 @@
   animation-play-state: paused;
 }
 
+.animate-scan-sweep-y {
+  animation: scan-sweep-y 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-nexus-scan {
+  animation: nexus-scan-sweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-nfc-wave {
+  animation: nfc-wave-pulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-aperture-spin {
+  animation: aperture-rotate 14s linear infinite;
+}
+
+.animate-aperture-spin-rev {
+  animation: aperture-rotate-rev 10s linear infinite;
+}
+
+.animate-led-breathe {
+  animation: led-breathe 3s ease-in-out infinite;
+}
+
+.animate-circuit-pulse {
+  animation: circuit-pulse-x 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-topology-dash {
+  animation: topology-packet-dash 2.2s linear infinite;
+}
+
 .perspective-floor-grid-cad {
   background-image:
     linear-gradient(to right, rgba(17, 17, 19, 0.055) 1px, transparent 1px),
@@ -230,7 +393,15 @@
   .animate-grid-curtain,
   .animate-glide-trace,
   .animate-glide-bar,
-  .animate-signal-marquee {
+  .animate-signal-marquee,
+  .animate-scan-sweep-y,
+  .animate-nexus-scan,
+  .animate-nfc-wave,
+  .animate-aperture-spin,
+  .animate-aperture-spin-rev,
+  .animate-led-breathe,
+  .animate-circuit-pulse,
+  .animate-topology-dash {
     animation: none !important;
     transform: none !important;
   }

@@ -159,9 +159,17 @@ export function NexusSimulator() {
 
       {/* Main Interactive Frame */}
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        {/* Left: Recessed Anodized Graphite Tablet Hardware Screen */}
-        <div className="relative overflow-hidden lg:col-span-7 p-6 sm:p-8 bg-[#141416] flex flex-col justify-between text-[#FAFAFA]">
+        {/* Left: Recessed Anodized Graphite Tablet Hardware Screen (#121215) */}
+        <div className="relative overflow-hidden lg:col-span-7 p-6 sm:p-8 bg-[#121215] flex flex-col justify-between text-[#FAFAFA]">
           <GlideGraph tone="spectrum" variant="dark" className="opacity-45" />
+          <div
+            aria-hidden="true"
+            className="scanSweep animate-nexus-scan pointer-events-none absolute inset-x-0 top-0 h-16 z-0 will-change-transform"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(2,132,199,0) 0%, rgba(56,189,248,0.12) 55%, rgba(29,78,216,0.28) 98%, rgba(56,189,248,0.45) 100%)',
+            }}
+          />
           <div className="relative z-10 flex items-center justify-between text-xs text-zinc-400 mb-6">
             <span className="font-display font-semibold tracking-[0.2em] text-white">
               KLYRO NEXUS · {selectedBranch}
@@ -172,10 +180,14 @@ export function NexusSimulator() {
           </div>
 
           {activeTab === 'terminal' && (
-            <div className="relative z-10 rounded-2xl border border-white/10 bg-[#1B1B1F]/95 backdrop-blur-sm p-6 space-y-6">
+            <div className="relative z-10 rounded-2xl border border-white/10 bg-[#18181C]/95 backdrop-blur-sm p-6 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-                <div className="w-28 h-28 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0">
+                <div className="relative w-28 h-28 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0 overflow-hidden">
                   <QrCode className="w-24 h-24 text-[#111113]" strokeWidth={1.6} />
+                  <div
+                    aria-hidden="true"
+                    className="animate-scan-sweep-y absolute inset-x-2 top-1/2 h-[2px] bg-[#0284C7] shadow-[0_0_8px_#0284C7]"
+                  />
                 </div>
                 <div className="space-y-2">
                   <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#FCD34D]">

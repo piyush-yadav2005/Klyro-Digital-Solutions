@@ -32,12 +32,15 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <GridCurtain variant="light" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
+            <div className="pt-3 border-t border-black/10 font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
               About KLYRO · Belvo Ventures Group (BVG)
             </div>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111113] leading-tight text-balance">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-[#111113] leading-[0.96] text-balance">
               Built inside Belvo Ventures Group to engineer{' '}
-              <span className={SPECTRUM_GRADIENT_TEXT}>connected hardware</span> for tomorrow.
+              <span className={`font-editorial-serif font-normal ${SPECTRUM_GRADIENT_TEXT}`}>
+                connected hardware
+              </span>{' '}
+              for tomorrow.
             </h1>
             <p className="text-base text-[#52525B] leading-relaxed">
               KLYRO is a hardware technology venture under{' '}
@@ -76,11 +79,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
       {/* Interactive Ecosystem Topology */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-24 space-y-8">
-        <div className="space-y-2 max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
+        <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
             01. Group & Platform Topology
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111113]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
             How Belvo Ventures Group, KLYRO, NEXUS, LABS, and FUTURE connect.
           </h2>
         </div>
@@ -88,21 +91,23 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <EcosystemTopology onNavigate={onNavigate} />
       </section>
 
-      {/* Brand Positioning Hierarchy inside Anodized Graphite Studio Stage */}
+      {/* Brand Positioning Hierarchy inside Anodized Graphite Studio Stage (#121215) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
-        <div className="relative overflow-hidden rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 space-y-8">
+        <div className="relative overflow-hidden rounded-3xl bg-[#121215] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 space-y-8">
           <AuroraField variant="dark" />
           <GridCurtain variant="dark" />
           <GlideGraph tone="spectrum" variant="dark" className="opacity-45" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCD34D]">
+            <div className="space-y-2 max-w-2xl pt-4 border-t border-white/15">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FCD34D]">
                 02. Brand Architecture
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-white">
                 Four distinct pillars under{' '}
-                <span className={SPECTRUM_GRADIENT_LIGHT_TEXT}>one hardware identity</span>.
+                <span className={`font-editorial-serif font-normal ${SPECTRUM_GRADIENT_LIGHT_TEXT}`}>
+                  one hardware identity
+                </span>.
               </h2>
             </div>
             <ChartChip
@@ -141,12 +146,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
       {/* Future Business Model */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-24 space-y-8">
-        <div className="space-y-2 max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0369A1] font-medium">
+        <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0369A1] font-medium">
             03. Commercial Architecture
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111113]">
-            Flexible engagement models built for enterprises and institutions.
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
+            Flexible engagement models built for{' '}
+            <span className="font-editorial-serif font-normal">enterprises and institutions</span>.
           </h2>
         </div>
 

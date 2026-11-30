@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Tilt3DCard } from './Tilt3DCard';
 import { GridCurtain, Sparkline } from './Ambient';
@@ -78,6 +79,7 @@ interface EcosystemTopologyProps {
 }
 
 export function EcosystemTopology({ onNavigate }: EcosystemTopologyProps) {
+  const prefersReduced = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string>('klyro');
   const activeNode = NODES.find((n) => n.id === selectedId) ?? NODES[1];
   const activeTone = TONES[activeNode.tone];
@@ -90,11 +92,11 @@ export function EcosystemTopology({ onNavigate }: EcosystemTopologyProps) {
       <button
         type="button"
         onClick={() => setSelectedId(nodeId)}
-        className={`${widthClass} py-3 px-4 rounded-2xl border text-center transition-all cursor-pointer ${
+        className={`relative z-10 ${widthClass} py-3 px-4 rounded-2xl border text-center transition-all cursor-pointer ${
           isActive
             ? `${t.solid} shadow-sm`
             : darkBase
-              ? 'bg-[#141416] text-white border-[#27272A] hover:border-[#6D28D9]'
+              ? 'bg-[#121215] text-white border-[#27272A] hover:border-[#6D28D9]'
               : `${t.surface} text-[#111113] ${t.border} ${t.hoverBorder}`
         }`}
       >
@@ -113,14 +115,14 @@ export function EcosystemTopology({ onNavigate }: EcosystemTopologyProps) {
           }`}
         >
           {node.id === 'bvg'
-            ? 'Ventures Group'
+            ? 'Institutional Command'
             : node.id === 'klyro'
-              ? 'Hardware Brand'
+              ? 'KLYRO Cloud Mesh'
               : node.id === 'nexus'
-                ? 'Initial Device'
+                ? 'Edge Terminal'
                 : node.id === 'labs'
-                  ? 'Hardware R&D'
-                  : '6 Expansion Categories'}
+                  ? 'R&D Prototypes'
+                  : '6 Expansion Tracks'}
         </div>
       </button>
     );
@@ -128,22 +130,92 @@ export function EcosystemTopology({ onNavigate }: EcosystemTopologyProps) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-      {/* Left: Interactive Node Network Map */}
+      {/* Left: Animated SVG + CSS Hardware Architecture & Telemetry Packet Topology */}
       <Tilt3DCard
         maxTilt={4}
         className="relative overflow-hidden lg:col-span-6 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8"
       >
         <GridCurtain variant="light" />
         <div className="relative z-10 h-full flex flex-col justify-between">
-          <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#52525B]">
-            Ecosystem Topology · Select Node to Inspect
+          <div className="flex items-center justify-between gap-2">
+            <span className="swiss-micro text-[#52525B]">
+              Edge Hardware → KLYRO Cloud → Institutional Command
+            </span>
           </div>
 
-          <div className="my-8 relative flex flex-col items-center gap-6">
+          <div className="my-8 relative flex flex-col items-center gap-7">
+            {/* Animated SVG Telemetry Bus Lines & Flowing Packet Pulses */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 400 240"
+              className="pointer-events-none absolute inset-0 w-full h-full"
+              preserveAspectRatio="none"
+            >
+              {/* Top KLYRO Cloud to Center BELVO Command */}
+              <path
+                d="M 200 42 L 200 112"
+                fill="none"
+                stroke={TONES.sky.hex}
+                strokeWidth="1.5"
+                strokeOpacity="0.45"
+                strokeDasharray="6 6"
+                className={prefersReduced ? '' : 'animate-topology-dash'}
+              />
+              {/* Bottom FUTURE to Center BELVO Command */}
+              <path
+                d="M 200 198 L 200 128"
+                fill="none"
+                stroke={TONES.mint.hex}
+                strokeWidth="1.5"
+                strokeOpacity="0.45"
+                strokeDasharray="6 6"
+                className={prefersReduced ? '' : 'animate-topology-dash'}
+              />
+              {/* Left NEXUS Edge to Center BELVO Command */}
+              <path
+                d="M 74 120 L 152 120"
+                fill="none"
+                stroke={TONES.amber.hex}
+                strokeWidth="1.5"
+                strokeOpacity="0.5"
+                strokeDasharray="6 6"
+                className={prefersReduced ? '' : 'animate-topology-dash'}
+              />
+              {/* Right LABS R&D to Center BELVO Command */}
+              <path
+                d="M 326 120 L 248 120"
+                fill="none"
+                stroke={TONES.magenta.hex}
+                strokeWidth="1.5"
+                strokeOpacity="0.5"
+                strokeDasharray="6 6"
+                className={prefersReduced ? '' : 'animate-topology-dash'}
+              />
+              {/* Cross-Mesh Links */}
+              <path
+                d="M 180 42 C 110 56, 86 80, 74 102"
+                fill="none"
+                stroke={TONES.violet.hex}
+                strokeWidth="1.25"
+                strokeOpacity="0.35"
+                strokeDasharray="5 7"
+                className={prefersReduced ? '' : 'animate-topology-dash'}
+              />
+              <path
+                d="M 220 42 C 290 56, 314 80, 326 102"
+                fill="none"
+                stroke={TONES.coral.hex}
+                strokeWidth="1.25"
+                strokeOpacity="0.35"
+                strokeDasharray="5 7"
+                className={prefersReduced ? '' : 'animate-topology-dash'}
+              />
+            </svg>
+
             {/* Top Node: KLYRO */}
             {renderNodeButton('klyro', 'w-48')}
 
-            {/* Middle Row: NEXUS - BVG - LABS */}
+            {/* Middle Row: NEXUS - BELVO - LABS */}
             <div className="grid grid-cols-3 gap-3 sm:gap-5 w-full items-center">
               {renderNodeButton('nexus')}
               {renderNodeButton('bvg', 'py-4', true)}
@@ -154,8 +226,9 @@ export function EcosystemTopology({ onNavigate }: EcosystemTopologyProps) {
             {renderNodeButton('future', 'w-52')}
           </div>
 
-          <div className="text-[11px] font-mono text-[#52525B]">
-            Structural hierarchy · Zero siloed hardware dependencies
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#52525B] pt-3 border-t border-black/10">
+            <span>Structural hierarchy · Zero siloed hardware</span>
+            <span className="text-[#059669]">API MESH ACTIVE</span>
           </div>
         </div>
       </Tilt3DCard>
@@ -194,8 +267,8 @@ export function EcosystemTopology({ onNavigate }: EcosystemTopologyProps) {
               {activeNode.description}
             </p>
 
-            <div className="pt-4 border-t border-[#E2E2DF] space-y-2">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#52525B]">
+            <div className="pt-4 border-t border-black/10 space-y-2">
+              <div className="swiss-micro text-[#52525B]">
                 Connected Systems
               </div>
               <div className="flex flex-wrap gap-2">
@@ -209,7 +282,7 @@ export function EcosystemTopology({ onNavigate }: EcosystemTopologyProps) {
             </div>
           </div>
 
-          <div className="pt-6 mt-6 border-t border-[#E2E2DF] flex items-center justify-between">
+          <div className="pt-6 mt-6 border-t border-black/10 flex items-center justify-between">
             <span className="text-xs text-[#52525B]">Navigate directly to division</span>
             <button
               type="button"

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import type { Product, ProductCategory } from '../types/klyro';
+import type { HardwareVisualVariant, Product, ProductCategory } from '../types/klyro';
+import { HardwareVisual } from '../components/HardwareVisual';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import {
   AuroraField,
@@ -21,6 +22,19 @@ interface SolutionsPageProps {
   onNavigate: (path: string) => void;
 }
 
+const CATEGORY_VISUAL_MAP: Record<string, HardwareVisualVariant> = {
+  'qr-based-technology': 'qr-gate',
+  'digital-identity-solutions': 'digital-id',
+  'biometric-technology': 'biometric-node',
+  'gps-tracking-solutions': 'gps-tracker',
+  'smart-workplace-devices': 'workplace-hub',
+  'educational-hardware': 'classroom-display',
+  'smart-security-devices': 'security-lock',
+  'gps-mobility-hardware': 'gps-tracker',
+  'consumer-electronics': 'consumer-frame',
+  'industrial-iot-devices': 'iot-sensor',
+};
+
 export function SolutionsPage({ categories, products, onNavigate }: SolutionsPageProps) {
   const [tierFilter, setTierFilter] = useState<'all' | 'initial' | 'future'>('all');
   const initialCategories = categories.filter((c) => c.tier === 'initial');
@@ -32,13 +46,15 @@ export function SolutionsPage({ categories, products, onNavigate }: SolutionsPag
         <AuroraField variant="hero" />
         <GridCurtain variant="light" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-4 max-w-3xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
+          <div className="space-y-4 max-w-3xl pt-3 border-t border-black/10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
               Hardware Solutions Architecture
             </div>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111113] text-balance">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113] text-balance">
               Four foundational solution tracks—engineered to expand across{' '}
-              <span className={SPECTRUM_GRADIENT_TEXT}>six future hardware verticals</span>.
+              <span className={`font-editorial-serif font-normal ${SPECTRUM_GRADIENT_TEXT}`}>
+                six future hardware verticals
+              </span>.
             </h1>
             <p className="text-base text-[#52525B] leading-relaxed">
               KLYRO begins with QR-based technology, digital identity, biometrics, and GPS tracking solutions while building toward smart workplaces, educational hardware, smart security, mobility, consumer electronics, and industrial IoT.
@@ -72,11 +88,11 @@ export function SolutionsPage({ categories, products, onNavigate }: SolutionsPag
       {/* Part 1: Four Initial Solution Categories */}
       {(tierFilter === 'all' || tierFilter === 'initial') && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-24 space-y-8">
-          <div className="space-y-2">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
+          <div className="space-y-2 pt-4 border-t border-black/10 max-w-2xl">
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
               01. Initial Solution Categories
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
               Core hardware & software foundations
             </h2>
           </div>
@@ -86,6 +102,7 @@ export function SolutionsPage({ categories, products, onNavigate }: SolutionsPag
               const linkedProducts = products.filter((p) => p.categorySlug === cat.slug);
               const letter = String.fromCharCode(65 + idx);
               const tone = getCapabilityTone(cat.slug);
+              const visualVariant = CATEGORY_VISUAL_MAP[cat.slug] ?? 'nexus-terminal';
               return (
                 <Tilt3DCard
                   key={cat.id}
@@ -96,8 +113,17 @@ export function SolutionsPage({ categories, products, onNavigate }: SolutionsPag
                     aria-hidden="true"
                     className={`absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${tone.railGradient}`}
                   />
-                  <div className="pl-2 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <div className="lg:col-span-6 space-y-3">
+                  <div className="pl-2 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-4">
+                      <HardwareVisual
+                        variant={visualVariant}
+                        name={cat.name}
+                        status={linkedProducts[0]?.status ?? 'Under Development'}
+                        compact
+                      />
+                    </div>
+
+                    <div className="lg:col-span-4 space-y-3">
                       <div className="flex items-center justify-between gap-4">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-mono uppercase tracking-[0.12em] ${tone.pastel}`}>
                           Category {letter} · Initial Focus
@@ -118,11 +144,11 @@ export function SolutionsPage({ categories, products, onNavigate }: SolutionsPag
                       </p>
                     </div>
 
-                    <div className="lg:col-span-6 space-y-4 pt-4 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-[#E2E2DF]">
+                    <div className="lg:col-span-4 space-y-4 pt-4 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-[#E2E2DF]">
                       <div className="text-xs font-semibold text-[#111113]">
                         Included Capabilities
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-1 gap-2">
                         {cat.capabilities.map((cap) => (
                           <div
                             key={cap}
@@ -160,21 +186,23 @@ export function SolutionsPage({ categories, products, onNavigate }: SolutionsPag
         </section>
       )}
 
-      {/* Part 2: Six Future Product Expansion Categories inside Anodized Graphite Studio Stage */}
+      {/* Part 2: Six Future Product Expansion Categories inside Anodized Graphite Studio Stage (#121215) */}
       {(tierFilter === 'all' || tierFilter === 'future') && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 pb-24">
-          <div className="relative overflow-hidden rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 space-y-8">
+          <div className="relative overflow-hidden rounded-3xl bg-[#121215] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 space-y-8">
             <AuroraField variant="dark" />
             <GridCurtain variant="dark" />
             <GlideGraph tone="spectrum" variant="dark" className="opacity-45" />
 
-            <div className="relative z-10 space-y-2 max-w-2xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCD34D]">
+            <div className="relative z-10 space-y-2 max-w-2xl pt-4 border-t border-white/15">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FCD34D]">
                 02. Future Product Expansion
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-white">
                 Long-term hardware{' '}
-                <span className={SPECTRUM_GRADIENT_LIGHT_TEXT}>exploration categories</span>
+                <span className={`font-editorial-serif font-normal ${SPECTRUM_GRADIENT_LIGHT_TEXT}`}>
+                  exploration categories
+                </span>
               </h2>
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                 These categories represent active exploration and phased development tracks—communicated transparently so partners know what is planned next.
@@ -185,23 +213,32 @@ export function SolutionsPage({ categories, products, onNavigate }: SolutionsPag
               {futureCategories.map((cat, idx) => {
                 const letter = String.fromCharCode(65 + idx);
                 const fTone = getCapabilityTone(cat.slug);
+                const visualVariant = CATEGORY_VISUAL_MAP[cat.slug] ?? 'iot-sensor';
                 return (
                   <Tilt3DCard
                     key={cat.id}
-                    className="rounded-2xl border border-white/10 bg-[#1C1C20]/95 p-6 hover:border-white/25"
+                    className="rounded-2xl border border-white/10 bg-[#18181C]/95 p-5 hover:border-white/25"
                   >
                     <div className="h-full flex flex-col justify-between space-y-5">
-                      <div className="space-y-3">
-                        <div className={`text-[11px] font-mono uppercase tracking-[0.14em] ${fTone.darkInk}`}>
-                          Track {letter} · Future Exploration
+                      <div className="space-y-4">
+                        <HardwareVisual
+                          variant={visualVariant}
+                          name={cat.name}
+                          status="Concept Stage"
+                          compact
+                        />
+                        <div className="space-y-2 px-1">
+                          <div className={`text-[11px] font-mono uppercase tracking-[0.16em] ${fTone.darkInk}`}>
+                            Track {letter} · Future Exploration
+                          </div>
+                          <h3 className="font-display text-lg font-bold text-white">
+                            {cat.name}
+                          </h3>
+                          <p className="text-sm text-zinc-400 leading-relaxed">{cat.summary}</p>
                         </div>
-                        <h3 className="font-display text-lg font-bold text-white">
-                          {cat.name}
-                        </h3>
-                        <p className="text-sm text-zinc-400 leading-relaxed">{cat.summary}</p>
                       </div>
 
-                      <div className="pt-4 border-t border-white/10 space-y-1.5">
+                      <div className="pt-4 border-t border-white/10 space-y-1.5 px-1">
                         {cat.capabilities.map((cap) => (
                           <div key={cap} className="text-xs text-zinc-300 flex items-center gap-2">
                             <span className={`w-1.5 h-1.5 rounded-full ${fTone.dot} shrink-0`} aria-hidden="true" />

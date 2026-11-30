@@ -57,7 +57,7 @@ export function LabsPage({ updates }: LabsPageProps) {
     <div className="bg-[#F7F7F5] text-[#111113] pb-16 space-y-20">
       {/* Anodized Graphite Hardware R&D Stage */}
       <div>
-        <section className="relative overflow-hidden bg-[#141416] anodized-stage text-white py-14 sm:py-20">
+        <section className="relative overflow-hidden bg-[#121215] anodized-stage text-white py-14 sm:py-20">
           <AuroraField variant="dark" />
           <GridCurtain variant="dark" />
           <GlideGraph tone="spectrum" variant="dark" className="opacity-45" />
@@ -66,13 +66,15 @@ export function LabsPage({ updates }: LabsPageProps) {
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-            <div className="space-y-4 max-w-3xl">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCD34D]">
+            <div className="space-y-4 max-w-3xl pt-3 border-t border-white/15">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FCD34D]">
                 KLYRO LABS · Hardware R&D Division
               </div>
-              <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white text-balance">
+              <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[0.96] text-white text-balance">
                 Continuous research into{' '}
-                <span className={SPECTRUM_GRADIENT_LIGHT_TEXT}>what hardware becomes next</span>.
+                <span className={`font-editorial-serif font-normal ${SPECTRUM_GRADIENT_LIGHT_TEXT}`}>
+                  what hardware becomes next
+                </span>.
               </h1>
               <p className="text-base text-zinc-300 leading-relaxed max-w-2xl">
                 KLYRO LABS operates as our dedicated engineering and prototyping division under Belvo Ventures Group—investigating edge AI sensors, IoT connectivity, and multi-category devices beyond our initial product line.
@@ -80,11 +82,11 @@ export function LabsPage({ updates }: LabsPageProps) {
             </div>
 
             <div className="space-y-6">
-              <div className="space-y-1">
-                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">
+              <div className="space-y-1 pt-4 border-t border-white/10">
+                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
                   01. Research Tracks
                 </div>
-                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-white">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-white">
                   Active engineering mandates inside KLYRO LABS
                 </h2>
               </div>
@@ -130,12 +132,13 @@ export function LabsPage({ updates }: LabsPageProps) {
 
       {/* Blog & Innovation Updates */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 space-y-8">
-        <div className="space-y-2 max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-medium">
+        <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
             02. Engineering Journal
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111113]">
-            Blog & Innovation Updates
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
+            Blog &{' '}
+            <span className="font-editorial-serif font-normal">Innovation Updates</span>
           </h2>
         </div>
 

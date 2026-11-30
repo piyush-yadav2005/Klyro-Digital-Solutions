@@ -10,11 +10,18 @@ interface Nexus3DMockupProps {
 
 type ScreenMode = 'checkin' | 'digital-id' | 'branch-hr';
 
+const ANGLE_PRESETS = [
+  { id: 'studio', label: 'Studio Tilt', rx: 4, ry: -6 },
+  { id: 'front', label: 'Front CAD', rx: 0, ry: 0 },
+  { id: 'profile', label: 'Edge Bevel', rx: 6, ry: 12 },
+] as const;
+
 export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMockupProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const targetTilt = useRef({ rx: 4, ry: -6 });
   const currentTilt = useRef({ rx: 4, ry: -6 });
   const [tilt, setTilt] = useState({ rx: 4, ry: -6 });
+  const [anglePreset, setAnglePreset] = useState<(typeof ANGLE_PRESETS)[number]['id']>('studio');
   const [screenMode, setScreenMode] = useState<ScreenMode>('checkin');
   const [branch, setBranch] = useState<'Mumbai HQ' | 'Bengaluru Tech' | 'Pune Campus'>('Mumbai HQ');
 
@@ -45,11 +52,18 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    targetTilt.current = { rx: -py * 10, ry: px * 14 };
+    targetTilt.current = { rx: -py * 11, ry: px * 15 };
   }
 
   function handleMouseLeave() {
-    targetTilt.current = { rx: 4, ry: -6 };
+    const preset = ANGLE_PRESETS.find((p) => p.id === anglePreset) ?? ANGLE_PRESETS[0];
+    targetTilt.current = { rx: preset.rx, ry: preset.ry };
+  }
+
+  function applyAnglePreset(id: (typeof ANGLE_PRESETS)[number]['id']) {
+    setAnglePreset(id);
+    const preset = ANGLE_PRESETS.find((p) => p.id === id) ?? ANGLE_PRESETS[0];
+    targetTilt.current = { rx: preset.rx, ry: preset.ry };
   }
 
   return (
@@ -58,7 +72,7 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ perspective: '1200px' }}
-      className={`relative w-full ${compact ? 'py-2' : 'py-4 sm:py-6'} flex items-center justify-center select-none`}
+      className={`relative w-full ${compact ? 'py-2' : 'py-4 sm:py-6'} flex flex-col items-center justify-center gap-4 select-none`}
     >
       {/* 3D Machined-Aluminum Wall/Entrance Terminal Enclosure */}
       <div
@@ -66,27 +80,43 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
           transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
           transformStyle: 'preserve-3d',
         }}
-        className="relative w-full max-w-[540px] will-change-transform"
+        className="relative w-full max-w-[548px] will-change-transform"
       >
         {/* Subtle Wall-Mount Architectural Backplate Shadow */}
         <div
-          style={{ transform: 'translateZ(-18px)' }}
-          className="absolute inset-4 rounded-[30px] bg-[#111113]/25 blur-2xl pointer-events-none"
+          style={{ transform: 'translateZ(-22px)' }}
+          className="absolute inset-4 rounded-[30px] bg-[#111113]/35 blur-2xl pointer-events-none"
+        />
+
+        {/* CNC Chamfered Rear Sub-Frame */}
+        <div
+          style={{ transform: 'translateZ(-10px)' }}
+          className="absolute inset-1 rounded-[28px] bg-gradient-to-b from-[#71717A] to-[#27272A] border border-white/25 pointer-events-none"
         />
 
         {/* Chamfered Machined Brushed-Aluminum Outer Bezel */}
-        <div className="relative rounded-[28px] p-[7px] bg-gradient-to-br from-[#F4F4F5] via-[#D4D4D8] to-[#8F8F96] shadow-[0_28px_64px_-14px_rgba(17,17,19,0.28)] border border-white/80">
+        <div className="relative rounded-[28px] p-[8px] bg-gradient-to-br from-[#F4F4F5] via-[#D4D4D8] to-[#8F8F96] shadow-[0_28px_64px_-14px_rgba(17,17,19,0.34)] border border-white/85">
           {/* Inner CNC Machined Step */}
-          <div className="rounded-[22px] p-[2px] bg-[#27272A]">
-            {/* Recessed Obsidian Glass Display */}
-            <div className="relative rounded-[20px] bg-[#141416] p-4 sm:p-5 border border-white/10 overflow-hidden">
+          <div className="rounded-[21px] p-[2px] bg-[#27272A]">
+            {/* Recessed Anodized Obsidian Glass Display (#121215) */}
+            <div className="relative rounded-[19px] bg-[#121215] p-4 sm:p-5 border border-white/10 overflow-hidden">
               {/* Subtle Glass Specular Reflection */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.07]"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.08]"
               />
 
-              {/* Top Optical Camera & Sensor Bar */}
+              {/* Animated Cyan / Cobalt Optical Scan Sweep */}
+              <div
+                aria-hidden="true"
+                className="scanSweep animate-nexus-scan pointer-events-none absolute inset-x-0 top-0 h-16 z-0 will-change-transform"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(2,132,199,0) 0%, rgba(56,189,248,0.14) 52%, rgba(29,78,216,0.32) 96%, rgba(56,189,248,0.55) 100%)',
+                }}
+              />
+
+              {/* Top Optical Camera & Sensor Lens Array */}
               <div
                 className="relative z-10 flex items-center justify-between pb-3.5 border-b border-white/10"
                 style={{ transform: 'translateZ(14px)' }}
@@ -98,10 +128,12 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                   </span>
                 </div>
 
-                {/* Precision Camera + Ambient Light Lens Array */}
-                <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#1C1C20] border border-white/10">
+                {/* Precision Optical Lens Array (IR + Optical + Ambient) */}
+                <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#18181C] border border-white/10">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#6D28D9]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#09090B] border border-[#0284C7]" />
+                  <span className="w-3 h-3 rounded-full bg-[#09090B] border border-[#38BDF8]/70 flex items-center justify-center">
+                    <span className="w-1 h-1 rounded-full bg-[#38BDF8]" />
+                  </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
                 </div>
 
@@ -125,7 +157,7 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
 
               {/* Interactive Screen Mode Switcher */}
               <div
-                className="relative z-10 flex items-center gap-1.5 my-3.5 p-1 rounded-xl bg-[#1C1C20] border border-white/10"
+                className="relative z-10 flex items-center gap-1.5 my-3.5 p-1 rounded-xl bg-[#18181C] border border-white/10"
                 style={{ transform: 'translateZ(18px)' }}
               >
                 {[
@@ -150,13 +182,17 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
 
               {/* Live Screen Content */}
               <div
-                className="relative z-10 rounded-2xl border border-white/10 bg-[#1B1B1F] p-4 sm:p-5 min-h-[196px] flex flex-col justify-between"
+                className="relative z-10 rounded-2xl border border-white/10 bg-[#18181C]/95 p-4 sm:p-5 min-h-[196px] flex flex-col justify-between"
                 style={{ transform: 'translateZ(26px)' }}
               >
                 {screenMode === 'checkin' && (
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                    <div className="w-20 h-20 rounded-xl bg-white p-2 flex items-center justify-center shrink-0 shadow-md">
+                    <div className="relative w-20 h-20 rounded-xl bg-white p-2 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
                       <QrCode className="w-16 h-16 text-[#111113]" strokeWidth={1.65} />
+                      <div
+                        aria-hidden="true"
+                        className="animate-scan-sweep-y absolute inset-x-1 top-1/2 h-[2px] bg-[#0284C7] shadow-[0_0_8px_#0284C7]"
+                      />
                     </div>
                     <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#6EE7B7]">
@@ -215,14 +251,14 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-2.5">
-                      <div className="rounded-xl bg-[#141416] border border-[#6D28D9]/40 p-2.5">
+                      <div className="rounded-xl bg-[#121215] border border-[#6D28D9]/40 p-2.5">
                         <div className="text-[10px] text-zinc-400">Active Branches</div>
                         <div className="flex items-end justify-between mt-0.5">
                           <div className="font-display text-lg font-bold text-[#C4B5FD] tabular-nums">03</div>
                           <Sparkline data={[2, 2, 3, 3, 3]} tone="violet" width={42} height={18} />
                         </div>
                       </div>
-                      <div className="rounded-xl bg-[#141416] border border-[#059669]/40 p-2.5">
+                      <div className="rounded-xl bg-[#121215] border border-[#059669]/40 p-2.5">
                         <div className="text-[10px] text-zinc-400">On-Time Staff</div>
                         <div className="flex items-end justify-between mt-0.5">
                           <div className="font-display text-lg font-bold text-[#6EE7B7] tabular-nums">
@@ -231,7 +267,7 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
                           <Sparkline data={[110, 124, 136, 142, 148]} tone="mint" mode="bars" width={42} height={18} />
                         </div>
                       </div>
-                      <div className="rounded-xl bg-[#141416] border border-[#D97706]/40 p-2.5">
+                      <div className="rounded-xl bg-[#121215] border border-[#D97706]/40 p-2.5">
                         <div className="text-[10px] text-zinc-400">Overtime Logged</div>
                         <div className="flex items-end justify-between mt-0.5">
                           <div className="font-mono text-base font-bold text-[#FCD34D] tabular-nums">
@@ -266,6 +302,24 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Interactive Enclosure Angle Selector */}
+      <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/15 bg-[#18181C]/90 backdrop-blur-sm">
+        {ANGLE_PRESETS.map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            onClick={() => applyAnglePreset(preset.id)}
+            className={`px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+              anglePreset === preset.id
+                ? 'bg-white text-[#111113] font-semibold'
+                : 'text-zinc-400 hover:text-white'
+            }`}
+          >
+            {preset.label}
+          </button>
+        ))}
       </div>
     </div>
   );

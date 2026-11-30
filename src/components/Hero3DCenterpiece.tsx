@@ -7,12 +7,21 @@ interface Hero3DCenterpieceProps {
   onInspectNexus: () => void;
 }
 
+const CORE_VERTICAL_NODES = [
+  { label: 'QR', angleDeg: -145, color: TONES.violet.hex },
+  { label: 'ID', angleDeg: -35, color: TONES.sky.hex },
+  { label: 'BIO', angleDeg: 18, color: TONES.mint.hex },
+  { label: 'GPS', angleDeg: 162, color: TONES.amber.hex },
+  { label: 'IOT', angleDeg: 90, color: TONES.coral.hex },
+  { label: 'NX', angleDeg: -90, color: TONES.magenta.hex },
+] as const;
+
 export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const targetTilt = useRef({ rx: 6, ry: -10 });
-  const currentTilt = useRef({ rx: 6, ry: -10 });
-  const [tilt, setTilt] = useState({ rx: 6, ry: -10 });
+  const targetTilt = useRef({ rx: 7, ry: -11 });
+  const currentTilt = useRef({ rx: 7, ry: -11 });
+  const [tilt, setTilt] = useState({ rx: 7, ry: -11 });
 
   // Damped spring pointer tracking for smooth industrial CAD feel
   useEffect(() => {
@@ -23,8 +32,8 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
     const step = () => {
       const dx = targetTilt.current.rx - currentTilt.current.rx;
       const dy = targetTilt.current.ry - currentTilt.current.ry;
-      currentTilt.current.rx += dx * 0.1;
-      currentTilt.current.ry += dy * 0.1;
+      currentTilt.current.rx += dx * 0.09;
+      currentTilt.current.ry += dy * 0.09;
       if (Math.abs(dx) > 0.02 || Math.abs(dy) > 0.02) {
         setTilt({
           rx: Number(currentTilt.current.rx.toFixed(2)),
@@ -37,7 +46,7 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
     return () => cancelAnimationFrame(frameId);
   }, []);
 
-  // Precision CAD Canvas: Optical Sensor Ring, Orthogonal PCB Traces & Telemetry Pulse Nodes
+  // Precision CAD Canvas: Rotating Optical Sensor Rings, Calibration Ticks & Vertical Telemetry Pulses
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -46,7 +55,7 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const size = 400;
+    const size = 440;
     canvas.width = size * dpr;
     canvas.height = size * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -63,14 +72,14 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
 
       // Orthogonal PCB bus trace lines radiating from hardware core
       const traces: Array<[number, number, number, number]> = [
-        [cx - 170, cy - 85, cx - 105, cy - 85],
-        [cx - 105, cy - 85, cx - 75, cy - 55],
-        [cx + 170, cy - 95, cx + 115, cy - 95],
-        [cx + 115, cy - 95, cx + 82, cy - 62],
-        [cx - 165, cy + 92, cx - 110, cy + 92],
-        [cx - 110, cy + 92, cx - 78, cy + 60],
-        [cx + 175, cy + 88, cx + 112, cy + 88],
-        [cx + 112, cy + 88, cx + 80, cy + 56],
+        [cx - 190, cy - 92, cx - 120, cy - 92],
+        [cx - 120, cy - 92, cx - 84, cy - 56],
+        [cx + 190, cy - 98, cx + 124, cy - 98],
+        [cx + 124, cy - 98, cx + 88, cy - 62],
+        [cx - 186, cy + 96, cx - 122, cy + 96],
+        [cx - 122, cy + 96, cx - 86, cy + 60],
+        [cx + 190, cy + 92, cx + 120, cy + 92],
+        [cx + 120, cy + 92, cx + 84, cy + 56],
       ];
 
       const tracePalette = [TONES.violet.hex, TONES.amber.hex, TONES.mint.hex, TONES.sky.hex];
@@ -84,7 +93,7 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
         ctx.lineTo(x4, y4);
-        ctx.strokeStyle = 'rgba(82, 82, 91, 0.25)';
+        ctx.strokeStyle = 'rgba(82, 82, 91, 0.24)';
         ctx.stroke();
 
         // PCB endpoint pad
@@ -94,37 +103,83 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
         ctx.fill();
 
         // Traveling signal pulse along trace
-        const progress = (tick * 0.4 + i * 0.22) % 1;
+        const progress = (tick * 0.42 + i * 0.22) % 1;
         const px = progress < 0.6 ? x1 + (x2 - x1) * (progress / 0.6) : x3 + (x4 - x3) * ((progress - 0.6) / 0.4);
         const py = progress < 0.6 ? y1 + (y2 - y1) * (progress / 0.6) : y3 + (y4 - y3) * ((progress - 0.6) / 0.4);
         ctx.beginPath();
-        ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
         ctx.fillStyle = toneHex;
         ctx.fill();
       }
 
-      // Concentric CAD Calibration Rings
-      [158, 134].forEach((r, idx) => {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(idx === 0 ? tick * 0.18 : -tick * 0.24);
+      // Outer Optical Sensor Ring with Calibrated Radial Ticks
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(tick * 0.14);
+      ctx.beginPath();
+      ctx.setLineDash([7, 9]);
+      ctx.arc(0, 0, 184, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(109, 40, 217, 0.28)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (let deg = 0; deg < 360; deg += 15) {
+        const rad = (deg * Math.PI) / 180;
+        const inner = deg % 45 === 0 ? 174 : 179;
+        const outer = 184;
         ctx.beginPath();
-        ctx.setLineDash(idx === 0 ? [6, 8] : [2, 6]);
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.strokeStyle = idx === 0 ? 'rgba(109, 40, 217, 0.28)' : 'rgba(2, 132, 199, 0.22)';
-        ctx.lineWidth = 1;
+        ctx.moveTo(Math.cos(rad) * inner, Math.sin(rad) * inner);
+        ctx.lineTo(Math.cos(rad) * outer, Math.sin(rad) * outer);
+        ctx.strokeStyle = deg % 45 === 0 ? 'rgba(17, 17, 19, 0.28)' : 'rgba(17, 17, 19, 0.12)';
         ctx.stroke();
-        ctx.restore();
+      }
+      ctx.restore();
+
+      // Inner Counter-Rotating Aperture Track
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-tick * 0.22);
+      ctx.beginPath();
+      ctx.setLineDash([2, 6]);
+      ctx.arc(0, 0, 152, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(2, 132, 199, 0.28)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Vertical Node Orbit Satellites + Telemetry Beams to Center
+      CORE_VERTICAL_NODES.forEach((node, idx) => {
+        const rad = ((node.angleDeg + Math.sin(tick * 0.5 + idx) * 2) * Math.PI) / 180;
+        const nx = cx + Math.cos(rad) * 184;
+        const ny = cy + Math.sin(rad) * 184;
+
+        // Animated pulse traveling along radius from node to hardware core
+        const beamP = (tick * 0.55 + idx * 0.17) % 1;
+        const bx = nx + (cx - nx) * beamP;
+        const by = ny + (cy - ny) * beamP;
+        ctx.beginPath();
+        ctx.arc(bx, by, 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = node.color;
+        ctx.fill();
+
+        // Node badge dot on orbital ring
+        ctx.beginPath();
+        ctx.arc(nx, ny, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = node.color;
+        ctx.stroke();
       });
 
-      // CAD crosshairs at perimeter
-      ctx.strokeStyle = 'rgba(17, 17, 19, 0.16)';
+      // CAD alignment crosshairs at cardinal axes
+      ctx.strokeStyle = 'rgba(17, 17, 19, 0.18)';
       ctx.lineWidth = 1;
       [
-        [cx - 182, cy, cx - 166, cy],
-        [cx + 166, cy, cx + 182, cy],
-        [cx, cy - 182, cx, cy - 166],
-        [cx, cy + 166, cx, cy + 182],
+        [cx - 204, cy, cx - 188, cy],
+        [cx + 188, cy, cx + 204, cy],
+        [cx, cy - 204, cx, cy - 188],
+        [cx, cy + 188, cx, cy + 204],
       ].forEach(([ax, ay, bx, by]) => {
         ctx.beginPath();
         ctx.moveTo(ax, ay);
@@ -149,7 +204,7 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
   }
 
   function handleMouseLeave() {
-    targetTilt.current = { rx: 6, ry: -10 };
+    targetTilt.current = { rx: 7, ry: -11 };
   }
 
   return (
@@ -157,13 +212,13 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-[430px] sm:min-h-[470px] flex items-center justify-center select-none"
+      className="relative w-full min-h-[440px] sm:min-h-[480px] flex items-center justify-center select-none"
       style={{ perspective: '1200px' }}
     >
-      {/* CAD Optical & PCB Trace Canvas */}
+      {/* CAD Optical Sensor Rings & Vertical Telemetry Canvas */}
       <canvas
         ref={canvasRef}
-        className="w-[380px] h-[380px] sm:w-[400px] sm:h-[400px] pointer-events-none relative z-0"
+        className="w-[390px] h-[390px] sm:w-[440px] sm:h-[440px] pointer-events-none relative z-0"
         aria-hidden="true"
       />
 
@@ -190,7 +245,7 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
         />
       </div>
 
-      {/* 3D Isometric Hardware Module Assembly */}
+      {/* Multi-Layered 3D Anodized Hardware Core Assembly */}
       <div
         onClick={onInspectNexus}
         role="button"
@@ -203,25 +258,38 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
           transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
           transformStyle: 'preserve-3d',
         }}
-        className="absolute z-10 w-[86%] max-w-[360px] cursor-pointer"
+        className="absolute z-10 w-[86%] max-w-[368px] cursor-pointer"
       >
-        {/* Backplate: Brushed Aluminum Chassis Base */}
+        {/* Depth Layer 1: Brushed Metallic Chamfered Backplate */}
         <div
-          style={{ transform: 'translateZ(-16px)' }}
-          className="absolute inset-x-3 -inset-y-2 rounded-3xl bg-gradient-to-br from-[#D4D4D8] via-[#E4E4E7] to-[#A1A1AA] border border-[#A1A1AA]/60 shadow-[0_28px_60px_-15px_rgba(17,17,19,0.22)]"
+          style={{ transform: 'translateZ(-22px)' }}
+          className="absolute inset-x-3 -inset-y-2.5 rounded-3xl bg-gradient-to-br from-[#F4F4F5] via-[#D4D4D8] to-[#8F8F96] border border-white/80 shadow-[0_32px_64px_-16px_rgba(17,17,19,0.28)]"
         />
 
-        {/* Mid Layer: Anodized Graphite Hardware Frame */}
-        <div className="relative rounded-2xl bg-[#141416] border border-[#27272A] p-5 text-[#FAFAFA] shadow-2xl overflow-hidden">
-          <div aria-hidden="true" className="h-[2px] w-full spectrum-rule mb-4 -mx-5 px-5 opacity-90" />
+        {/* Depth Layer 2: Precision Chamfered Bevel Spacer */}
+        <div
+          style={{ transform: 'translateZ(-10px)' }}
+          className="absolute inset-x-1 -inset-y-1 rounded-[22px] bg-gradient-to-b from-[#3F3F46] to-[#18181B] border border-white/15"
+        />
+
+        {/* Depth Layer 3: Anodized Graphite Hardware Core (#121215) */}
+        <div className="relative rounded-2xl bg-[#121215] border border-[#27272A] p-5 text-[#FAFAFA] shadow-2xl overflow-hidden">
+          <div aria-hidden="true" className="h-[2px] w-full spectrum-rule mb-4 -mx-5 px-5 opacity-95" />
+
+          {/* Subtle Optical Glass Sheen */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.08]"
+          />
+
           {/* Top Machined Telemetry Header */}
           <div
             style={{ transform: 'translateZ(14px)' }}
-            className="flex items-center justify-between pb-3 border-b border-white/10"
+            className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10"
           >
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#059669]" />
-              <span className="font-mono text-[10px] tracking-[0.14em] text-zinc-300 uppercase">
+              <span className="font-mono text-[10px] tracking-[0.16em] text-zinc-300 uppercase">
                 KLY-CORE // MOD-01
               </span>
             </div>
@@ -230,22 +298,27 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
             </span>
           </div>
 
-          {/* Center Optical Sensor Lens Ring + QR Module */}
+          {/* Center Optical Sensor Lens Ring + QR Core */}
           <div
             style={{ transform: 'translateZ(28px)' }}
-            className="py-5 flex items-center gap-4"
+            className="relative z-10 py-5 flex items-center gap-4"
           >
-            <div className="relative w-18 h-18 rounded-2xl bg-gradient-to-br from-[#E4E4E7] to-[#A1A1AA] p-[3px] shrink-0 shadow-lg">
-              <div className="w-full h-full rounded-[13px] bg-[#FFFFFF] flex items-center justify-center relative">
-                <QrCode className="w-11 h-11 text-[#111113]" strokeWidth={1.7} />
-                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#6D28D9] border-2 border-[#141416]" />
+            <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-[#F4F4F5] via-[#D4D4D8] to-[#9CA3AF] p-[3px] shrink-0 shadow-lg overflow-hidden">
+              <div className="w-full h-full rounded-[13px] bg-[#FFFFFF] flex items-center justify-center relative overflow-hidden">
+                <QrCode className="w-12 h-12 text-[#111113]" strokeWidth={1.65} />
+                {/* Animated Optical Scan Laser Plane */}
+                <div
+                  aria-hidden="true"
+                  className="animate-scan-sweep-y absolute inset-x-1 top-1/2 h-[2px] bg-gradient-to-r from-transparent via-[#0284C7] to-transparent shadow-[0_0_8px_#0284C7]"
+                />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#6D28D9]" />
               </div>
             </div>
             <div className="space-y-1 min-w-0">
-              <div className="font-mono text-[10px] tracking-[0.14em] text-[#38BDF8] uppercase">
+              <div className="font-mono text-[10px] tracking-[0.16em] text-[#38BDF8] uppercase">
                 OPTICAL + EDGE NODE
               </div>
-              <div className="font-display text-lg font-bold text-white truncate">
+              <div className="font-display text-lg font-bold text-white tracking-[-0.02em] truncate">
                 KLYRO NEXUS
               </div>
               <div className="text-xs text-zinc-400 leading-snug">
@@ -256,27 +329,27 @@ export function Hero3DCenterpiece({ onInspectNexus }: Hero3DCenterpieceProps) {
 
           {/* Bottom Elevated Spec Matrix */}
           <div
-            style={{ transform: 'translateZ(20px)' }}
-            className="grid grid-cols-3 gap-2 pt-3 border-t border-white/10"
+            style={{ transform: 'translateZ(22px)' }}
+            className="relative z-10 grid grid-cols-3 gap-2 pt-3 border-t border-white/10"
           >
-            <div className="rounded-xl bg-[#1C1C20] border border-[#6D28D9]/40 p-2.5">
-              <div className="font-mono text-[9px] tracking-[0.14em] text-zinc-400 uppercase">
+            <div className="rounded-xl bg-[#18181C] border border-[#6D28D9]/45 p-2.5">
+              <div className="font-mono text-[9px] tracking-[0.16em] text-zinc-400 uppercase">
                 DECODE
               </div>
               <div className="font-mono text-sm font-semibold text-[#C4B5FD] tabular-nums mt-0.5">
                 142 ms
               </div>
             </div>
-            <div className="rounded-xl bg-[#1C1C20] border border-[#D97706]/40 p-2.5">
-              <div className="font-mono text-[9px] tracking-[0.14em] text-zinc-400 uppercase">
+            <div className="rounded-xl bg-[#18181C] border border-[#D97706]/45 p-2.5">
+              <div className="font-mono text-[9px] tracking-[0.16em] text-zinc-400 uppercase">
                 TRACKS
               </div>
               <div className="font-mono text-sm font-semibold text-[#FCD34D] tabular-nums mt-0.5">
                 4 + 6
               </div>
             </div>
-            <div className="rounded-xl bg-[#1C1C20] border border-[#059669]/40 p-2.5">
-              <div className="font-mono text-[9px] tracking-[0.14em] text-zinc-400 uppercase">
+            <div className="rounded-xl bg-[#18181C] border border-[#059669]/45 p-2.5">
+              <div className="font-mono text-[9px] tracking-[0.16em] text-zinc-400 uppercase">
                 SECTORS
               </div>
               <div className="font-mono text-sm font-semibold text-[#6EE7B7] tabular-nums mt-0.5">

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { CHART_PALETTE_HEX, TONES, type ToneKey } from '../theme/tones';
 
@@ -47,11 +47,35 @@ const AURORA_CONFIG: Record<
 export function AuroraField({ variant = 'soft', className = '' }: AuroraFieldProps) {
   const prefersReduced = useReducedMotion();
   const cfg = AURORA_CONFIG[variant];
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    let raf = 0;
+    const update = () => {
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const viewportCenter = window.innerHeight * 0.5;
+      const delta = Math.max(-28, Math.min(28, (viewportCenter - rect.top) * 0.03));
+      el.style.transform = `translate3d(0, ${delta.toFixed(1)}px, 0)`;
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [prefersReduced]);
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+      className={`pointer-events-none absolute inset-0 overflow-hidden will-change-transform ${className}`}
     >
       <div
         className={`absolute rounded-full blur-[96px] will-change-transform ${cfg.a.pos} ${cfg.a.size} ${
@@ -92,6 +116,7 @@ interface GridCurtainProps {
 export function GridCurtain({ variant = 'light', className = '' }: GridCurtainProps) {
   const prefersReduced = useReducedMotion();
   const stroke = variant === 'dark' ? 'rgba(255, 255, 255, 0.055)' : 'rgba(17, 17, 19, 0.045)';
+  const tickColor = variant === 'dark' ? 'rgba(255, 255, 255, 0.16)' : 'rgba(17, 17, 19, 0.16)';
 
   return (
     <div
@@ -111,6 +136,35 @@ export function GridCurtain({ variant = 'light', className = '' }: GridCurtainPr
         style={{
           backgroundImage: `linear-gradient(to right, ${stroke} 1px, transparent 1px), linear-gradient(to bottom, ${stroke} 1px, transparent 1px)`,
           backgroundSize: '40px 40px',
+        }}
+      />
+      {/* Architectural CAD Coordinate Crosshairs */}
+      <div
+        className="absolute top-6 left-6 w-3 h-3"
+        style={{
+          borderTop: `1px solid ${tickColor}`,
+          borderLeft: `1px solid ${tickColor}`,
+        }}
+      />
+      <div
+        className="absolute top-6 right-6 w-3 h-3"
+        style={{
+          borderTop: `1px solid ${tickColor}`,
+          borderRight: `1px solid ${tickColor}`,
+        }}
+      />
+      <div
+        className="absolute bottom-6 left-6 w-3 h-3"
+        style={{
+          borderBottom: `1px solid ${tickColor}`,
+          borderLeft: `1px solid ${tickColor}`,
+        }}
+      />
+      <div
+        className="absolute bottom-6 right-6 w-3 h-3"
+        style={{
+          borderBottom: `1px solid ${tickColor}`,
+          borderRight: `1px solid ${tickColor}`,
         }}
       />
     </div>
@@ -357,7 +411,7 @@ export function ChartChip({
     <div
       className={`inline-flex items-center gap-3 rounded-2xl border px-3.5 py-2.5 shadow-sm backdrop-blur-md ${
         dark
-          ? 'bg-[#18181B]/90 border-white/10 text-white'
+          ? 'bg-[#18181C]/90 border-white/10 text-white'
           : 'bg-[#FFFFFF]/92 border-[#E2E2DF] text-[#111113]'
       } ${className}`}
     >

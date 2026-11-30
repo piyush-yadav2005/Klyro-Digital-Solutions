@@ -196,11 +196,18 @@ export function getCapabilityTone(slugOrIndex: string | number): ToneToken {
 
 export const CHART_PALETTE_HEX = TONE_ORDER.map((key) => TONES[key].hex);
 
-export const SPECTRUM_GRADIENT_TEXT =
-  'bg-gradient-to-r from-[#6D28D9] via-[#E11D48] via-[#D97706] to-[#0284C7] bg-clip-text text-transparent';
+export const SPECTRUM_GRADIENT_TEXT = 'spectrum-text';
 
-export const SPECTRUM_GRADIENT_LIGHT_TEXT =
-  'bg-gradient-to-r from-[#A78BFA] via-[#FB7185] via-[#FBBF24] to-[#38BDF8] bg-clip-text text-transparent';
+export const SPECTRUM_GRADIENT_LIGHT_TEXT = 'spectrum-text-light';
 
 export const SPECTRUM_RAIL_GRADIENT =
   'bg-gradient-to-b from-[#6D28D9] via-[#E11D48] via-[#D97706] via-[#059669] to-[#0284C7]';
+
+export const STUDIO_SURFACES = {
+  alabaster: '#F7F7F5',
+  studioWhite: '#FFFFFF',
+  anodizedGraphite: '#121215',
+  anodizedCard: '#18181C',
+  hairlineLight: 'border-black/10',
+  hairlineDark: 'border-white/10',
+} as const;
