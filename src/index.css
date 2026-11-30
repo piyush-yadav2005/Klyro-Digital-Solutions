@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F7F5;
+    color: #111113;
+    scroll-behavior: smooth;
+    color-scheme: light;
+    line-height: 1.65;
+  }
+
+  body {
+    background-color: #F7F7F5;
+    color: #111113;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luminous Alabaster Studio Backdrop */
+.studio-alabaster-glow {
+  background-color: #F7F7F5;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 75% 28%, rgba(29, 78, 216, 0.055) 0%, transparent 72%),
+    radial-gradient(ellipse 45% 40% at 15% 20%, rgba(17, 17, 19, 0.03) 0%, transparent 70%);
+}
+
+/* Precision Anodized Graphite Hardware Stage */
+.anodized-stage {
+  background-color: #141416;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(29, 78, 216, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 90%, rgba(217, 119, 6, 0.07) 0%, transparent 70%);
+}
+
+/* Architectural CAD Blueprint Hairline Grid */
+.cad-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 19, 0.045) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.cad-blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes grid-drift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 0px 48px;
+  }
+}
+
+.perspective-floor-grid-cad {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 19, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 19, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(760px) rotateX(64deg);
+  transform-origin: center top;
+  animation: grid-drift 8s linear infinite;
+}
+
+.perspective-floor-grid-graphite {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(760px) rotateX(64deg);
+  transform-origin: center top;
+  animation: grid-drift 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .perspective-floor-grid-cad,
+  .perspective-floor-grid-graphite {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

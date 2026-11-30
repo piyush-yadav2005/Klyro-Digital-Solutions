@@ -1,0 +1,372 @@
+import { useState, type FormEvent } from 'react';
+import { CheckCircle2, Calendar, Cpu, Layers, Shield, Wifi } from 'lucide-react';
+import type { Product } from '../types/klyro';
+import { Nexus3DMockup } from '../components/Nexus3DMockup';
+import { NexusSimulator } from '../components/NexusSimulator';
+import { StatusIndicator } from '../components/StatusIndicator';
+import { Tilt3DCard } from '../components/Tilt3DCard';
+
+interface NexusPageProps {
+  nexusProduct?: Product;
+  onDemoBooked: () => void;
+}
+
+const INPUT_CLASS =
+  'w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E2E2DF] bg-[#F7F7F5] text-[#111113] placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:bg-white transition-colors';
+
+export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
+  const [organization, setOrganization] = useState('');
+  const [contactName, setContactName] = useState('');
+  const [email, setEmail] = useState('');
+  const [preferredDate, setPreferredDate] = useState('2026-12-15');
+  const [branchCount, setBranchCount] = useState('1–3 Locations');
+  const [notes, setNotes] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [bookedId, setBookedId] = useState<string | null>(null);
+
+  const capabilities = nexusProduct?.highlights ?? [
+    'QR-based employee check-in and check-out',
+    'Digital employee identification',
+    'Attendance management',
+    'HR notifications',
+    'Working hours monitoring',
+    'Overtime tracking',
+    'Multi-branch attendance management',
+    'Centralised administrative dashboard',
+  ];
+
+  const specs = nexusProduct?.specs ?? [];
+
+  async function handleDemoSubmit(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (!organization.trim() || !contactName.trim() || !email.trim()) {
+      setError('Please enter organization, contact name, and business email.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/v1/demos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          organization,
+          contactName,
+          email,
+          preferredDate,
+          branchCount,
+          focusProduct: 'KLYRO NEXUS',
+          notes,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.error || 'Could not schedule demonstration.');
+        return;
+      }
+      setBookedId(data.id);
+      setOrganization('');
+      setContactName('');
+      setEmail('');
+      setNotes('');
+      onDemoBooked();
+    } catch {
+      setError('Network error while booking your demo.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="bg-[#F7F7F5] text-[#111113] py-10 sm:py-16 space-y-24">
+      {/* Anodized Graphite Hardware Stage Hero */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="rounded-3xl bg-[#141416] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.14em] text-[#D97706]">
+              <span>Initial Flagship Product</span>
+              <StatusIndicator status="Coming Soon" showLaunchHint onDarkStage />
+            </div>
+
+            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white leading-tight">
+              KLYRO NEXUS
+            </h1>
+
+            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+              A smart workplace and institutional management terminal engineered for the entrances of corporate offices, schools, colleges, and multi-branch establishments.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#nexus-simulator"
+                className="px-6 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+              >
+                Try Interactive Terminal
+              </a>
+              <a
+                href="#book-nexus-demo"
+                className="px-6 py-3.5 rounded-xl bg-[#1C1C20] hover:bg-[#27272A] text-white text-sm font-medium border border-[#27272A] transition-colors whitespace-nowrap shrink-0"
+              >
+                Book Early Demonstration
+              </a>
+            </div>
+
+            <div className="pt-4 border-t border-[#27272A] flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+              <div>
+                Target Launch:{' '}
+                <span className="text-[#F59E0B] font-semibold font-mono">
+                  1 January 2027
+                </span>
+              </div>
+              <div>
+                Series:{' '}
+                <span className="text-white font-medium">
+                  Entrance Hardware Platform
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <Nexus3DMockup compact />
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Product Demonstration Section */}
+      <section id="nexus-simulator" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+              01. Live Product Demonstration
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111113]">
+              Experience the KLYRO NEXUS entrance workflow.
+            </h2>
+            <p className="text-sm sm:text-base text-[#52525B]">
+              Switch branches, simulate QR employee check-in and check-out events via the live backend API, inspect digital ID credentials, and view real-time HR monitoring.
+            </p>
+          </div>
+          {nexusProduct && <StatusIndicator status={nexusProduct.status} />}
+        </div>
+
+        <NexusSimulator />
+      </section>
+
+      {/* Proposed Capabilities Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div className="space-y-2 max-w-2xl">
+          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+            02. Proposed Capabilities
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111113]">
+            Eight core operational systems inside one architectural device.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {capabilities.map((cap, idx) => (
+            <Tilt3DCard
+              key={cap}
+              className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-5 hover:border-[#1D4ED8]/50"
+            >
+              <div className="space-y-2">
+                <div className="font-mono text-xs text-[#1D4ED8] tabular-nums font-semibold">
+                  {String(idx + 1).padStart(2, '0')}.
+                </div>
+                <div className="font-display text-sm font-semibold text-[#111113]">
+                  {cap}
+                </div>
+              </div>
+            </Tilt3DCard>
+          ))}
+        </div>
+      </section>
+
+      {/* Hardware Architecture & Demo Booking */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-7 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-6">
+          <div className="space-y-1">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#1D4ED8] font-medium">
+              03. Hardware Engineering
+            </div>
+            <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#111113]">
+              Target Technical Specifications
+            </h3>
+          </div>
+
+          <div className="divide-y divide-[#E2E2DF]">
+            {specs.map((spec) => (
+              <div
+                key={spec.label}
+                className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+              >
+                <span className="text-xs font-medium text-[#52525B]">{spec.label}</span>
+                <span className="text-sm font-medium text-[#111113] sm:text-right font-mono tabular-nums">
+                  {spec.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#E2E2DF] text-xs text-[#52525B]">
+            <div className="flex items-center gap-2">
+              <Cpu className="w-4 h-4 text-[#1D4ED8]" />
+              <span>Edge Compute</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Wifi className="w-4 h-4 text-[#1D4ED8]" />
+              <span>PoE+ & Wi-Fi 6</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Shield className="w-4 h-4 text-[#1D4ED8]" />
+              <span>Encrypted Sync</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#1D4ED8]" />
+              <span>Cloud API Ready</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Demo Booking Form */}
+        <div
+          id="book-nexus-demo"
+          className="lg:col-span-5 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
+        >
+          <div className="flex items-center gap-2 text-xs font-medium text-[#1D4ED8]">
+            <Calendar className="w-4 h-4" />
+            <span>Schedule Live Demo · Pilot Cohort</span>
+          </div>
+          <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#111113]">
+            Book a KLYRO NEXUS Demonstration
+          </h3>
+
+          {bookedId ? (
+            <div className="space-y-4 py-4">
+              <CheckCircle2 className="w-8 h-8 text-[#059669]" />
+              <div className="text-base font-semibold text-[#111113]">
+                Demonstration Request Confirmed
+              </div>
+              <p className="text-sm text-[#52525B]">
+                Reference <span className="font-mono text-[#1D4ED8]">{bookedId}</span> has been scheduled for review. Our engineering team will share calendar details ahead of the 1 January 2027 rollout.
+              </p>
+              <button
+                type="button"
+                onClick={() => setBookedId(null)}
+                className="px-4 py-2 text-xs font-medium text-[#1D4ED8] border border-[#BFDBFE] rounded-xl hover:bg-[#EFF6FF] cursor-pointer"
+              >
+                Book Another Session
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleDemoSubmit} className="space-y-4">
+              <div>
+                <label htmlFor="demo-org" className="block text-xs font-medium text-[#111113] mb-1">
+                  Organization / Institution *
+                </label>
+                <input
+                  id="demo-org"
+                  type="text"
+                  required
+                  value={organization}
+                  onChange={(e) => setOrganization(e.target.value)}
+                  placeholder="Organization name"
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="demo-name" className="block text-xs font-medium text-[#111113] mb-1">
+                    Your Name *
+                  </label>
+                  <input
+                    id="demo-name"
+                    type="text"
+                    required
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder="Full name"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="demo-email" className="block text-xs font-medium text-[#111113] mb-1">
+                    Email *
+                  </label>
+                  <input
+                    id="demo-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@org.com"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="demo-date" className="block text-xs font-medium text-[#111113] mb-1">
+                    Preferred Date
+                  </label>
+                  <input
+                    id="demo-date"
+                    type="date"
+                    value={preferredDate}
+                    onChange={(e) => setPreferredDate(e.target.value)}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="demo-branches" className="block text-xs font-medium text-[#111113] mb-1">
+                    Branch Count
+                  </label>
+                  <select
+                    id="demo-branches"
+                    value={branchCount}
+                    onChange={(e) => setBranchCount(e.target.value)}
+                    className={INPUT_CLASS}
+                  >
+                    <option value="1–3 Locations">1–3 Locations</option>
+                    <option value="4–10 Locations">4–10 Locations</option>
+                    <option value="10+ Enterprise Campuses">10+ Enterprise Campuses</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label htmlFor="demo-notes" className="block text-xs font-medium text-[#111113] mb-1">
+                  Focus Areas
+                </label>
+                <textarea
+                  id="demo-notes"
+                  rows={2}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="QR attendance, overtime rules, HRIS sync..."
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              {error && (
+                <div className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
+              >
+                {submitting ? 'Scheduling...' : 'Request Demonstration'}
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

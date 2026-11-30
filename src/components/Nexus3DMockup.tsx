@@ -1,0 +1,253 @@
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Bell, Building2, CheckCircle2, Clock, CreditCard, QrCode } from 'lucide-react';
+
+interface Nexus3DMockupProps {
+  onOpenNexusPage?: () => void;
+  compact?: boolean;
+}
+
+type ScreenMode = 'checkin' | 'digital-id' | 'branch-hr';
+
+export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMockupProps) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const targetTilt = useRef({ rx: 4, ry: -6 });
+  const currentTilt = useRef({ rx: 4, ry: -6 });
+  const [tilt, setTilt] = useState({ rx: 4, ry: -6 });
+  const [screenMode, setScreenMode] = useState<ScreenMode>('checkin');
+  const [branch, setBranch] = useState<'Mumbai HQ' | 'Bengaluru Tech' | 'Pune Campus'>('Mumbai HQ');
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+    let frameId = 0;
+    const step = () => {
+      const dx = targetTilt.current.rx - currentTilt.current.rx;
+      const dy = targetTilt.current.ry - currentTilt.current.ry;
+      currentTilt.current.rx += dx * 0.12;
+      currentTilt.current.ry += dy * 0.12;
+      if (Math.abs(dx) > 0.02 || Math.abs(dy) > 0.02) {
+        setTilt({
+          rx: Number(currentTilt.current.rx.toFixed(2)),
+          ry: Number(currentTilt.current.ry.toFixed(2)),
+        });
+      }
+      frameId = requestAnimationFrame(step);
+    };
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
+  }, []);
+
+  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
+    const el = stageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    targetTilt.current = { rx: -py * 10, ry: px * 14 };
+  }
+
+  function handleMouseLeave() {
+    targetTilt.current = { rx: 4, ry: -6 };
+  }
+
+  return (
+    <div
+      ref={stageRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ perspective: '1200px' }}
+      className={`relative w-full ${compact ? 'py-2' : 'py-4 sm:py-6'} flex items-center justify-center select-none`}
+    >
+      {/* 3D Machined-Aluminum Wall/Entrance Terminal Enclosure */}
+      <div
+        style={{
+          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+          transformStyle: 'preserve-3d',
+        }}
+        className="relative w-full max-w-[540px] will-change-transform"
+      >
+        {/* Subtle Wall-Mount Architectural Backplate Shadow */}
+        <div
+          style={{ transform: 'translateZ(-18px)' }}
+          className="absolute inset-4 rounded-[30px] bg-[#111113]/25 blur-2xl pointer-events-none"
+        />
+
+        {/* Chamfered Machined Brushed-Aluminum Outer Bezel */}
+        <div className="relative rounded-[28px] p-[7px] bg-gradient-to-br from-[#F4F4F5] via-[#D4D4D8] to-[#8F8F96] shadow-[0_28px_64px_-14px_rgba(17,17,19,0.28)] border border-white/80">
+          {/* Inner CNC Machined Step */}
+          <div className="rounded-[22px] p-[2px] bg-[#27272A]">
+            {/* Recessed Obsidian Glass Display */}
+            <div className="relative rounded-[20px] bg-[#141416] p-4 sm:p-5 border border-white/10 overflow-hidden">
+              {/* Subtle Glass Specular Reflection */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.07]"
+              />
+
+              {/* Top Optical Camera & Sensor Bar */}
+              <div
+                className="relative z-10 flex items-center justify-between pb-3.5 border-b border-white/10"
+                style={{ transform: 'translateZ(14px)' }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="w-2 h-2 rounded-full bg-[#059669]" />
+                  <span className="font-display text-xs font-bold tracking-[0.22em] text-white">
+                    KLYRO NEXUS
+                  </span>
+                </div>
+
+                {/* Precision Camera + Ambient Light Lens Array */}
+                <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#1C1C20] border border-white/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#09090B] border border-[#1D4ED8]/70" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setBranch((prev) =>
+                      prev === 'Mumbai HQ'
+                        ? 'Bengaluru Tech'
+                        : prev === 'Bengaluru Tech'
+                          ? 'Pune Campus'
+                          : 'Mumbai HQ',
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-200 hover:text-white cursor-pointer"
+                >
+                  <Building2 className="w-3 h-3 text-[#D97706]" />
+                  <span>{branch}</span>
+                </button>
+              </div>
+
+              {/* Interactive Screen Mode Switcher */}
+              <div
+                className="relative z-10 flex items-center gap-1.5 my-3.5 p-1 rounded-xl bg-[#1C1C20] border border-white/10"
+                style={{ transform: 'translateZ(18px)' }}
+              >
+                {[
+                  { id: 'checkin' as const, label: 'QR Scan Check-In' },
+                  { id: 'digital-id' as const, label: 'Digital ID Badge' },
+                  { id: 'branch-hr' as const, label: 'Overtime & Multi-Branch' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setScreenMode(tab.id)}
+                    className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all whitespace-nowrap cursor-pointer ${
+                      screenMode === tab.id
+                        ? 'bg-[#1D4ED8] text-white shadow-sm'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Live Screen Content */}
+              <div
+                className="relative z-10 rounded-2xl border border-white/10 bg-[#1B1B1F] p-4 sm:p-5 min-h-[188px] flex flex-col justify-between"
+                style={{ transform: 'translateZ(26px)' }}
+              >
+                {screenMode === 'checkin' && (
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div className="w-20 h-20 rounded-xl bg-white p-2 flex items-center justify-center shrink-0 shadow-md">
+                      <QrCode className="w-16 h-16 text-[#111113]" strokeWidth={1.65} />
+                    </div>
+                    <div className="flex-1 min-w-0 space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#059669]">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>OPTICAL CHECK-IN VERIFIED · 142ms</span>
+                      </div>
+                      <div className="font-display text-base font-bold text-white">
+                        Ananya Sharma · KLY-1042
+                      </div>
+                      <div className="text-xs text-zinc-400">
+                        {branch} Main Entrance · 08:54 AM IST · Offline Encrypted Buffer Ready
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {screenMode === 'digital-id' && (
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#60A5FA]">
+                        <CreditCard className="w-3.5 h-3.5" />
+                        <span>CRYPTOGRAPHIC SMART CREDENTIAL</span>
+                      </div>
+                      <div className="font-display text-base font-bold text-white">
+                        Vikram Nair · Embedded Systems
+                      </div>
+                      <div className="font-mono text-xs text-zinc-300 tabular-nums">
+                        PASS ID: BVG-KLY-1087 · CLEARANCE: ALL GATES
+                      </div>
+                      <div className="text-[11px] text-zinc-400">
+                        Dynamic rotating QR token · Zero physical plastic cards
+                      </div>
+                    </div>
+                    <div className="w-16 h-16 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center">
+                      <QrCode className="w-12 h-12 text-[#111113]" strokeWidth={1.6} />
+                    </div>
+                  </div>
+                )}
+
+                {screenMode === 'branch-hr' && (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-mono text-zinc-300 tracking-[0.12em] uppercase">
+                        CENTRALISED HR TELEMETRY
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[#D97706] font-mono">
+                        <Bell className="w-3 h-3" />2 HR Alerts
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2.5">
+                      <div className="rounded-xl bg-[#141416] border border-white/10 p-2.5">
+                        <div className="text-[10px] text-zinc-400">Active Branches</div>
+                        <div className="font-display text-lg font-bold text-white tabular-nums">03</div>
+                      </div>
+                      <div className="rounded-xl bg-[#141416] border border-white/10 p-2.5">
+                        <div className="text-[10px] text-zinc-400">On-Time Staff</div>
+                        <div className="font-display text-lg font-bold text-[#059669] tabular-nums">
+                          148
+                        </div>
+                      </div>
+                      <div className="rounded-xl bg-[#141416] border border-white/10 p-2.5">
+                        <div className="text-[10px] text-zinc-400">Overtime Logged</div>
+                        <div className="font-mono text-lg font-bold text-[#D97706] tabular-nums">
+                          +14.5h
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Bottom Terminal Footer */}
+                <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400">
+                  <span className="inline-flex items-center gap-1.5 font-mono tabular-nums text-[#D97706]">
+                    <Clock className="w-3 h-3" />
+                    TARGET LAUNCH: 1 JANUARY 2027
+                  </span>
+                  {onOpenNexusPage ? (
+                    <button
+                      type="button"
+                      onClick={onOpenNexusPage}
+                      className="font-mono text-white hover:text-[#60A5FA] cursor-pointer"
+                    >
+                      Open Full Simulator →
+                    </button>
+                  ) : (
+                    <span className="font-mono text-zinc-300">KLY-NX-01 · PoE+</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

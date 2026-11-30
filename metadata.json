@@ -1,0 +1,6 @@
+{
+  "name": "KLYRO — Intelligent Hardware & Connected Technology",
+  "description": "KLYRO is a hardware technology venture under Belvo Ventures Group (BVG), developing smart workplace, biometric, digital identity, GPS, and IoT hardware solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
