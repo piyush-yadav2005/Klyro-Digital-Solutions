@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { Bell, Building2, CheckCircle2, Clock, CreditCard, QrCode } from 'lucide-react';
+import { Bell, Building2, CheckCircle2, Clock, CreditCard, QrCode, RefreshCw } from 'lucide-react';
 import { Sparkline } from './Ambient';
 import { TONES } from '../theme/tones';
 
@@ -9,6 +9,7 @@ interface Nexus3DMockupProps {
 }
 
 type ScreenMode = 'checkin' | 'digital-id' | 'branch-hr';
+type KioskScanState = 'ready' | 'scanning' | 'verified';
 
 const ANGLE_PRESETS = [
   { id: 'studio', label: 'Studio Tilt', rx: 4, ry: -6 },
@@ -20,10 +21,28 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
   const stageRef = useRef<HTMLDivElement>(null);
   const targetTilt = useRef({ rx: 4, ry: -6 });
   const currentTilt = useRef({ rx: 4, ry: -6 });
+  const scanTimers = useRef<number[]>([]);
   const [tilt, setTilt] = useState({ rx: 4, ry: -6 });
   const [anglePreset, setAnglePreset] = useState<(typeof ANGLE_PRESETS)[number]['id']>('studio');
   const [screenMode, setScreenMode] = useState<ScreenMode>('checkin');
+  const [scanState, setScanState] = useState<KioskScanState>('ready');
   const [branch, setBranch] = useState<'Mumbai HQ' | 'Bengaluru Tech' | 'Pune Campus'>('Mumbai HQ');
+
+  useEffect(() => {
+    const pending = scanTimers.current;
+    return () => pending.forEach((t) => window.clearTimeout(t));
+  }, []);
+
+  function triggerSimulatedScan() {
+    if (scanState === 'scanning') return;
+    scanTimers.current.forEach((t) => window.clearTimeout(t));
+    scanTimers.current = [];
+    setScanState('scanning');
+    scanTimers.current.push(
+      window.setTimeout(() => setScanState('verified'), 1100),
+      window.setTimeout(() => setScanState('ready'), 4200),
+    );
+  }
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -182,38 +201,100 @@ export function Nexus3DMockup({ onOpenNexusPage, compact = false }: Nexus3DMocku
 
               {/* Live Screen Content */}
               <div
-                className="relative z-10 rounded-2xl border border-white/10 bg-[#18181C]/95 p-4 sm:p-5 min-h-[196px] flex flex-col justify-between"
+                className="relative z-10 rounded-2xl border border-white/10 bg-[#18181C]/95 p-4 sm:p-5 min-h-[236px] flex flex-col justify-between"
                 style={{ transform: 'translateZ(26px)' }}
               >
                 {screenMode === 'checkin' && (
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                    <div className="relative w-20 h-20 rounded-xl bg-white p-2 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
-                      <QrCode className="w-16 h-16 text-[#111113]" strokeWidth={1.65} />
-                      <div
-                        aria-hidden="true"
-                        className="animate-scan-sweep-y absolute inset-x-1 top-1/2 h-[2px] bg-[#0284C7] shadow-[0_0_8px_#0284C7]"
-                      />
+                  <div className="flex flex-col items-center justify-center text-center space-y-3 py-1">
+                    <div className="w-full flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-2 border-b border-white/10">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" aria-hidden="true" />
+                        <span>{branch} · Entrance 1</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={triggerSimulatedScan}
+                        disabled={scanState === 'scanning'}
+                        className="inline-flex items-center gap-1 text-[#7DD3FC] hover:text-white transition-colors cursor-pointer disabled:opacity-60"
+                      >
+                        <RefreshCw
+                          className={`w-2.5 h-2.5 ${scanState === 'scanning' ? 'animate-spin' : ''}`}
+                          aria-hidden="true"
+                        />
+                        <span>{scanState === 'scanning' ? 'Scanning…' : 'Simulate Scan'}</span>
+                      </button>
                     </div>
-                    <div className="flex-1 min-w-0 space-y-1.5">
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#6EE7B7]">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>OPTICAL CHECK-IN VERIFIED · 142ms</span>
+
+                    {scanState !== 'verified' ? (
+                      <>
+                        <div className="font-display text-sm font-semibold text-white tracking-tight">
+                          Check in
+                        </div>
+                        <button
+                          type="button"
+                          onClick={triggerSimulatedScan}
+                          aria-label="Simulate QR ID scan"
+                          className="group relative w-32 h-32 rounded-2xl border border-white/15 bg-[#121215] flex items-center justify-center overflow-hidden cursor-pointer hover:border-[#7DD3FC]/50 transition-colors"
+                        >
+                          {/* Subtle horizontal optical scanlines backdrop */}
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 opacity-20"
+                            style={{
+                              backgroundImage:
+                                'repeating-linear-gradient(to bottom, rgba(125,211,252,0.22) 0px, rgba(125,211,252,0.22) 1px, transparent 1px, transparent 8px)',
+                            }}
+                          />
+                          <QrCode
+                            className="relative z-10 w-20 h-20 text-white/85 group-hover:text-white transition-colors"
+                            strokeWidth={1.45}
+                            aria-hidden="true"
+                          />
+                          {/* Full-height sweeping cyan optical laser scanning line + trail */}
+                          <div
+                            aria-hidden="true"
+                            className={`pointer-events-none absolute inset-x-2.5 z-20 -translate-y-full ${
+                              scanState === 'scanning'
+                                ? 'animate-reticle-scan-fast'
+                                : 'animate-reticle-scan'
+                            }`}
+                          >
+                            <div className="h-5 w-full bg-gradient-to-b from-transparent via-[#38BDF8]/15 to-[#38BDF8]/40" />
+                            <div className="h-[2.5px] w-full rounded-full bg-[#7DD3FC] shadow-[0_0_12px_#38BDF8,0_0_4px_#FFFFFF]" />
+                          </div>
+                          {[
+                            'top-2 left-2 border-t-2 border-l-2',
+                            'top-2 right-2 border-t-2 border-r-2',
+                            'bottom-2 left-2 border-b-2 border-l-2',
+                            'bottom-2 right-2 border-b-2 border-r-2',
+                          ].map((corner) => (
+                            <span
+                              key={corner}
+                              aria-hidden="true"
+                              className={`absolute z-30 w-4 h-4 border-[#7DD3FC] rounded-[2px] ${corner}`}
+                            />
+                          ))}
+                        </button>
+                        <p className="text-[11px] text-zinc-400">
+                          {scanState === 'scanning'
+                            ? 'Reading encrypted QR credential…'
+                            : 'Hold your Digital Employee ID up to the camera.'}
+                        </p>
+                      </>
+                    ) : (
+                      <div className="py-5 space-y-2.5 flex flex-col items-center">
+                        <CheckCircle2 className="w-10 h-10 text-[#34D399]" aria-hidden="true" />
+                        <div className="font-display text-base font-bold text-white">
+                          Welcome, Ananya Sharma
+                        </div>
+                        <div className="font-mono text-[11px] text-zinc-300">
+                          KLY-1042 · Checked in · 142ms optical match
+                        </div>
+                        <div className="font-mono text-[10px] text-[#6EE7B7] uppercase tracking-[0.12em]">
+                          {branch} · Synced to central dashboard
+                        </div>
                       </div>
-                      <div className="font-display text-base font-bold text-white">
-                        Ananya Sharma · KLY-1042
-                      </div>
-                      <div className="text-xs text-zinc-400">
-                        {branch} Main Entrance · 08:54 AM IST · Offline Encrypted Buffer Ready
-                      </div>
-                    </div>
-                    <Sparkline
-                      data={[40, 52, 48, 66, 72, 85, 92]}
-                      tone="mint"
-                      mode="bars"
-                      width={74}
-                      height={34}
-                      className="hidden sm:block"
-                    />
+                    )}
                   </div>
                 )}
 

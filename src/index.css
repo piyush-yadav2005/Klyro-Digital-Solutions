@@ -220,6 +220,17 @@
   }
 }
 
+@keyframes reticle-scan-y {
+  0%, 100% {
+    top: 10%;
+    opacity: 0.85;
+  }
+  50% {
+    top: 86%;
+    opacity: 1;
+  }
+}
+
 @keyframes nexus-scan-sweep {
   0% {
     transform: translate3d(0, -10%, 0);
@@ -337,6 +348,14 @@
   animation: scan-sweep-y 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
+.animate-reticle-scan {
+  animation: reticle-scan-y 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-reticle-scan-fast {
+  animation: reticle-scan-y 0.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
 .animate-nexus-scan {
   animation: nexus-scan-sweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -395,6 +414,8 @@
   .animate-glide-bar,
   .animate-signal-marquee,
   .animate-scan-sweep-y,
+  .animate-reticle-scan,
+  .animate-reticle-scan-fast,
   .animate-nexus-scan,
   .animate-nfc-wave,
   .animate-aperture-spin,

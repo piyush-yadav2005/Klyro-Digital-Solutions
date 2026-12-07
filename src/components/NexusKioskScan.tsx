@@ -56,15 +56,28 @@ export function NexusKioskScan() {
                     {isIn ? 'Check in' : 'Check out'}
                   </div>
                   <div className="relative w-44 h-44 rounded-2xl border border-white/15 bg-[#18181C] flex items-center justify-center overflow-hidden">
-                    <QrCode className="w-28 h-28 text-white/80" strokeWidth={1.4} aria-hidden="true" />
-                    {state === 'scanning' && (
-                      <div
-                        aria-hidden="true"
-                        className="animate-scan-sweep-y absolute inset-x-3 top-1/2 h-[2px] bg-[#0284C7] shadow-[0_0_8px_#0284C7]"
-                      />
-                    )}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-20"
+                      style={{
+                        backgroundImage:
+                          'repeating-linear-gradient(to bottom, rgba(125,211,252,0.22) 0px, rgba(125,211,252,0.22) 1px, transparent 1px, transparent 10px)',
+                      }}
+                    />
+                    <QrCode className="relative z-10 w-28 h-28 text-white/80" strokeWidth={1.4} aria-hidden="true" />
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-3 z-20 -translate-y-full ${
+                        state === 'scanning'
+                          ? 'animate-reticle-scan-fast'
+                          : 'animate-reticle-scan'
+                      }`}
+                    >
+                      <div className="h-6 w-full bg-gradient-to-b from-transparent via-[#38BDF8]/15 to-[#38BDF8]/40" />
+                      <div className="h-[2.5px] w-full rounded-full bg-[#7DD3FC] shadow-[0_0_12px_#38BDF8,0_0_4px_#FFFFFF]" />
+                    </div>
                     {['top-2 left-2 border-t-2 border-l-2', 'top-2 right-2 border-t-2 border-r-2', 'bottom-2 left-2 border-b-2 border-l-2', 'bottom-2 right-2 border-b-2 border-r-2'].map((c) => (
-                      <span key={c} aria-hidden="true" className={`absolute w-5 h-5 border-[#7DD3FC] rounded-sm ${c}`} />
+                      <span key={c} aria-hidden="true" className={`absolute z-30 w-5 h-5 border-[#7DD3FC] rounded-sm ${c}`} />
                     ))}
                   </div>
                   <p className="text-xs text-zinc-400 max-w-[16rem]">
