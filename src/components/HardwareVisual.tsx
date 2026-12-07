@@ -1,4 +1,4 @@
-import { useState, useRef, type MouseEvent } from 'react';
+import { useEffect, useState, useRef, type MouseEvent } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import type { DevelopmentStatus, HardwareVisualVariant } from '../types/klyro';
 import { StatusIndicator } from './StatusIndicator';
@@ -17,11 +17,59 @@ const DEFAULT_MODEL_CODES: Record<HardwareVisualVariant, string> = {
   'digital-id': 'KLY-ID-100',
   'biometric-node': 'KLY-BIO-S1',
   'gps-tracker': 'KLY-GPS-G4',
+  'mobility-beacon': 'KLY-MOB-T2',
   'workplace-hub': 'KLY-RM-M1',
   'classroom-display': 'KLY-EDU-E1',
   'security-lock': 'KLY-SEC-X1',
   'consumer-frame': 'KLY-DSK-C1',
   'iot-sensor': 'KLY-IOT-M4',
+};
+
+const VARIANT_IMAGES: Record<HardwareVisualVariant, { src: string; alt: string }> = {
+  'nexus-terminal': {
+    src: '/src/assets/images/klyro_nexus_terminal_1796651536634.jpg',
+    alt: 'KLYRO NEXUS brushed titanium architectural smart-space control console',
+  },
+  'qr-gate': {
+    src: '/src/assets/images/klyro_qr_gate_1796651924985.jpg',
+    alt: 'KLYRO Gate QR-200 anodized aluminum optical QR access terminal',
+  },
+  'digital-id': {
+    src: '/src/assets/images/klyro_digital_id_clean_1796652725662.jpg',
+    alt: 'KLYRO Identity Core brushed titanium NFC smart credential badge and mobile KLYRO PASS QR display',
+  },
+  'biometric-node': {
+    src: '/src/assets/images/klyro_bioedge_scanner_1796651536275.jpg',
+    alt: 'KLYRO BioEdge S1 architectural wall-mounted optical biometric scanner',
+  },
+  'gps-tracker': {
+    src: '/src/assets/images/klyro_gps_tracker_1796651538620.jpg',
+    alt: 'KLYRO TransitTrack G4 rugged die-cast magnesium industrial GNSS asset tracker',
+  },
+  'mobility-beacon': {
+    src: '/src/assets/images/klyro_mobility_beacon_1796652726077.jpg',
+    alt: 'KLYRO Transit Mobility Console and aerodynamic bus GNSS telemetry dome',
+  },
+  'workplace-hub': {
+    src: '/src/assets/images/klyro_workplace_slate_1796651538330.jpg',
+    alt: 'KLYRO RoomSlate M1 architectural meeting room scheduling display panel',
+  },
+  'classroom-display': {
+    src: '/src/assets/images/klyro_classroom_hub_clean_1796652725555.jpg',
+    alt: 'KLYRO ClassHub E1 flush-mounted smart classroom attendance and timetable console',
+  },
+  'security-lock': {
+    src: '/src/assets/images/klyro_smart_lock_1796651580557.jpg',
+    alt: 'KLYRO Sentinel Lock X1 matte obsidian biometric architectural smart door lock',
+  },
+  'consumer-frame': {
+    src: '/src/assets/images/klyro_consumer_slate_1796651926705.jpg',
+    alt: 'KLYRO DeskSlate C1 machined titanium desktop companion display with rotary dial',
+  },
+  'iot-sensor': {
+    src: '/src/assets/images/klyro_iot_gateway_1796651538003.jpg',
+    alt: 'KLYRO GridNode M4 industrial extruded aluminum DIN-rail edge IoT gateway',
+  },
 };
 
 export function HardwareVisual({
@@ -35,9 +83,16 @@ export function HardwareVisual({
   const stageRef = useRef<HTMLDivElement>(null);
   const [hoverTilt, setHoverTilt] = useState({ rx: 0, ry: 0 });
   const [sheen, setSheen] = useState({ x: 50, y: 50, opacity: 0 });
+  const [imgFailed, setImgFailed] = useState(false);
 
   const heightClass = compact ? 'h-56' : 'h-72 sm:h-80';
   const sku = modelCode ?? DEFAULT_MODEL_CODES[variant] ?? 'KLY-HW-01';
+  const imageMeta = VARIANT_IMAGES[variant];
+  const showPhoto = Boolean(imageMeta) && !imgFailed;
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [variant]);
 
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
     if (prefersReduced) return;
@@ -64,8 +119,43 @@ export function HardwareVisual({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ perspective: '1100px' }}
-      className={`relative w-full ${heightClass} rounded-2xl bg-[#F7F7F5] cad-blueprint-grid border border-[#E2E2DF] p-4 flex flex-col justify-between overflow-hidden select-none`}
+      className={`group relative w-full ${heightClass} rounded-2xl bg-[#F7F7F5] ${
+        showPhoto ? '' : 'cad-blueprint-grid'
+      } border border-[#E2E2DF] p-4 flex flex-col justify-between overflow-hidden select-none`}
     >
+      {/* Photorealistic Studio Hardware Render */}
+      {showPhoto && imageMeta && (
+        <>
+          <img
+            key={imageMeta.src}
+            src={imageMeta.src}
+            alt={imageMeta.alt}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            style={
+              prefersReduced
+                ? undefined
+                : {
+                    transform: `rotateX(${(hoverTilt.rx * 0.25).toFixed(2)}deg) rotateY(${(
+                      hoverTilt.ry * 0.25
+                    ).toFixed(2)}deg) scale(${hoverTilt.rx !== 0 || hoverTilt.ry !== 0 ? 1.03 : 1})`,
+                  }
+            }
+          />
+          {/* Subtle top & bottom gradient scrims for guaranteed badge/caption contrast */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#111113]/45 via-[#111113]/15 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#111113]/80 via-[#111113]/35 to-transparent"
+          />
+        </>
+      )}
+
       {/* Dynamic Glass Specular Sheen */}
       {!prefersReduced && (
         <div
@@ -73,37 +163,40 @@ export function HardwareVisual({
           className="pointer-events-none absolute inset-0 transition-opacity duration-200 z-20"
           style={{
             opacity: sheen.opacity,
-            background: `radial-gradient(320px circle at ${sheen.x}% ${sheen.y}%, rgba(255,255,255,0.42), rgba(29,78,216,0.06) 42%, transparent 72%)`,
+            background: `radial-gradient(320px circle at ${sheen.x}% ${sheen.y}%, rgba(255,255,255,0.38), rgba(29,78,216,0.06) 42%, transparent 72%)`,
           }}
         />
       )}
 
       {/* Top CAD Stage Header: JetBrains Mono SKU & Lifecycle Badge */}
       <div className="relative z-10 flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded bg-white border border-[#E2E2DF] text-[#111113] font-medium">
+        <span className="font-mono text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded bg-white/95 backdrop-blur-sm border border-[#E2E2DF] text-[#111113] font-medium shadow-xs">
           {sku}
         </span>
         {status ? (
           <StatusIndicator status={status} />
         ) : (
-          <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#52525B]">
+          <span className="font-mono text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded bg-white/90 backdrop-blur-sm border border-[#E2E2DF] text-[#52525B] shadow-xs">
             CAD // HW-STAGE
           </span>
         )}
       </div>
 
-      {/* Center Animated Isometric 3D Hardware Prototype */}
-      <div
-        className="relative z-10 flex-1 flex items-center justify-center my-2 transition-transform duration-200 ease-out will-change-transform"
-        style={
-          prefersReduced
-            ? undefined
-            : {
-                transform: `rotateX(${hoverTilt.rx}deg) rotateY(${hoverTilt.ry}deg)`,
-                transformStyle: 'preserve-3d',
-              }
-        }
-      >
+      {/* Center Interactive Fallback: Animated Isometric 3D Prototype if image fails */}
+      {showPhoto ? (
+        <div className="flex-1" aria-hidden="true" />
+      ) : (
+        <div
+          className="relative z-10 flex-1 flex items-center justify-center my-2 transition-transform duration-200 ease-out will-change-transform"
+          style={
+            prefersReduced
+              ? undefined
+              : {
+                  transform: `rotateX(${hoverTilt.rx}deg) rotateY(${hoverTilt.ry}deg)`,
+                  transformStyle: 'preserve-3d',
+                }
+          }
+        >
         {/* Smart Workplace / NEXUS / Classroom Display */}
         {(variant === 'nexus-terminal' || variant === 'workplace-hub' || variant === 'classroom-display') && (
           <div
@@ -266,8 +359,8 @@ export function HardwareVisual({
           </div>
         )}
 
-        {/* GPS & Tracking: 3D Fleet Telemetry Beacon with Pulsing Orbital Radar Waves */}
-        {variant === 'gps-tracker' && (
+        {/* GPS & Tracking / Mobility Hardware: 3D Fleet Telemetry Beacon with Pulsing Orbital Radar Waves */}
+        {(variant === 'gps-tracker' || variant === 'mobility-beacon') && (
           <div
             style={{
               transform: 'rotateX(14deg) rotateY(-12deg)',
@@ -372,11 +465,24 @@ export function HardwareVisual({
             </div>
           </div>
         )}
-      </div>
+        </div>
+      )}
 
       {/* Bottom CAD Spec Caption */}
-      <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-[#52525B] pt-2 border-t border-[#E2E2DF]/80">
-        <span className="truncate max-w-[68%] text-[#111113] font-medium">{name}</span>
+      <div
+        className={`relative z-10 flex items-center justify-between text-[10px] font-mono pt-2 border-t ${
+          showPhoto
+            ? 'text-zinc-200 border-white/20'
+            : 'text-[#52525B] border-[#E2E2DF]/80'
+        }`}
+      >
+        <span
+          className={`truncate max-w-[68%] font-medium ${
+            showPhoto ? 'text-white' : 'text-[#111113]'
+          }`}
+        >
+          {name}
+        </span>
         <span>REV 2.4</span>
       </div>
     </div>

@@ -28,6 +28,7 @@ export type HardwareVisualVariant =
   | 'digital-id'
   | 'biometric-node'
   | 'gps-tracker'
+  | 'mobility-beacon'
   | 'workplace-hub'
   | 'classroom-display'
   | 'security-lock'

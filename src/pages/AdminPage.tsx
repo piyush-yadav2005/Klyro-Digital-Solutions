@@ -453,9 +453,12 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                   >
                     <option value="workplace-hub">Workplace Terminal Visual</option>
                     <option value="nexus-terminal">Entrance Tablet Visual</option>
+                    <option value="qr-gate">QR Gate Scanner Visual</option>
                     <option value="biometric-node">Biometric Node Visual</option>
                     <option value="gps-tracker">GPS Tracker Visual</option>
+                    <option value="mobility-beacon">Mobility Console Visual</option>
                     <option value="digital-id">Digital ID Visual</option>
+                    <option value="classroom-display">Classroom Display Visual</option>
                     <option value="iot-sensor">Industrial IoT Visual</option>
                     <option value="security-lock">Smart Security Visual</option>
                     <option value="consumer-frame">Consumer Display Visual</option>

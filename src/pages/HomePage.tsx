@@ -72,9 +72,9 @@ const FUTURE_VISUAL_MAP: Record<string, HardwareVisualVariant> = {
   'smart-workplace-devices': 'workplace-hub',
   'educational-hardware': 'classroom-display',
   'smart-security-devices': 'security-lock',
-  'gps-mobility-hardware': 'gps-tracker',
-  'consumer-electronics': 'consumer-frame',
-  'industrial-iot-devices': 'iot-sensor',
+  'gps-mobility-hardware': 'mobility-beacon',
+  'smart-consumer-electronics': 'consumer-frame',
+  'industrial-iot-solutions': 'iot-sensor',
 };
 
 const PLATFORM_TICKER_ITEMS: SignalTickerItem[] = [
