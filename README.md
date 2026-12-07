@@ -12,6 +12,8 @@ Flagship web platform for **KLYRO**, a diversified hardware technology venture u
 - **Ambient Motion & Six-Accent System:** GPU-composited (`transform`/`opacity`) aurora blooms, architectural CAD grids, sparklines, telemetry ticker, and full `prefers-reduced-motion` support.
 - **Full-Stack Persistence & Admin Console:** Express REST API backed by a local JSON store (`data/klyro-store.json`) for managing products, business enquiries, demo bookings, lab journal updates, and support tickets.
 
+- **NEXUS Prototype Sections:** How It Works, tablet kiosk / QR scan interface, attendance admin dashboard mockup and placeholder pricing on `/nexus` (sample data only). See `CHANGES.md`.
+
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Motion / Framer Motion, Lucide React
