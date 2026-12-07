@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { AuroraField, SpectrumRule } from './Ambient';
-import { BELVO_HQ_INFO } from '../data/klyroContent';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -175,14 +174,13 @@ export function Footer({ onNavigate }: FooterProps) {
             <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400">
               Group HQ & Support
             </div>
-            <div className="space-y-1.5 text-sm leading-relaxed">
-              <div className="font-medium text-white">Belvo Ventures Group · Mumbai HQ</div>
-              <address className="not-italic text-xs text-zinc-300 leading-relaxed">
-                {BELVO_HQ_INFO.hqAddress}
-              </address>
+            <div className="text-sm text-zinc-300 leading-relaxed">
+              Belvo Ventures Group (BVG)
+              <br />
+              Mumbai HQ · Hardware & Connected Systems
             </div>
             <div className="space-y-1.5 text-xs text-zinc-400 pt-1">
-              <div className="font-mono text-zinc-300">{BELVO_HQ_INFO.enterpriseEmail}</div>
+              <div className="font-mono text-zinc-300">enterprise@klyrotech.com</div>
               <div>
                 <button
                   type="button"

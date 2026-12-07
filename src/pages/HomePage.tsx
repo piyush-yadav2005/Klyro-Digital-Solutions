@@ -72,9 +72,9 @@ const FUTURE_VISUAL_MAP: Record<string, HardwareVisualVariant> = {
   'smart-workplace-devices': 'workplace-hub',
   'educational-hardware': 'classroom-display',
   'smart-security-devices': 'security-lock',
-  'gps-mobility-hardware': 'mobility-beacon',
-  'smart-consumer-electronics': 'consumer-frame',
-  'industrial-iot-solutions': 'iot-sensor',
+  'gps-mobility-hardware': 'gps-tracker',
+  'consumer-electronics': 'consumer-frame',
+  'industrial-iot-devices': 'iot-sensor',
 };
 
 const PLATFORM_TICKER_ITEMS: SignalTickerItem[] = [
@@ -551,6 +551,23 @@ export function HomePage({
               <span className="font-mono text-xs text-[#FCD34D] tabular-nums">
                 Target Launch: 1 January 2027
               </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#FCD34D]">
+              {[
+                { label: 'How it works', hash: 'how-it-works' },
+                { label: 'Admin dashboard', hash: 'admin-dashboard' },
+                { label: 'Pricing', hash: 'pricing' },
+              ].map((link) => (
+                <button
+                  key={link.hash}
+                  type="button"
+                  onClick={() => onNavigate(`/nexus#${link.hash}`)}
+                  className="hover:opacity-80 whitespace-nowrap cursor-pointer"
+                >
+                  {link.label} →
+                </button>
+              ))}
             </div>
           </div>
 

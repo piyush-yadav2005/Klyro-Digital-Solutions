@@ -1,8 +1,13 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, Calendar, Cpu, Layers, Shield, Wifi } from 'lucide-react';
 import type { Product } from '../types/klyro';
 import { Nexus3DMockup } from '../components/Nexus3DMockup';
 import { NexusSimulator } from '../components/NexusSimulator';
+import { NexusAdminDashboard } from '../components/NexusAdminDashboard';
+import { NexusHowItWorks } from '../components/NexusHowItWorks';
+import { NexusKioskScan } from '../components/NexusKioskScan';
+import { NexusPricing } from '../components/NexusPricing';
+import { RevealSection } from '../components/MotionPrimitives';
 import { StatusIndicator } from '../components/StatusIndicator';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import {
@@ -19,6 +24,20 @@ interface NexusPageProps {
   onDemoBooked: () => void;
 }
 
+const SECTION_LINKS = [
+  { id: 'nexus-simulator', label: 'Live demo' },
+  { id: 'how-it-works', label: 'How it works' },
+  { id: 'features', label: 'Features' },
+  { id: 'kiosk', label: 'Tablet kiosk' },
+  { id: 'admin-dashboard', label: 'Admin dashboard' },
+  { id: 'pricing', label: 'Pricing' },
+  { id: 'book-nexus-demo', label: 'Book a demo' },
+];
+
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 const INPUT_CLASS =
   'w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E2E2DF] bg-[#F7F7F5] text-[#111113] placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:bg-white transition-colors';
 
@@ -32,6 +51,14 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [bookedId, setBookedId] = useState<string | null>(null);
+
+  // Support deep links such as /nexus#pricing once the page has rendered.
+  useEffect(() => {
+    const id = window.location.hash.replace('#', '');
+    if (!id) return;
+    const timer = window.setTimeout(() => scrollToSection(id), 150);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const capabilities = nexusProduct?.highlights ?? [
     'QR-based employee check-in and check-out',
@@ -167,10 +194,25 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
           </div>
         </section>
         <SpectrumRule />
+        <nav
+          aria-label="KLYRO NEXUS page sections"
+          className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap gap-2"
+        >
+          {SECTION_LINKS.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              onClick={() => scrollToSection(link.id)}
+              className="px-3.5 py-1.5 rounded-xl text-xs font-medium border border-[#E2E2DF] bg-[#FFFFFF] text-[#52525B] hover:text-[#111113] hover:border-[#6D28D9]/60 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              {link.label}
+            </button>
+          ))}
+        </nav>
       </div>
 
       {/* Interactive Product Demonstration Section */}
-      <section id="nexus-simulator" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <section id="nexus-simulator" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 scroll-mt-28">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
             <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#1D4ED8] font-medium">
@@ -190,11 +232,25 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
         <NexusSimulator />
       </section>
 
+      {/* How It Works */}
+      <RevealSection id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 scroll-mt-28">
+        <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0369A1] font-medium">
+            02. How It Works
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
+            From QR scan to{' '}
+            <span className="font-editorial-serif font-normal">attendance record</span> in four steps.
+          </h2>
+        </div>
+        <NexusHowItWorks />
+      </RevealSection>
+
       {/* Proposed Capabilities Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      <section id="features" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 scroll-mt-28">
         <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
           <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
-            02. Proposed Capabilities
+            03. Proposed Capabilities
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
             Eight core operational systems inside{' '}
@@ -224,12 +280,57 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
         </div>
       </section>
 
+      {/* Tablet Kiosk & QR Scanning Interface */}
+      <RevealSection id="kiosk" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 scroll-mt-28">
+        <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C026D3] font-medium">
+            04. Tablet Kiosk &amp; QR Scanning
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
+            One tablet at the door,{' '}
+            <span className="font-editorial-serif font-normal">simple for every employee</span>.
+          </h2>
+        </div>
+        <NexusKioskScan />
+      </RevealSection>
+
+      {/* Admin Dashboard Mockup */}
+      <RevealSection id="admin-dashboard" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 scroll-mt-28">
+        <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#047857] font-medium">
+            05. Admin Dashboard
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
+            Monitor, manage and report on{' '}
+            <span className="font-editorial-serif font-normal">attendance in one place</span>.
+          </h2>
+          <p className="text-sm sm:text-base text-[#52525B]">
+            Try the sample dashboard: filter by branch, search employees, check someone out and export the records.
+          </p>
+        </div>
+        <NexusAdminDashboard />
+      </RevealSection>
+
+      {/* Pricing */}
+      <RevealSection id="pricing" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 scroll-mt-28">
+        <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B45309] font-medium">
+            06. Pricing
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
+            Plans that grow from{' '}
+            <span className="font-editorial-serif font-normal">one entrance to every branch</span>.
+          </h2>
+        </div>
+        <NexusPricing onRequestQuote={() => scrollToSection('book-nexus-demo')} />
+      </RevealSection>
+
       {/* Hardware Architecture & Demo Booking */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-28">
         <div className="lg:col-span-7 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
             <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0369A1] font-medium">
-              03. Hardware Engineering
+              07. Hardware Engineering
             </div>
             <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#111113]">
               Target Technical Specifications
@@ -273,7 +374,7 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
         {/* Demo Booking Form */}
         <div
           id="book-nexus-demo"
-          className="relative overflow-hidden lg:col-span-5 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
+          className="scroll-mt-28 relative overflow-hidden lg:col-span-5 rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
         >
           <AuroraField variant="warm" className="opacity-45" />
           <div className="relative z-10 flex items-center gap-2 text-xs font-medium text-[#B45309]">

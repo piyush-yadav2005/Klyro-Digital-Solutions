@@ -81,11 +81,19 @@ function AppShell() {
   }, [currentPath]);
 
   function navigate(path: string) {
-    if (path !== currentPath) {
+    // Supports section deep links such as "/nexus#pricing".
+    const [pathname, hash] = path.split('#');
+    if (pathname !== currentPath || (hash && window.location.hash !== `#${hash}`)) {
       window.history.pushState({}, '', path);
-      setCurrentPath(path);
+      setCurrentPath(pathname);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (hash) {
+      window.setTimeout(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 200);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   function renderPage() {
