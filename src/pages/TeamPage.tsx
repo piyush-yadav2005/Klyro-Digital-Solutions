@@ -92,9 +92,10 @@ const TEAM_HIERARCHY: TeamTier[] = [
     subtitle: 'Hardware-software product engineering, analytics, and operational intelligence.',
     members: [
       {
-        name: 'Rachna',
+        name: 'Rachna Reddy',
         role: 'Product Developer',
-        initials: 'R',
+        initials: 'RR',
+        photo: '/src/assets/images/team_rachna_reddy_real_1796756963997.jpg',
       },
       {
         name: 'Supriya',

@@ -2,6 +2,13 @@ import { Download } from 'lucide-react';
 
 const BATCH_1_PORTRAITS = [
   {
+    name: 'Rachna Reddy',
+    role: 'Product Developer',
+    department: '04 · Product Development & Intelligence',
+    src: '/src/assets/images/team_rachna_reddy_real_1796756963997.jpg',
+    filename: 'rachna-reddy-klyro.jpg',
+  },
+  {
     name: 'Sriyansh Bajpai',
     role: 'Software Development',
     department: '03 · Software Development',
