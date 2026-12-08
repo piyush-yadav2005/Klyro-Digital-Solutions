@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Cpu,
   CreditCard,
+  Fingerprint,
   FlaskConical,
   MapPin,
   Navigation,
@@ -522,21 +523,37 @@ export function HomePage({
               Our flagship architectural entrance tablet engineered for offices, schools, colleges, and multi-branch institutions. Click inside the 3D terminal display to preview QR scan check-in, cryptographic digital ID badges, and live overtime telemetry.
             </p>
 
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               {[
-                { cap: 'QR check-in & check-out', tone: TONES.violet },
-                { cap: 'Digital employee ID pass', tone: TONES.sky },
-                { cap: 'Working hours & overtime', tone: TONES.amber },
-                { cap: 'Multi-branch HR console', tone: TONES.mint },
+                { cap: 'QR-Based Attendance', tone: TONES.violet },
+                { cap: 'Digital Employee ID', tone: TONES.sky },
+                { cap: 'Check-in & Check-out Tracking', tone: TONES.mint },
+                { cap: 'Real-Time HR Notifications', tone: TONES.amber },
+                { cap: 'Overtime Tracking', tone: TONES.coral },
+                { cap: 'Multi-Branch Management', tone: TONES.violet },
+                { cap: 'Centralised Dashboard', tone: TONES.sky },
+                { cap: 'Attendance Reports', tone: TONES.mint },
               ].map((item) => (
                 <div
                   key={item.cap}
-                  className="rounded-xl border border-white/10 bg-[#1C1C20]/90 px-3.5 py-2.5 text-zinc-200 font-medium flex items-center gap-2"
+                  className="rounded-xl border border-white/10 bg-[#1C1C20]/90 px-3.5 py-2 text-zinc-200 font-medium flex items-center gap-2"
                 >
                   <span className={`w-1.5 h-1.5 rounded-full ${item.tone.dot} shrink-0`} aria-hidden="true" />
                   <span>{item.cap}</span>
                 </div>
               ))}
+            </div>
+
+            <div className="rounded-xl border border-white/15 bg-[#18181C]/90 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-zinc-300">
+              <div className="flex items-center gap-1.5 text-[#7DD3FC] pt-0.5 shrink-0">
+                <Fingerprint className="w-3.5 h-3.5" aria-hidden="true" />
+                <ScanFace className="w-3.5 h-3.5" aria-hidden="true" />
+              </div>
+              <p className="leading-relaxed">
+                <span className="font-semibold text-white">Extensible Access Control:</span> Supports additional access-control integrations including{' '}
+                <span className="text-[#7DD3FC]">fingerprint</span> and{' '}
+                <span className="text-[#7DD3FC]">face-recognition authentication</span>.
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">

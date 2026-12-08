@@ -172,14 +172,14 @@ export const initialSeedData: StoreData = {
       description:
         'KLYRO NEXUS is our first flagship hardware product concept—envisioned as an always-on, wall- or pedestal-mounted smart terminal deployed at the entrances of offices, schools, colleges, and institutional establishments. Built to connect seamlessly with the KLYRO cloud software platform, NEXUS transforms front-desk check-ins into real-time workforce and institutional intelligence.',
       highlights: [
-        'QR-based employee check-in and check-out',
-        'Digital employee identification',
-        'Attendance management',
-        'HR notifications',
-        'Working hours monitoring',
-        'Overtime tracking',
-        'Multi-branch attendance management',
-        'Centralised administrative dashboard',
+        'QR-Based Attendance: Employees can mark attendance using QR codes',
+        'Digital Employee ID: Digital identification for employees across branches',
+        'Check-in & Check-out Tracking: Maintain accurate entry and exit records',
+        'Real-Time HR Notifications: Instant alerts for employee attendance activities',
+        'Overtime Tracking: Monitor and record additional working hours',
+        'Multi-Branch Management: Manage attendance and records across multiple locations',
+        'Centralised Dashboard & Attendance Reports: Accessible records on one platform',
+        'Access-Control Integrations: Expandable fingerprint and face-recognition authentication',
       ],
       specs: [
         { label: 'Display', value: '10.1" Anti-Glare IPS Touch Glass (1920 × 1200)' },

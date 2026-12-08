@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, Calendar, Cpu, Layers, Shield, Wifi } from 'lucide-react';
+import { CheckCircle2, Calendar, Cpu, Fingerprint, Layers, ScanFace, Shield, Wifi } from 'lucide-react';
 import type { Product } from '../types/klyro';
 import { Nexus3DMockup } from '../components/Nexus3DMockup';
 import { NexusSimulator } from '../components/NexusSimulator';
@@ -41,6 +41,41 @@ function scrollToSection(id: string) {
 const INPUT_CLASS =
   'w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#E2E2DF] bg-[#F7F7F5] text-[#111113] placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:bg-white transition-colors';
 
+const SYSTEM_CAPABILITIES = [
+  {
+    title: 'QR-Based Attendance',
+    description: 'Employees can mark attendance quickly using dynamic, encrypted QR codes at any entrance.',
+  },
+  {
+    title: 'Digital Employee ID',
+    description: 'Cryptographic digital identification issued directly to employee mobile devices and smart badges.',
+  },
+  {
+    title: 'Check-in & Check-out Tracking',
+    description: 'Maintain accurate, timestamped employee entry and exit records across every shift.',
+  },
+  {
+    title: 'Real-Time HR Notifications',
+    description: 'Instant alerts for employee attendance activities, late arrivals, and threshold exceptions.',
+  },
+  {
+    title: 'Overtime Tracking',
+    description: 'Monitor and record additional working hours automatically for payroll and compliance accuracy.',
+  },
+  {
+    title: 'Multi-Branch Management',
+    description: 'Manage attendance rules, entrances, and employee records seamlessly across multiple locations.',
+  },
+  {
+    title: 'Centralised Dashboard',
+    description: 'Access live attendance records, branch telemetry, and oversight controls from one unified platform.',
+  },
+  {
+    title: 'Attendance Reports',
+    description: 'Maintain accessible, export-ready attendance records and audit logs for HR and management.',
+  },
+];
+
 export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
   const [organization, setOrganization] = useState('');
   const [contactName, setContactName] = useState('');
@@ -59,17 +94,6 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
     const timer = window.setTimeout(() => scrollToSection(id), 150);
     return () => window.clearTimeout(timer);
   }, []);
-
-  const capabilities = nexusProduct?.highlights ?? [
-    'QR-based employee check-in and check-out',
-    'Digital employee identification',
-    'Attendance management',
-    'HR notifications',
-    'Working hours monitoring',
-    'Overtime tracking',
-    'Multi-branch attendance management',
-    'Centralised administrative dashboard',
-  ];
 
   const specs = nexusProduct?.specs ?? [];
 
@@ -246,37 +270,66 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
         <NexusHowItWorks />
       </RevealSection>
 
-      {/* Proposed Capabilities Grid */}
+      {/* System Capabilities Grid */}
       <section id="features" className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 scroll-mt-28">
         <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
           <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
-            03. Proposed Capabilities
+            03. Core System Capabilities
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
             Eight core operational systems inside{' '}
-            <span className="font-editorial-serif font-normal">one architectural device</span>.
+            <span className="font-editorial-serif font-normal">one architectural platform</span>.
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {capabilities.map((cap, idx) => {
+          {SYSTEM_CAPABILITIES.map((cap, idx) => {
             const cTone = getTone(idx);
             return (
               <Tilt3DCard
-                key={cap}
+                key={cap.title}
                 className={`rounded-2xl border ${cTone.border} bg-[#FFFFFF] p-5 ${cTone.hoverBorder}`}
               >
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-xs tabular-nums font-semibold ${cTone.pastel}`}>
                     {String(idx + 1).padStart(2, '0')}.
                   </div>
-                  <div className="font-display text-sm font-semibold text-[#111113]">
-                    {cap}
+                  <div className="font-display text-sm font-bold text-[#111113]">
+                    {cap.title}
                   </div>
+                  <p className="text-xs text-[#52525B] leading-relaxed">
+                    {cap.description}
+                  </p>
                 </div>
               </Tilt3DCard>
             );
           })}
+        </div>
+
+        {/* Expandable Access-Control & Biometric Integrations Callout */}
+        <div className="relative overflow-hidden rounded-2xl border border-[#DDD6FE] bg-[#FFFFFF] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-[#6D28D9] via-[#0284C7] to-[#059669]" />
+          <div className="pl-2 space-y-2 max-w-2xl">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-semibold">
+              Optional Access-Control Integrations
+            </div>
+            <h3 className="font-display text-lg sm:text-xl font-bold text-[#111113]">
+              Ready for fingerprint and face-recognition authentication
+            </h3>
+            <p className="text-sm text-[#52525B] leading-relaxed">
+              Beyond QR-Based Attendance and Digital Employee IDs, KLYRO supports modular access-control integrations—allowing organizations to add optical fingerprint readers, 3D infrared face-recognition authentication, and physical door-relay or turnstile triggers on the same unified platform.
+            </p>
+          </div>
+          <div className="pl-2 lg:pl-0 flex flex-wrap gap-3 shrink-0">
+            <div className="rounded-xl border border-[#DDD6FE] bg-[#F3EEFF] px-4 py-3 flex items-center gap-2.5">
+              <Fingerprint className="w-4 h-4 text-[#5B21B6]" aria-hidden="true" />
+              <span className="text-xs font-semibold text-[#111113]">Fingerprint Auth</span>
+            </div>
+            <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3 flex items-center gap-2.5">
+              <ScanFace className="w-4 h-4 text-[#0369A1]" aria-hidden="true" />
+              <span className="text-xs font-semibold text-[#111113]">Face Recognition</span>
+            </div>
+          </div>
         </div>
       </section>
 
