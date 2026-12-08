@@ -1091,9 +1091,20 @@ export function HomePage({
                   <span>Institutional contracts & Enterprise API integration</span>
                 </div>
               </div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#111113] pt-1">
-                <ShieldCheck className="w-4 h-4 text-[#059669]" />
-                <span>{BELVO_HQ_INFO.enterpriseEmail}</span>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[#111113] pt-1">
+                <a
+                  href={`mailto:${BELVO_HQ_INFO.enterpriseEmail}`}
+                  className="inline-flex items-center gap-2 hover:text-[#1D4ED8] transition-colors"
+                >
+                  <ShieldCheck className="w-4 h-4 text-[#059669]" />
+                  <span>{BELVO_HQ_INFO.enterpriseEmail}</span>
+                </a>
+                <a
+                  href={`tel:${BELVO_HQ_INFO.phone.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-1.5 text-[#52525B] hover:text-[#111113] transition-colors tabular-nums"
+                >
+                  <span>{BELVO_HQ_INFO.phone}</span>
+                </a>
               </div>
             </div>
 

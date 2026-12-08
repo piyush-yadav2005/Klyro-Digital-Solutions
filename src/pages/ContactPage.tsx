@@ -76,10 +76,25 @@ export function ContactPage({ products, onEnquirySubmitted }: ContactPageProps) 
                     <div className="font-display text-sm font-semibold text-[#111113]">
                       Direct Desks
                     </div>
-                    <div className="text-[#52525B] mt-0.5 font-mono text-xs leading-relaxed">
-                      Quotations & Demos: {BELVO_HQ_INFO.enterpriseEmail}
-                      <br />
-                      Partnerships & OEM: {BELVO_HQ_INFO.alliancesEmail}
+                    <div className="text-[#52525B] mt-1 font-mono text-xs leading-relaxed space-y-1">
+                      <div>
+                        Email:{' '}
+                        <a
+                          href={`mailto:${BELVO_HQ_INFO.enterpriseEmail}`}
+                          className="text-[#111113] hover:text-[#1D4ED8] transition-colors"
+                        >
+                          {BELVO_HQ_INFO.enterpriseEmail}
+                        </a>
+                      </div>
+                      <div>
+                        Phone:{' '}
+                        <a
+                          href={`tel:${BELVO_HQ_INFO.phone.replace(/\s+/g, '')}`}
+                          className="text-[#111113] hover:text-[#1D4ED8] transition-colors tabular-nums"
+                        >
+                          {BELVO_HQ_INFO.phone}
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>

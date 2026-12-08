@@ -42,9 +42,10 @@ export const BELVO_HQ_INFO = {
   brandName: 'KLYRO Hardware Technologies',
   hqCity: 'Mumbai, India',
   hqAddress: '1st Floor, 271 Business Park, Model Industrial Estate, Near Virwani Industrial Estate, Off Western Express Highway, Vishveshwar Nagar, Goregaon East, Mumbai, Maharashtra 400063.',
-  enterpriseEmail: 'enterprise@klyrotech.com',
-  alliancesEmail: 'alliances@belvoventures.com',
-  supportEmail: 'support@klyrotech.com',
+  enterpriseEmail: 'klyro@bvg.com',
+  alliancesEmail: 'klyro@bvg.com',
+  supportEmail: 'klyro@bvg.com',
+  phone: '+91 8928466820',
   nexusLaunchDate: '1 January 2027',
 };
 

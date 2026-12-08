@@ -182,7 +182,22 @@ export function Footer({ onNavigate }: FooterProps) {
               </address>
             </div>
             <div className="space-y-1.5 text-xs text-zinc-400 pt-1">
-              <div className="font-mono text-zinc-300">{BELVO_HQ_INFO.enterpriseEmail}</div>
+              <div className="font-mono text-zinc-300">
+                <a
+                  href={`mailto:${BELVO_HQ_INFO.enterpriseEmail}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {BELVO_HQ_INFO.enterpriseEmail}
+                </a>
+              </div>
+              <div className="font-mono text-zinc-300 tabular-nums">
+                <a
+                  href={`tel:${BELVO_HQ_INFO.phone.replace(/\s+/g, '')}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {BELVO_HQ_INFO.phone}
+                </a>
+              </div>
               <div>
                 <button
                   type="button"

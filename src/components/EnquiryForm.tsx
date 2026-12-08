@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import type { EnquiryType, Product } from '../types/klyro';
-import { INDUSTRIES_DATA } from '../data/klyroContent';
+import { BELVO_HQ_INFO, INDUSTRIES_DATA } from '../data/klyroContent';
 
 interface EnquiryFormProps {
   products: Product[];
@@ -94,7 +94,9 @@ export function EnquiryForm({
         <p className="text-sm text-[#52525B] leading-relaxed">
           Thank you for connecting with KLYRO & Belvo Ventures Group. Your{' '}
           <span className="font-medium text-[#111113]">{type}</span> request has been assigned reference{' '}
-          <span className="font-mono text-[#1D4ED8]">{submittedId}</span> and routed to our Mumbai HQ solutions desk.
+          <span className="font-mono text-[#1D4ED8]">{submittedId}</span> and routed to our Mumbai HQ solutions desk (
+          <span className="font-mono text-[#111113]">{BELVO_HQ_INFO.enterpriseEmail}</span> ·{' '}
+          <span className="font-mono text-[#111113] tabular-nums">{BELVO_HQ_INFO.phone}</span>).
         </p>
         <button
           type="button"
@@ -189,7 +191,7 @@ export function EnquiryForm({
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98000 00000"
+            placeholder="+91 8928466820"
             className={FIELD_CLASS}
           />
         </div>
@@ -257,9 +259,12 @@ export function EnquiryForm({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <span className="text-xs text-[#52525B]">
-          Routed to Belvo Ventures Group · Mumbai HQ Desk
-        </span>
+        <div className="text-xs text-[#52525B] space-y-0.5">
+          <div>Routed to Belvo Ventures Group · Mumbai HQ Desk</div>
+          <div className="font-mono text-[11px] text-[#111113]">
+            {BELVO_HQ_INFO.enterpriseEmail} · {BELVO_HQ_INFO.phone}
+          </div>
+        </div>
         <button
           type="submit"
           disabled={submitting}
