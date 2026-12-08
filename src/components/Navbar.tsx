@@ -91,7 +91,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           </button>
 
           {/* Zone 2: Concise Single-Line Nav Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#52525B]">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-[#52525B]">
             <button
               type="button"
               onClick={() => setMegaOpen(!megaOpen)}
@@ -114,6 +114,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               { path: '/products', label: 'Products' },
               { path: '/industries', label: 'Industries' },
               { path: '/labs', label: 'KLYRO LABS' },
+              { path: '/team', label: 'Team' },
               { path: '/about', label: 'About' },
             ].map((item) => (
               <button
@@ -295,6 +296,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           {[
             { path: '/', label: 'Home' },
             { path: '/about', label: 'About KLYRO' },
+            { path: '/team', label: 'Our Team' },
             { path: '/products', label: 'Products' },
             { path: '/solutions', label: 'Solutions' },
             { path: '/industries', label: 'Industries' },

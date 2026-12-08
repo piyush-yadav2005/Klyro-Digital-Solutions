@@ -144,6 +144,15 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigate('/team')}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Our Team
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigate('/labs')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >

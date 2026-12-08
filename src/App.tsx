@@ -20,6 +20,8 @@ import { UpcomingPage } from './pages/UpcomingPage';
 import { SupportPage } from './pages/SupportPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
+import { TeamPage } from './pages/TeamPage';
+import { TeamPreviewPage } from './pages/TeamPreviewPage';
 
 const ROUTE_TITLES: Record<string, string> = {
   '/': 'KLYRO — Engineering Tomorrow. Connecting Today.',
@@ -33,6 +35,8 @@ const ROUTE_TITLES: Record<string, string> = {
   '/support': 'Support & API Documentation — KLYRO',
   '/contact': 'Contact & Business Enquiries — KLYRO',
   '/admin': 'Admin Operations Console — KLYRO',
+  '/team': 'Our Team — KLYRO · Belvo Ventures Group',
+  '/team-preview': 'Team Portrait Preview — KLYRO',
 };
 
 function AppShell() {
@@ -210,6 +214,14 @@ function AppShell() {
 
     if (currentPath === '/admin') {
       return <AdminPage store={store} onRefresh={fetchStore} onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/team') {
+      return <TeamPage onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/team-preview') {
+      return <TeamPreviewPage />;
     }
 
     return (
