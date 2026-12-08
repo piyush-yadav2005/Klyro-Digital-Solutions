@@ -57,53 +57,72 @@ export const DEMO_ATTENDANCE_ROWS: DemoAttendanceRow[] = [
 export interface DemoPlan {
   id: string;
   name: string;
+  duration: string;
   audience: string;
   price: string;
   cadence: string;
   highlighted?: boolean;
+  badge?: string;
   features: string[];
 }
 
-/** Placeholder pricing only — final commercial pricing is not yet announced. */
 export const DEMO_PLANS: DemoPlan[] = [
   {
-    id: 'starter',
-    name: 'NEXUS Starter',
-    audience: 'Single-site offices, schools and small teams',
-    price: '₹ X,XXX',
-    cadence: 'per kiosk / month (placeholder)',
+    id: 'starter-1m',
+    name: 'Starter (1 Month)',
+    duration: '1 Month Subscription',
+    audience: 'Pilot deployments, single-entrance offices & quick onboarding',
+    price: '₹7,000',
+    cadence: '1 month · System + software installation included',
     features: [
-      '1 tablet kiosk with QR check-in and check-out',
-      'Digital employee ID passes',
-      'Attendance dashboard for 1 branch',
-      'Daily attendance reports',
+      'Complete KLYRO system & on-site/remote software installation',
+      'QR-Based Attendance & Digital Employee IDs',
+      'Check-in & check-out tracking via Centralised Dashboard',
+      'Daily attendance reports & standard setup support',
     ],
   },
   {
-    id: 'growth',
-    name: 'NEXUS Growth',
-    audience: 'Growing companies and multi-branch institutions',
-    price: '₹ XX,XXX',
-    cadence: 'per month (placeholder)',
+    id: 'quarter-3m',
+    name: '3-Month Package',
+    duration: '3 Months Subscription',
+    audience: 'Growing teams establishing daily attendance & overtime workflows',
+    price: '₹15,000',
+    cadence: '3 months · System + software installation included',
+    features: [
+      'Complete KLYRO system & full software installation',
+      'QR-Based Attendance, Digital Employee IDs & check-in logs',
+      'Real-Time HR Notifications & automated Overtime Tracking',
+      'Exportable attendance reports & priority technical assistance',
+    ],
+  },
+  {
+    id: 'halfyear-6m',
+    name: '6-Month Package',
+    duration: '6 Months Subscription',
+    audience: 'Multi-department offices, schools & expanding branch networks',
+    price: '₹35,000',
+    cadence: '6 months · System + software installation included',
+    features: [
+      'Complete KLYRO system & full software installation',
+      'Multi-Branch Management across unified locations',
+      'Centralised Dashboard, Overtime Tracking & Real-Time HR Alerts',
+      'Fingerprint & face-recognition access-control readiness',
+    ],
+  },
+  {
+    id: 'annual-12m',
+    name: 'Annual Package',
+    duration: '12 Months Subscription',
+    audience: 'Full-year enterprise, campus & multi-branch deployments',
+    price: '₹50,000',
+    cadence: '12 months · System + software installation included',
     highlighted: true,
+    badge: 'Best Value',
     features: [
-      'Up to 10 branches and multiple kiosks',
-      'Centralised admin dashboard',
-      'Working-hours and overtime monitoring',
-      'HR notifications and CSV export',
-    ],
-  },
-  {
-    id: 'enterprise',
-    name: 'NEXUS Enterprise',
-    audience: 'Large campuses and enterprise deployments',
-    price: 'Custom',
-    cadence: 'quoted per deployment',
-    features: [
-      'Unlimited branches and kiosks',
-      'HRIS and payroll integration planning',
-      'Role-based admin access',
-      'Dedicated onboarding and support',
+      'Complete KLYRO system & end-to-end software installation',
+      'All 8 core modules: QR, Digital ID, Overtime & HR Notifications',
+      'Multi-Branch Management, Centralised Dashboard & Audit Reports',
+      'Optional fingerprint & face-recognition integration + priority SLA',
     ],
   },
 ];

@@ -27,6 +27,7 @@ import { DepthGrid3D } from '../components/DepthGrid3D';
 import { Hero3DCenterpiece } from '../components/Hero3DCenterpiece';
 import { Nexus3DMockup } from '../components/Nexus3DMockup';
 import { HardwareVisual } from '../components/HardwareVisual';
+import { NexusPricing } from '../components/NexusPricing';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import {
   AuroraField,
@@ -501,7 +502,7 @@ export function HomePage({
       </RevealSection>
 
       {/* Section 3: Featured Product — KLYRO NEXUS (Anodized Graphite Studio Stage) */}
-      <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
+      <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 pb-24 space-y-12">
         <div className="relative overflow-hidden rounded-3xl bg-[#121215] anodized-stage border border-[#27272A] text-white p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <AuroraField variant="dark" />
           <GridCurtain variant="dark" />
@@ -591,6 +592,29 @@ export function HomePage({
           <div className="relative z-10 lg:col-span-7">
             <Nexus3DMockup onOpenNexusPage={() => onNavigate('/nexus')} />
           </div>
+        </div>
+
+        {/* Subscription Pricing Overview */}
+        <div id="home-pricing" className="space-y-6 pt-2">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B45309] font-medium">
+                KLYRO NEXUS Pricing
+              </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.04em] leading-[0.96] text-[#111113]">
+                Packages covering{' '}
+                <span className="font-editorial-serif font-normal">hardware &amp; software installation</span>.
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/nexus#pricing')}
+              className="text-xs font-medium text-[#1D4ED8] hover:opacity-80 self-start md:self-auto cursor-pointer whitespace-nowrap"
+            >
+              Compare Full NEXUS Details →
+            </button>
+          </div>
+          <NexusPricing onRequestQuote={() => onNavigate('/nexus#book-nexus-demo')} />
         </div>
       </RevealSection>
 

@@ -478,6 +478,9 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
             Plans that grow from{' '}
             <span className="font-editorial-serif font-normal">one entrance to every branch</span>.
           </h2>
+          <p className="text-sm sm:text-base text-[#52525B]">
+            Choose a flexible subscription duration covering the KLYRO system hardware along with complete software installation.
+          </p>
         </div>
         <NexusPricing onRequestQuote={() => scrollToSection('book-nexus-demo')} />
       </RevealSection>
