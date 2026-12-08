@@ -1,5 +1,22 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, Calendar, Cpu, Fingerprint, Layers, ScanFace, Shield, Wifi } from 'lucide-react';
+import {
+  BarChart3,
+  Bell,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Cpu,
+  Fingerprint,
+  IdCard,
+  Layers,
+  LayoutDashboard,
+  QrCode,
+  ScanFace,
+  Shield,
+  Timer,
+  Wifi,
+} from 'lucide-react';
 import type { Product } from '../types/klyro';
 import { Nexus3DMockup } from '../components/Nexus3DMockup';
 import { NexusSimulator } from '../components/NexusSimulator';
@@ -45,34 +62,66 @@ const SYSTEM_CAPABILITIES = [
   {
     title: 'QR-Based Attendance',
     description: 'Employees can mark attendance quickly using dynamic, encrypted QR codes at any entrance.',
+    badge: 'Fast & Contactless',
+    icon: QrCode,
+    image: '/src/assets/images/klyro_nexus_terminal_1796651536634.jpg',
+    imageAlt: 'Employee scanning a QR code on a smartphone at a KLYRO NEXUS entrance terminal',
   },
   {
     title: 'Digital Employee ID',
     description: 'Cryptographic digital identification issued directly to employee mobile devices and smart badges.',
+    badge: 'Easy Identification',
+    icon: IdCard,
+    image: '/src/assets/images/klyro_digital_id_clean_1796652725662.jpg',
+    imageAlt: 'Smartphone displaying a KLYRO Digital Employee ID pass with QR credential',
   },
   {
     title: 'Check-in & Check-out Tracking',
     description: 'Maintain accurate, timestamped employee entry and exit records across every shift.',
+    badge: 'Accurate Records',
+    icon: Clock,
+    image: '/src/assets/images/klyro_feat_checkin_log_1796741991426.jpg',
+    imageAlt: 'Live workplace check-in and check-out entry and exit tracking interface',
   },
   {
     title: 'Real-Time HR Notifications',
     description: 'Instant alerts for employee attendance activities, late arrivals, and threshold exceptions.',
+    badge: 'Stay Informed',
+    icon: Bell,
+    image: '/src/assets/images/klyro_feat_hr_notify_1796741993496.jpg',
+    imageAlt: 'HR manager receiving real-time mobile and desktop attendance notifications',
   },
   {
     title: 'Overtime Tracking',
     description: 'Monitor and record additional working hours automatically for payroll and compliance accuracy.',
+    badge: 'Track Extra Hours',
+    icon: Timer,
+    image: '/src/assets/images/klyro_feat_overtime_1796741993997.jpg',
+    imageAlt: 'Overtime tracking hours summary showing regular and extra shift hours',
   },
   {
     title: 'Multi-Branch Management',
     description: 'Manage attendance rules, entrances, and employee records seamlessly across multiple locations.',
+    badge: 'Centralised Control',
+    icon: Building2,
+    image: '/src/assets/images/klyro_feat_multibranch_1796741992006.jpg',
+    imageAlt: 'Multi-branch attendance management overview across regional office locations',
   },
   {
     title: 'Centralised Dashboard',
     description: 'Access live attendance records, branch telemetry, and oversight controls from one unified platform.',
+    badge: 'Real-Time Overview',
+    icon: LayoutDashboard,
+    image: '/src/assets/images/klyro_feat_central_dash_1796741992515.jpg',
+    imageAlt: 'Centralised KLYRO attendance analytics dashboard on an executive laptop',
   },
   {
     title: 'Attendance Reports',
     description: 'Maintain accessible, export-ready attendance records and audit logs for HR and management.',
+    badge: 'Data-Driven Decisions',
+    icon: BarChart3,
+    image: '/src/assets/images/klyro_feat_attendance_reports_1796741995070.jpg',
+    imageAlt: 'Export-ready monthly attendance reports and analytics summary',
   },
 ];
 
@@ -285,21 +334,50 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {SYSTEM_CAPABILITIES.map((cap, idx) => {
             const cTone = getTone(idx);
+            const Icon = cap.icon;
             return (
               <Tilt3DCard
                 key={cap.title}
-                className={`rounded-2xl border ${cTone.border} bg-[#FFFFFF] p-5 ${cTone.hoverBorder}`}
+                className={`rounded-2xl border ${cTone.border} bg-[#FFFFFF] p-4 sm:p-5 ${cTone.hoverBorder}`}
               >
-                <div className="space-y-2.5">
-                  <div className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-xs tabular-nums font-semibold ${cTone.pastel}`}>
-                    {String(idx + 1).padStart(2, '0')}.
+                <div className="h-full flex flex-col justify-between gap-3.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div
+                        className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${cTone.pastel}`}
+                      >
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                      <h3 className="font-display text-sm font-bold text-[#111113] leading-snug">
+                        {cap.title}
+                      </h3>
+                    </div>
                   </div>
-                  <div className="font-display text-sm font-bold text-[#111113]">
-                    {cap.title}
+
+                  <div className="space-y-3 flex-1 flex flex-col justify-between">
+                    <p className="text-xs text-[#52525B] leading-relaxed">
+                      {cap.description}
+                    </p>
+                    <div className="w-full h-28 rounded-xl overflow-hidden border border-[#E2E2DF] bg-[#F7F7F5]">
+                      <img
+                        src={cap.image}
+                        alt={cap.imageAlt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    </div>
                   </div>
-                  <p className="text-xs text-[#52525B] leading-relaxed">
-                    {cap.description}
-                  </p>
+
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-medium w-fit ${cTone.pastel}`}
+                  >
+                    <CheckCircle2 className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    <span>{cap.badge}</span>
+                  </div>
                 </div>
               </Tilt3DCard>
             );
@@ -307,9 +385,9 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
         </div>
 
         {/* Expandable Access-Control & Biometric Integrations Callout */}
-        <div className="relative overflow-hidden rounded-2xl border border-[#DDD6FE] bg-[#FFFFFF] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="relative overflow-hidden rounded-2xl border border-[#DDD6FE] bg-[#FFFFFF] p-6 sm:p-7 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           <div aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-[#6D28D9] via-[#0284C7] to-[#059669]" />
-          <div className="pl-2 space-y-2 max-w-2xl">
+          <div className="pl-2 space-y-2 max-w-xl">
             <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-semibold">
               Optional Access-Control Integrations
             </div>
@@ -320,14 +398,40 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
               Beyond QR-Based Attendance and Digital Employee IDs, KLYRO supports modular access-control integrations—allowing organizations to add optical fingerprint readers, 3D infrared face-recognition authentication, and physical door-relay or turnstile triggers on the same unified platform.
             </p>
           </div>
-          <div className="pl-2 lg:pl-0 flex flex-wrap gap-3 shrink-0">
-            <div className="rounded-xl border border-[#DDD6FE] bg-[#F3EEFF] px-4 py-3 flex items-center gap-2.5">
-              <Fingerprint className="w-4 h-4 text-[#5B21B6]" aria-hidden="true" />
+          <div className="pl-2 xl:pl-0 flex flex-wrap items-center gap-3 shrink-0">
+            <div className="rounded-xl border border-[#DDD6FE] bg-[#F3EEFF] px-3.5 py-2.5 flex items-center gap-2.5">
+              <Fingerprint className="w-4 h-4 text-[#5B21B6] shrink-0" aria-hidden="true" />
               <span className="text-xs font-semibold text-[#111113]">Fingerprint Auth</span>
             </div>
-            <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3 flex items-center gap-2.5">
-              <ScanFace className="w-4 h-4 text-[#0369A1]" aria-hidden="true" />
+            <div className="rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2.5 flex items-center gap-2.5">
+              <ScanFace className="w-4 h-4 text-[#0369A1] shrink-0" aria-hidden="true" />
               <span className="text-xs font-semibold text-[#111113]">Face Recognition</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-28 h-24 sm:w-32 sm:h-24 shrink-0 rounded-xl overflow-hidden border border-[#E2E2DF] bg-[#F7F7F5]">
+                <img
+                  src="/src/assets/images/klyro_bioedge_scanner_1796651536275.jpg"
+                  alt="KLYRO fingerprint and infrared face-recognition access-control terminal"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              </div>
+              <div className="w-28 h-24 sm:w-32 sm:h-24 shrink-0 rounded-xl overflow-hidden border border-[#E2E2DF] bg-[#F7F7F5]">
+                <img
+                  src="/src/assets/images/klyro_smart_lock_1796651580557.jpg"
+                  alt="KLYRO smart biometric door lock integration unit"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>
