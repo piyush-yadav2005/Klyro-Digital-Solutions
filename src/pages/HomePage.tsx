@@ -212,22 +212,33 @@ export function HomePage({
                 Intelligent hardware and connected technology solutions for businesses, institutions, industries, and everyday life.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => onNavigate('/products')}
-                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+                  onClick={() =>
+                    document.getElementById('home-pricing')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
                 >
-                  <span>Explore Products</span>
+                  <span>Get Started</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate('/about')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFFFF] hover:bg-white/90 text-[#111113] text-sm font-medium border border-[#E2E2DF] hover:border-[#6D28D9]/45 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  onClick={() => onNavigate('/products')}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFFFF] hover:bg-white/90 text-[#111113] text-sm font-medium border border-[#E2E2DF] hover:border-[#6D28D9]/45 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span>Discover KLYRO</span>
+                  <span>Explore Products</span>
                   <ArrowRight className="w-4 h-4 text-[#52525B]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    document.getElementById('contact-enquiries')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-[#1D4ED8] hover:bg-[#EFF6FF] text-sm font-semibold border border-[#BFDBFE] bg-white/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Enquire Now</span>
                 </button>
               </div>
 
@@ -557,14 +568,23 @@ export function HomePage({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('/nexus')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
               >
-                <span>Open Full KLYRO NEXUS Launch</span>
+                <span>Get Started with NEXUS</span>
                 <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById('contact-enquiries')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#1C1C20] hover:bg-[#27272A] text-white text-sm font-medium border border-white/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Enquire Now</span>
               </button>
               <span className="font-mono text-xs text-[#FCD34D] tabular-nums">
                 Target Launch: 1 January 2027
@@ -595,7 +615,7 @@ export function HomePage({
         </div>
 
         {/* Subscription Pricing Overview */}
-        <div id="home-pricing" className="space-y-6 pt-2">
+        <div id="home-pricing" className="space-y-6 pt-2 scroll-mt-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl pt-4 border-t border-black/10">
               <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#B45309] font-medium">
@@ -614,7 +634,12 @@ export function HomePage({
               Compare Full NEXUS Details →
             </button>
           </div>
-          <NexusPricing onRequestQuote={() => onNavigate('/nexus#book-nexus-demo')} />
+          <NexusPricing
+            onRequestQuote={() => onNavigate('/nexus#book-nexus-demo')}
+            onEnquire={() =>
+              document.getElementById('contact-enquiries')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
+          />
         </div>
       </RevealSection>
 

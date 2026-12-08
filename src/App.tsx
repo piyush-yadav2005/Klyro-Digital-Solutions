@@ -224,7 +224,7 @@ function AppShell() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#111113]">
+    <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#111113] overflow-x-clip">
       <Navbar currentPath={currentPath} onNavigate={navigate} />
       <main className="flex-1">{renderPage()}</main>
       <Footer onNavigate={navigate} />

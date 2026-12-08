@@ -230,18 +230,24 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                <a
+                  href="#pricing"
+                  className="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+                >
+                  Get Started · View Plans
+                </a>
                 <a
                   href="#nexus-simulator"
-                  className="px-6 py-3.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto text-center px-5 py-3.5 rounded-xl bg-[#1C1C20] hover:bg-[#27272A] text-white text-sm font-medium border border-white/15 transition-colors whitespace-nowrap shrink-0"
                 >
                   Try Interactive Terminal
                 </a>
                 <a
                   href="#book-nexus-demo"
-                  className="px-6 py-3.5 rounded-xl bg-[#1C1C20] hover:bg-[#27272A] text-white text-sm font-medium border border-white/15 transition-colors whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto text-center px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-medium border border-white/15 transition-colors whitespace-nowrap shrink-0"
                 >
-                  Book Early Demonstration
+                  Enquire Now
                 </a>
               </div>
 
@@ -435,6 +441,34 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
             </div>
           </div>
         </div>
+
+        {/* Deployment Conversion Strip */}
+        <div className="rounded-2xl bg-[#121215] border border-[#27272A] text-white p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="space-y-1">
+            <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em]">
+              Ready to deploy KLYRO at your workplace?
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-300">
+              Packages start from ₹7,000 and include both the KLYRO system hardware and full software installation.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => scrollToSection('book-nexus-demo')}
+              className="px-5 py-2.5 rounded-xl border border-white/20 bg-[#1C1C20] hover:bg-[#27272A] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Enquire Now
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('pricing')}
+              className="px-5 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Get Started →
+            </button>
+          </div>
+        </div>
       </section>
 
       {/* Tablet Kiosk & QR Scanning Interface */}
@@ -482,7 +516,10 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
             Choose a flexible subscription duration covering the KLYRO system hardware along with complete software installation.
           </p>
         </div>
-        <NexusPricing onRequestQuote={() => scrollToSection('book-nexus-demo')} />
+        <NexusPricing
+          onRequestQuote={() => scrollToSection('book-nexus-demo')}
+          onEnquire={() => scrollToSection('book-nexus-demo')}
+        />
       </RevealSection>
 
       {/* Hardware Architecture & Demo Booking */}

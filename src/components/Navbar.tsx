@@ -131,14 +131,22 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Zone 3: Single Primary Cobalt CTA + Mobile Drawer Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Enquire + Get Started CTAs & Mobile Drawer Trigger */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex items-center justify-center px-3.5 py-2 text-xs font-medium text-[#111113] border border-[#E2E2DF] bg-[#FFFFFF] hover:border-[#1D4ED8]/50 hover:bg-[#F7F7F5] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Book Demo
+              Enquire Now
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/nexus#pricing')}
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Get Started</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
 
             <button
@@ -310,6 +318,22 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               {item.label}
             </button>
           ))}
+          <div className="pt-3 mt-2 border-t border-[#E2E2DF] grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="w-full py-2.5 rounded-xl border border-[#E2E2DF] bg-[#F7F7F5] text-xs font-semibold text-[#111113] cursor-pointer"
+            >
+              Enquire Now
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/nexus#pricing')}
+              className="w-full py-2.5 rounded-xl bg-[#1D4ED8] text-white text-xs font-semibold cursor-pointer"
+            >
+              Get Started →
+            </button>
+          </div>
         </div>
       )}
     </header>
