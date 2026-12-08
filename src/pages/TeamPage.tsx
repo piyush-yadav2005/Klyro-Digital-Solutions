@@ -155,31 +155,17 @@ export function TeamPage({ onNavigate }: TeamPageProps) {
             <span>Belvo Ventures Group · KLYRO Team</span>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] leading-[0.98] text-white">
-                Meet the minds building{' '}
-                <span className="font-editorial-serif font-normal text-[#C4B5FD]">
-                  KLYRO
-                </span>
-                .
-              </h1>
-              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                Leadership, operations, software engineering, product intelligence, and design working together inside Belvo Ventures Group.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {TEAM_HIERARCHY.map((tier) => (
-                <a
-                  key={tier.id}
-                  href={`#team-${tier.id}`}
-                  className="px-3 py-1.5 rounded-xl border border-purple-500/25 bg-[#140D22] hover:border-purple-400/50 text-xs font-mono text-[#C4B5FD] transition-colors whitespace-nowrap"
-                >
-                  {tier.index}
-                </a>
-              ))}
-            </div>
+          <div className="space-y-3 max-w-2xl">
+            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] leading-[0.98] text-white">
+              Meet the minds building{' '}
+              <span className="font-editorial-serif font-normal text-[#C4B5FD]">
+                KLYRO
+              </span>
+              .
+            </h1>
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Leadership, operations, software engineering, product intelligence, and design working together inside Belvo Ventures Group.
+            </p>
           </div>
         </div>
         <SpectrumRule />
