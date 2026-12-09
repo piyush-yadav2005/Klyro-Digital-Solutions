@@ -28,9 +28,10 @@ const TEAM_HIERARCHY: TeamTier[] = [
     subtitle: 'Strategic vision, group governance, and global venture direction.',
     members: [
       {
-        name: 'Andrew Line',
+        name: 'Ed Giansante',
         role: 'Director',
-        initials: 'AL',
+        initials: 'EG',
+        photo: '/src/assets/images/team_ed_giansante_real_1796801039788.jpg',
       },
     ],
   },

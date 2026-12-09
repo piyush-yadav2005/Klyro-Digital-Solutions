@@ -2,6 +2,13 @@ import { Download } from 'lucide-react';
 
 const BATCH_1_PORTRAITS = [
   {
+    name: 'Ed Giansante',
+    role: 'Director',
+    department: '01 · Leadership',
+    src: '/src/assets/images/team_ed_giansante_real_1796801039788.jpg',
+    filename: 'ed-giansante-klyro.jpg',
+  },
+  {
     name: 'Rachna Reddy',
     role: 'Product Developer',
     department: '04 · Product Development & Intelligence',
