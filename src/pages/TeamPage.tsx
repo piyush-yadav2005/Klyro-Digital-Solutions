@@ -1,5 +1,13 @@
 import { ArrowRight } from 'lucide-react';
-import { SpectrumRule } from '../components/Ambient';
+import {
+  AuroraField,
+  GridCurtain,
+  SpectrumRule,
+} from '../components/Ambient';
+import {
+  SPECTRUM_GRADIENT_LIGHT_TEXT,
+  getTone,
+} from '../theme/tones';
 
 interface TeamPageProps {
   onNavigate: (path: string) => void;
@@ -141,138 +149,165 @@ const TEAM_HIERARCHY: TeamTier[] = [
 export function TeamPage({ onNavigate }: TeamPageProps) {
   return (
     <div className="min-h-screen bg-[#090610] text-white">
-      {/* Belvo-Aligned Obsidian-Violet Team Stage Header */}
-      <section className="relative overflow-hidden border-b border-purple-500/20">
+      {/* Belvo.buzz Dark Canvas + KLYRO Website Spectrum Palette Hero */}
+      <section className="relative overflow-hidden py-16 sm:py-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 70% 55% at 50% 0%, rgba(124, 58, 237, 0.2), transparent 72%)',
+              'radial-gradient(ellipse 72% 58% at 50% 0%, rgba(109, 40, 217, 0.22), transparent 72%)',
           }}
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-14 space-y-6">
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#A78BFA]">
-            <span className="w-2 h-2 rounded-full bg-[#7C3AED]" aria-hidden="true" />
-            <span>Belvo Ventures Group · KLYRO Team</span>
+        <AuroraField variant="dark" />
+        <GridCurtain variant="dark" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 text-center space-y-5">
+          <div className="inline-flex items-center justify-center pt-3 border-t border-white/15 font-mono text-[11px] uppercase tracking-[0.16em] text-[#C4B5FD] font-medium">
+            Belvo Ventures Group · The KLYRO Collective
           </div>
 
-          <div className="space-y-3 max-w-2xl">
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] leading-[0.98] text-white">
-              Meet the minds building{' '}
-              <span className="font-editorial-serif font-normal text-[#C4B5FD]">
-                KLYRO
-              </span>
-              .
-            </h1>
-            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-              Leadership, operations, software engineering, product intelligence, and design working together inside Belvo Ventures Group.
-            </p>
-          </div>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.04em] leading-[0.98] text-white max-w-3xl mx-auto text-balance">
+            Meet the minds building{' '}
+            <span className={`font-editorial-serif font-normal ${SPECTRUM_GRADIENT_LIGHT_TEXT}`}>
+              KLYRO
+            </span>
+            .
+          </h1>
+
+          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl mx-auto">
+            Leadership, operations, software engineering, product intelligence, and design working together inside Belvo Ventures Group.
+          </p>
         </div>
-        <SpectrumRule />
       </section>
+      <SpectrumRule />
 
       {/* Hierarchical Team Directory */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-16">
-        {TEAM_HIERARCHY.map((tier) => (
-          <section
-            key={tier.id}
-            id={`team-${tier.id}`}
-            className="space-y-6 scroll-mt-28"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-purple-500/20">
-              <div className="space-y-1">
-                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A78BFA] font-semibold">
-                  {tier.index}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-16">
+        {TEAM_HIERARCHY.map((tier, tierIdx) => {
+          const tone = getTone(tierIdx);
+          const countLabel =
+            tier.members.length === 1
+              ? '1 MEMBER'
+              : `${tier.members.length} MEMBERS`;
+
+          return (
+            <section
+              key={tier.id}
+              id={`team-${tier.id}`}
+              className="space-y-7 scroll-mt-28"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/10">
+                <div className="space-y-1.5">
+                  <div className={`font-mono text-[11px] uppercase tracking-[0.16em] font-semibold ${tone.darkInk}`}>
+                    {tier.index}
+                  </div>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">
+                    {tier.title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-zinc-400 max-w-xl">
+                    {tier.subtitle}
+                  </p>
                 </div>
-                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-white">
-                  {tier.title}
-                </h2>
+
+                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 tabular-nums whitespace-nowrap shrink-0">
+                  {countLabel}
+                </div>
               </div>
-              <p className="text-xs sm:text-sm text-zinc-400 max-w-md">
-                {tier.subtitle}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+                {tier.members.map((member) => (
+                  <article
+                    key={`${tier.id}-${member.name}`}
+                    className="rounded-2xl border border-white/10 bg-[#140D22] hover:border-white/25 hover:bg-[#19102B] transition-all duration-200 p-6 flex flex-col items-center text-center gap-4 shadow-[0_12px_32px_-18px_rgba(124,58,237,0.35)]"
+                  >
+                    <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+                      <div
+                        className="w-full h-full rounded-full bg-white overflow-hidden flex items-center justify-center"
+                        style={{
+                          boxShadow: `0 0 0 2px ${tone.hex}88`,
+                        }}
+                      >
+                        {member.photo ? (
+                          <img
+                            src={member.photo}
+                            alt={`${member.name} — ${member.role}`}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover object-top"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-white flex flex-col items-center justify-center select-none">
+                            <span className={`font-display text-2xl sm:text-3xl font-extrabold tracking-tight ${tone.ink}`}>
+                              {member.initials}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={`absolute bottom-1 right-1 w-4 h-4 rounded-full ${tone.dot} border-[3px] border-[#140D22]`}
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h3 className="font-display text-sm sm:text-base font-bold text-white leading-snug">
+                        {member.name}
+                      </h3>
+                      <div className={`font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-medium ${tone.darkInk} leading-relaxed`}>
+                        {member.role}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+
+        {/* Dark Conversion Strip Using KLYRO Website Accent Palette */}
+        <section className="relative overflow-hidden rounded-3xl bg-[#140D22] border border-white/10 text-white p-7 sm:p-10">
+          <AuroraField variant="dark" />
+          <GridCurtain variant="dark" />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C4B5FD]">
+                Deploy With KLYRO
+              </div>
+              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.03em] text-white text-balance">
+                Interested in{' '}
+                <span className={`font-editorial-serif font-normal ${SPECTRUM_GRADIENT_LIGHT_TEXT}`}>
+                  KLYRO NEXUS
+                </span>{' '}
+                or working with our engineering team?
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Explore our complete attendance packages including hardware and software installation, or send an enquiry directly to our Mumbai HQ desk.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
-              {tier.members.map((member) => (
-                <article
-                  key={`${tier.id}-${member.name}`}
-                  className="rounded-2xl border border-[#7C3AED]/20 bg-[#140D22] hover:border-[#8B5CF6]/55 hover:bg-[#19102B] transition-all p-6 flex flex-col items-center text-center gap-4 shadow-[0_12px_32px_-18px_rgba(124,58,237,0.35)]"
-                >
-                  <div className="relative">
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white overflow-hidden ring-2 ring-purple-500/20 flex items-center justify-center">
-                      {member.photo ? (
-                        <img
-                          src={member.photo}
-                          alt={`${member.name} — ${member.role}`}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover object-top"
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-white flex flex-col items-center justify-center select-none">
-                          <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#5B21B6]">
-                            {member.initials}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-[#7C3AED] border-[3px] border-[#140D22]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-sm sm:text-base font-bold text-white leading-snug">
-                      {member.name}
-                    </h3>
-                    <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#A78BFA] leading-relaxed">
-                      {member.role}
-                    </div>
-                  </div>
-                </article>
-              ))}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => onNavigate('/contact')}
+                className="px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Enquire Now
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/nexus#pricing')}
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Get Started</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
             </div>
-          </section>
-        ))}
-
-        {/* Bottom Conversion Strip */}
-        <div className="rounded-2xl border border-purple-500/25 bg-[#140D22] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A78BFA]">
-              Deploy With KLYRO
-            </div>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
-              Interested in KLYRO NEXUS or working with our engineering team?
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-400">
-              Explore our complete attendance packages including hardware and software installation, or send an enquiry directly to our Mumbai HQ desk.
-            </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('/contact')}
-              className="px-5 py-2.5 rounded-xl border border-purple-500/30 bg-[#1B1230] hover:bg-[#241840] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Enquire Now
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('/nexus#pricing')}
-              className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <span>Get Started</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+        </section>
       </div>
     </div>
   );
