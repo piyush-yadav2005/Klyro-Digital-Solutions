@@ -194,10 +194,6 @@ export function TeamPage({ onNavigate }: TeamPageProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-16">
         {TEAM_HIERARCHY.map((tier, tierIdx) => {
           const tone = getTone(tierIdx);
-          const countLabel =
-            tier.members.length === 1
-              ? '1 MEMBER'
-              : `${tier.members.length} MEMBERS`;
 
           return (
             <section
@@ -205,7 +201,7 @@ export function TeamPage({ onNavigate }: TeamPageProps) {
               id={`team-${tier.id}`}
               className="space-y-7 scroll-mt-28"
             >
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/10">
+              <div className="pb-4 border-b border-white/10">
                 <div className="space-y-1.5">
                   <div className={`font-mono text-[11px] uppercase tracking-[0.16em] font-semibold ${tone.darkInk}`}>
                     {tier.index}
@@ -220,10 +216,6 @@ export function TeamPage({ onNavigate }: TeamPageProps) {
                   <p className="text-xs sm:text-sm text-zinc-400 max-w-xl">
                     {tier.subtitle}
                   </p>
-                </div>
-
-                <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 tabular-nums whitespace-nowrap shrink-0">
-                  {countLabel}
                 </div>
               </div>
 
