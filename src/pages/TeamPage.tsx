@@ -18,6 +18,7 @@ interface TeamMember {
   role: string;
   initials: string;
   photo?: string;
+  imgClassName?: string;
 }
 
 interface TeamTier {
@@ -67,6 +68,8 @@ const TEAM_HIERARCHY: TeamTier[] = [
         name: 'Saksham Chandela',
         role: 'Software Development',
         initials: 'SC',
+        photo: '/src/assets/images/team_saksham_chandela_chest_1796822022490.jpg',
+        imgClassName: 'object-center scale-[1.08] origin-[50%_90%]',
       },
       {
         name: 'Rakshitha Semala',
@@ -78,19 +81,21 @@ const TEAM_HIERARCHY: TeamTier[] = [
         name: 'Sriyansh Bajpai',
         role: 'Software Development',
         initials: 'SB',
-        photo: '/src/assets/images/team_sriyansh_bajpai_real_1796750775318.jpg',
+        photo: '/src/assets/images/team_sriyansh_bajpai_chest_1796822021838.jpg',
+        imgClassName: 'object-center scale-[1.05] origin-[50%_88%]',
       },
       {
         name: 'Piyush Yadav',
         role: 'Software Development',
         initials: 'PY',
-        photo: '/src/assets/images/team_piyush_yadav_real_1796750188239.jpg',
+        photo: '/src/assets/images/team_piyush_yadav_chest_1796822021253.jpg',
       },
       {
         name: 'Sanjana Payyavula',
         role: 'Software Development',
         initials: 'SP',
         photo: '/src/assets/images/team_sanjana_payyavula_real_1796750190104.jpg',
+        imgClassName: 'object-top scale-[1.32] origin-[50%_12%]',
       },
     ],
   },
@@ -107,9 +112,11 @@ const TEAM_HIERARCHY: TeamTier[] = [
         photo: '/src/assets/images/team_rachna_reddy_real_1796756963997.jpg',
       },
       {
-        name: 'Supriya',
+        name: 'Supriya Kilari',
         role: 'Product Intelligence & Data Analyst',
-        initials: 'S',
+        initials: 'SK',
+        photo: '/src/assets/images/team_supriya_kilari_photo_1796821040222.jpg',
+        imgClassName: 'object-center scale-[1.25] origin-[50%_92%]',
       },
       {
         name: 'Shaik Afshan',
@@ -118,9 +125,10 @@ const TEAM_HIERARCHY: TeamTier[] = [
         photo: '/src/assets/images/team_shaik_afshan_real_1796750189062.jpg',
       },
       {
-        name: 'Rohit',
+        name: 'Andhavarapu Rohit',
         role: 'Product Developer & Data Analyst',
-        initials: 'R',
+        initials: 'AR',
+        photo: '/src/assets/images/team_andhavarapu_rohit_photo_1796821041461.jpg',
       },
       {
         name: 'Japesh Reddy',
@@ -202,8 +210,12 @@ export function TeamPage({ onNavigate }: TeamPageProps) {
                   <div className={`font-mono text-[11px] uppercase tracking-[0.16em] font-semibold ${tone.darkInk}`}>
                     {tier.index}
                   </div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">
-                    {tier.title}
+                  <h2 className="flex items-center gap-3 font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">
+                    <span
+                      aria-hidden="true"
+                      className={`inline-block w-1 h-6 rounded-full ${tone.dot} shrink-0`}
+                    />
+                    <span>{tier.title}</span>
                   </h2>
                   <p className="text-xs sm:text-sm text-zinc-400 max-w-xl">
                     {tier.subtitle}
@@ -234,7 +246,7 @@ export function TeamPage({ onNavigate }: TeamPageProps) {
                             alt={`${member.name} — ${member.role}`}
                             loading="lazy"
                             referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover object-top"
+                            className={`w-full h-full object-cover ${member.imgClassName ?? 'object-top'}`}
                             onError={(e) => {
                               e.currentTarget.style.display = 'none';
                             }}

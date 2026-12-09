@@ -19,7 +19,7 @@ const BATCH_1_PORTRAITS = [
     name: 'Sriyansh Bajpai',
     role: 'Software Development',
     department: '03 · Software Development',
-    src: '/src/assets/images/team_sriyansh_bajpai_real_1796750775318.jpg',
+    src: '/src/assets/images/team_sriyansh_bajpai_chest_1796822021838.jpg',
     filename: 'sriyansh-bajpai-klyro.jpg',
   },
   {
@@ -40,7 +40,7 @@ const BATCH_1_PORTRAITS = [
     name: 'Piyush Yadav',
     role: 'Software Development',
     department: '03 · Software Development',
-    src: '/src/assets/images/team_piyush_yadav_real_1796750188239.jpg',
+    src: '/src/assets/images/team_piyush_yadav_chest_1796822021253.jpg',
     filename: 'piyush-yadav-klyro.jpg',
   },
   {
@@ -71,6 +71,27 @@ const BATCH_1_PORTRAITS = [
     src: '/src/assets/images/team_akshansh_mishra_real_1796750033597.jpg',
     filename: 'akshansh-mishra-klyro.jpg',
   },
+  {
+    name: 'Supriya Kilari',
+    role: 'Product Intelligence & Data Analyst',
+    department: '04 · Product Development & Intelligence',
+    src: '/src/assets/images/team_supriya_kilari_photo_1796821040222.jpg',
+    filename: 'supriya-kilari-klyro.jpg',
+  },
+  {
+    name: 'Andhavarapu Rohit',
+    role: 'Product Developer & Data Analyst',
+    department: '04 · Product Development & Intelligence',
+    src: '/src/assets/images/team_andhavarapu_rohit_photo_1796821041461.jpg',
+    filename: 'andhavarapu-rohit-klyro.jpg',
+  },
+  {
+    name: 'Saksham Chandela',
+    role: 'Software Development',
+    department: '03 · Software Development',
+    src: '/src/assets/images/team_saksham_chandela_chest_1796822022490.jpg',
+    filename: 'saksham-chandela-klyro.jpg',
+  },
 ];
 
 export function TeamPreviewPage() {
@@ -79,13 +100,13 @@ export function TeamPreviewPage() {
       <div className="max-w-6xl mx-auto space-y-10">
         <div className="space-y-2 border-b border-purple-500/20 pb-6">
           <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A78BFA]">
-            Portrait Review · 8 Members Ready
+            Portrait Review · 13 Members Ready
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em]">
             Belvo-Style Purple T-Shirt Portraits
           </h1>
           <p className="text-sm text-zinc-400 max-w-2xl">
-            Inspect each portrait both inside its circular card frame and as a full downloadable JPG. Once you send the remaining photos, we will finalize the full Team page.
+            Inspect each portrait both inside its circular card frame and as a full downloadable JPG across all 13 KLYRO team members.
           </p>
         </div>
 
@@ -96,8 +117,8 @@ export function TeamPreviewPage() {
               key={member.name}
               className="rounded-2xl border border-purple-500/25 bg-[#140D22] p-6 flex flex-col items-center text-center gap-4"
             >
-              <div className="relative">
-                <div className="w-28 h-28 rounded-full bg-white overflow-hidden border border-white/10">
+              <div className="relative w-28 h-28 shrink-0">
+                <div className="w-full h-full rounded-full bg-white overflow-hidden border border-white/10">
                   <img
                     src={member.src}
                     alt={`${member.name} portrait`}
