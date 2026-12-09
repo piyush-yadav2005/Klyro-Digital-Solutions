@@ -100,10 +100,10 @@ const TEAM_HIERARCHY: TeamTier[] = [
     ],
   },
   {
-    id: 'product-intelligence',
-    index: '04 · Product Development & Intelligence',
-    title: 'Product Development & Intelligence',
-    subtitle: 'Hardware-software product engineering, analytics, and operational intelligence.',
+    id: 'product-development',
+    index: '04 · Product Development',
+    title: 'Product Development',
+    subtitle: 'Hardware-software product engineering and end-to-end delivery.',
     members: [
       {
         name: 'Rachna Reddy',
@@ -111,6 +111,14 @@ const TEAM_HIERARCHY: TeamTier[] = [
         initials: 'RR',
         photo: '/src/assets/images/team_rachna_reddy_realphoto_1796824351368.jpg',
       },
+    ],
+  },
+  {
+    id: 'data-analytics',
+    index: '05 · Data Analytics',
+    title: 'Data Analysts & Intelligence',
+    subtitle: 'Operational analytics, product intelligence, and multi-branch telemetry insights.',
+    members: [
       {
         name: 'Supriya Kilari',
         role: 'Product Intelligence & Data Analyst',
@@ -140,7 +148,7 @@ const TEAM_HIERARCHY: TeamTier[] = [
   },
   {
     id: 'design',
-    index: '05 · Design',
+    index: '06 · Design',
     title: 'UI/UX & Product Design',
     subtitle: 'Architectural hardware interfaces, kiosk workflows, and visual systems.',
     members: [
@@ -184,7 +192,7 @@ export function TeamPage({ onNavigate }: TeamPageProps) {
           </h1>
 
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl mx-auto">
-            Leadership, operations, software engineering, product intelligence, and design working together inside Belvo Ventures Group.
+            Leadership, operations, software engineering, product development, data analytics, and design working together inside Belvo Ventures Group.
           </p>
         </div>
       </section>
