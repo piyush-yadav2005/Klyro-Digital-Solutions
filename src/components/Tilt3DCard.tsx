@@ -1,5 +1,5 @@
-import { useState, useRef, type ReactNode, type MouseEvent } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useState, useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useReducedMotion } from 'motion/react';
 
 interface Tilt3DCardProps {
   children: ReactNode;
@@ -40,14 +40,27 @@ export function Tilt3DCard({
     setSheen((prev) => ({ ...prev, opacity: 0 }));
   }
 
+  function handleKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    if (!onClick) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onClick();
+    }
+  }
+
   return (
     <div
       ref={cardRef}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
       onClick={onClick}
+      onKeyDown={onClick ? handleKeyDown : undefined}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={prefersReduced ? undefined : { transform, transformStyle: 'preserve-3d' }}
-      className={`relative overflow-hidden transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform ${className}`}
+      className={`relative overflow-hidden transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform ${
+        onClick ? 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] focus-visible:ring-offset-2' : ''
+      } ${className}`}
     >
       {/* Dynamic glass specular sheen */}
       {!prefersReduced && (

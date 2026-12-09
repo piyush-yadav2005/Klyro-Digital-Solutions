@@ -49,7 +49,7 @@ export function ProductDetailPage({
           <button
             type="button"
             onClick={() => onNavigate('/products')}
-            className={`inline-flex items-center gap-2 text-xs font-medium text-[#52525B] hover:${prodTone.ink} cursor-pointer transition-colors`}
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#52525B] hover:text-[#111113] cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>All Hardware Products</span>

@@ -1,13 +1,17 @@
-import { useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   Boxes,
   CalendarClock,
   Eye,
   FolderPlus,
   Inbox,
+  KeyRound,
   LifeBuoy,
+  Lock,
+  LogOut,
   Newspaper,
   Plus,
+  ShieldCheck,
   Trash2,
   X,
 } from 'lucide-react';
@@ -30,6 +34,8 @@ import { SPECTRUM_GRADIENT_TEXT, TONES, type ToneKey } from '../theme/tones';
 
 interface AdminPageProps {
   store: StoreData;
+  adminToken: string | null;
+  onAdminTokenChange: (token: string | null) => void;
   onRefresh: () => Promise<void>;
   onNavigate: (path: string) => void;
 }
@@ -41,6 +47,8 @@ type AdminSection =
   | 'demos'
   | 'updates'
   | 'tickets';
+
+type AuthMode = 'env' | 'claimed' | 'unclaimed';
 
 const DEV_STATUSES: DevelopmentStatus[] = [
   'Concept Stage',
@@ -58,11 +66,28 @@ const INPUT_CLASS =
 const SELECT_INLINE_CLASS =
   'text-xs border border-[#E2E2DF] rounded-lg px-2.5 py-1.5 bg-[#F7F7F5] text-[#111113] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:bg-white';
 
-export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
+export function AdminPage({
+  store,
+  adminToken,
+  onAdminTokenChange,
+  onRefresh,
+  onNavigate,
+}: AdminPageProps) {
   const [section, setSection] = useState<AdminSection>('products');
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  // Admin Auth & Private Store State (token kept strictly in React memory)
+  const [authChecking, setAuthChecking] = useState(true);
+  const [authMode, setAuthMode] = useState<AuthMode>('claimed');
+  const [passcodeInput, setPasscodeInput] = useState('');
+  const [confirmPasscodeInput, setConfirmPasscodeInput] = useState('');
+  const [authSubmitting, setAuthSubmitting] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [adminStore, setAdminStore] = useState<StoreData | null>(null);
+  const [loadingAdminStore, setLoadingAdminStore] = useState(false);
 
   // Add product state
   const [prodName, setProdName] = useState('');
@@ -87,15 +112,224 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
   const [updSummary, setUpdSummary] = useState('');
   const [updContent, setUpdContent] = useState('');
 
+  const notifyTimerRef = useRef<number | null>(null);
+  const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+
+  const activeStore = adminStore ?? store;
+
+  useEffect(() => {
+    return () => {
+      if (notifyTimerRef.current !== null) {
+        window.clearTimeout(notifyTimerRef.current);
+      }
+    };
+  }, []);
+
   function notify(msg: string) {
     setErrorMsg(null);
     setFeedback(msg);
-    setTimeout(() => setFeedback(null), 3500);
+    if (notifyTimerRef.current !== null) {
+      window.clearTimeout(notifyTimerRef.current);
+    }
+    notifyTimerRef.current = window.setTimeout(() => {
+      setFeedback(null);
+      notifyTimerRef.current = null;
+    }, 3500);
+  }
+
+  const checkAuthStatus = useCallback(async () => {
+    setAuthChecking(true);
+    try {
+      const headers: HeadersInit = adminToken
+        ? { Authorization: `Bearer ${adminToken}` }
+        : {};
+      const res = await fetch('/api/v1/admin/status', { headers });
+      if (!res.ok) {
+        throw new Error('Unable to verify admin status.');
+      }
+      const data = (await res.json()) as {
+        configured: boolean;
+        mode: AuthMode;
+        authenticated: boolean;
+      };
+      setAuthMode(data.mode);
+      if (adminToken && !data.authenticated) {
+        onAdminTokenChange(null);
+        setAdminStore(null);
+      }
+    } catch {
+      setAuthError('Unable to reach KLYRO admin authentication endpoint.');
+    } finally {
+      setAuthChecking(false);
+    }
+  }, [adminToken, onAdminTokenChange]);
+
+  const fetchAdminStore = useCallback(async () => {
+    if (!adminToken) {
+      setAdminStore(null);
+      return;
+    }
+    setLoadingAdminStore(true);
+    try {
+      const res = await fetch('/api/v1/admin/store', {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      if (res.status === 401) {
+        onAdminTokenChange(null);
+        setAdminStore(null);
+        setAuthError('Your admin session has expired. Please sign in again.');
+        return;
+      }
+      if (!res.ok) {
+        setErrorMsg('Failed to load operational store records.');
+        return;
+      }
+      const data = (await res.json()) as StoreData;
+      setAdminStore(data);
+      if (!prodCat && data.categories.length > 0) {
+        setProdCat(data.categories[0].slug);
+      }
+    } catch {
+      setErrorMsg('Network error loading operational records.');
+    } finally {
+      setLoadingAdminStore(false);
+    }
+  }, [adminToken, onAdminTokenChange, prodCat]);
+
+  useEffect(() => {
+    checkAuthStatus();
+  }, [checkAuthStatus]);
+
+  useEffect(() => {
+    if (adminToken) {
+      fetchAdminStore();
+    } else {
+      setAdminStore(null);
+    }
+  }, [adminToken, fetchAdminStore]);
+
+  // Modal Escape key + focus restoration
+  useEffect(() => {
+    if (!previewProduct) {
+      if (lastFocusedRef.current) {
+        lastFocusedRef.current.focus();
+        lastFocusedRef.current = null;
+      }
+      return;
+    }
+    lastFocusedRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusTimer = window.setTimeout(() => {
+      modalCloseBtnRef.current?.focus();
+    }, 20);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPreviewProduct(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [previewProduct]);
+
+  async function refreshAll() {
+    await Promise.all([fetchAdminStore(), onRefresh()]);
+  }
+
+  function handleUnauthorized(): void {
+    onAdminTokenChange(null);
+    setAdminStore(null);
+    setAuthError('Your admin session expired. Please sign in again.');
+  }
+
+  async function handleSetupPasscode(e: FormEvent) {
+    e.preventDefault();
+    if (authSubmitting) return;
+    setAuthError(null);
+    if (passcodeInput.trim().length < 8) {
+      setAuthError('Passcode must be at least 8 characters.');
+      return;
+    }
+    if (passcodeInput !== confirmPasscodeInput) {
+      setAuthError('Passcodes do not match.');
+      return;
+    }
+    setAuthSubmitting(true);
+    try {
+      const res = await fetch('/api/v1/admin/setup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode: passcodeInput.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setAuthError(data.error || 'Could not configure admin passcode.');
+        if (res.status === 409) {
+          await checkAuthStatus();
+        }
+        return;
+      }
+      setPasscodeInput('');
+      setConfirmPasscodeInput('');
+      setAuthMode('claimed');
+      onAdminTokenChange(data.token);
+    } catch {
+      setAuthError('Network error while setting up admin access.');
+    } finally {
+      setAuthSubmitting(false);
+    }
+  }
+
+  async function handleLogin(e: FormEvent) {
+    e.preventDefault();
+    if (authSubmitting || !passcodeInput.trim()) return;
+    setAuthError(null);
+    setAuthSubmitting(true);
+    try {
+      const res = await fetch('/api/v1/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode: passcodeInput.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setAuthError(data.error || 'Invalid admin passcode.');
+        if (res.status === 409) {
+          await checkAuthStatus();
+        }
+        return;
+      }
+      setPasscodeInput('');
+      onAdminTokenChange(data.token);
+    } catch {
+      setAuthError('Network error while signing in.');
+    } finally {
+      setAuthSubmitting(false);
+    }
+  }
+
+  async function handleLogout() {
+    const token = adminToken;
+    onAdminTokenChange(null);
+    setAdminStore(null);
+    if (!token) return;
+    try {
+      await fetch('/api/v1/admin/logout', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch {
+      // Local token is already cleared.
+    }
   }
 
   function handlePreviewDraft() {
     const categoryName =
-      store.categories.find((c) => c.slug === prodCat)?.name ?? 'Smart Hardware';
+      activeStore.categories.find((c) => c.slug === prodCat)?.name ?? 'Smart Hardware';
     setPreviewProduct({
       id: 'preview-draft',
       slug: 'preview-draft',
@@ -119,92 +353,176 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
 
   async function handleCreateProduct(e: FormEvent) {
     e.preventDefault();
+    if (!adminToken || submitting) return;
     setErrorMsg(null);
-    const res = await fetch('/api/v1/products', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: prodName,
-        tagline: prodTagline,
-        categorySlug: prodCat,
-        status: prodStatus,
-        targetLaunch: prodLaunch,
-        summary: prodSummary,
-        visualVariant: prodVariant,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      setErrorMsg(data.error || 'Could not create product.');
-      return;
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/v1/products', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          name: prodName,
+          tagline: prodTagline,
+          categorySlug: prodCat,
+          status: prodStatus,
+          targetLaunch: prodLaunch,
+          summary: prodSummary,
+          visualVariant: prodVariant,
+        }),
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Could not create product.');
+        return;
+      }
+      setProdName('');
+      setProdTagline('');
+      setProdSummary('');
+      await refreshAll();
+      notify(`Added "${data.name}" to the KLYRO catalogue.`);
+    } catch {
+      setErrorMsg('Network error while creating product.');
+    } finally {
+      setSubmitting(false);
     }
-    setProdName('');
-    setProdTagline('');
-    setProdSummary('');
-    await onRefresh();
-    notify(`Added "${data.name}" to the KLYRO catalogue.`);
   }
 
   async function handleUpdateProductStatus(id: string, status: DevelopmentStatus) {
-    const res = await fetch(`/api/v1/products/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status }),
-    });
-    if (res.ok) {
-      await onRefresh();
+    if (!adminToken || submitting) return;
+    setErrorMsg(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch(`/api/v1/products/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ status }),
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Could not update product status.');
+        return;
+      }
+      await refreshAll();
       notify('Updated product development status.');
+    } catch {
+      setErrorMsg('Network error while updating product status.');
+    } finally {
+      setSubmitting(false);
     }
   }
 
   async function handleDeleteProduct(id: string) {
-    const res = await fetch(`/api/v1/products/${id}`, { method: 'DELETE' });
-    const data = await res.json();
-    if (!res.ok) {
-      setErrorMsg(data.error || 'Unable to delete product.');
-      return;
+    if (!adminToken || submitting) return;
+    setErrorMsg(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch(`/api/v1/products/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Unable to delete product.');
+        return;
+      }
+      await refreshAll();
+      notify('Removed product from catalogue.');
+    } catch {
+      setErrorMsg('Network error while deleting product.');
+    } finally {
+      setSubmitting(false);
     }
-    await onRefresh();
-    notify('Removed product from catalogue.');
   }
 
   async function handleCreateCategory(e: FormEvent) {
     e.preventDefault();
+    if (!adminToken || submitting) return;
     setErrorMsg(null);
-    const res = await fetch('/api/v1/categories', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: catName,
-        tier: catTier,
-        summary: catSummary,
-        capabilities: catCapabilities
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean),
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      setErrorMsg(data.error || 'Could not create category.');
-      return;
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/v1/categories', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          name: catName,
+          tier: catTier,
+          summary: catSummary,
+          capabilities: catCapabilities
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean),
+        }),
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Could not create category.');
+        return;
+      }
+      setCatName('');
+      setCatSummary('');
+      setCatCapabilities('');
+      await refreshAll();
+      notify(`Created hardware category "${data.name}".`);
+    } catch {
+      setErrorMsg('Network error while creating category.');
+    } finally {
+      setSubmitting(false);
     }
-    setCatName('');
-    setCatSummary('');
-    setCatCapabilities('');
-    await onRefresh();
-    notify(`Created hardware category "${data.name}".`);
   }
 
   async function handleLeadStatusChange(id: string, status: LeadStatus) {
-    const res = await fetch(`/api/v1/enquiries/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status }),
-    });
-    if (res.ok) {
-      await onRefresh();
+    if (!adminToken || submitting) return;
+    setErrorMsg(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch(`/api/v1/enquiries/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ status }),
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Could not update lead status.');
+        return;
+      }
+      await refreshAll();
       notify('Lead status updated.');
+    } catch {
+      setErrorMsg('Network error while updating lead status.');
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -212,51 +530,104 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
     id: string,
     status: 'Pending Confirmation' | 'Scheduled' | 'Completed',
   ) {
-    const res = await fetch(`/api/v1/demos/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status }),
-    });
-    if (res.ok) {
-      await onRefresh();
+    if (!adminToken || submitting) return;
+    setErrorMsg(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch(`/api/v1/demos/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ status }),
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Could not update demo status.');
+        return;
+      }
+      await refreshAll();
       notify('Demo booking status updated.');
+    } catch {
+      setErrorMsg('Network error while updating demo status.');
+    } finally {
+      setSubmitting(false);
     }
   }
 
   async function handleCreateUpdate(e: FormEvent) {
     e.preventDefault();
+    if (!adminToken || submitting) return;
     setErrorMsg(null);
-    const res = await fetch('/api/v1/updates', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        title: updTitle,
-        category: updCat,
-        summary: updSummary,
-        content: updContent,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      setErrorMsg(data.error || 'Failed to publish update.');
-      return;
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/v1/updates', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          title: updTitle,
+          category: updCat,
+          summary: updSummary,
+          content: updContent,
+        }),
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Failed to publish update.');
+        return;
+      }
+      setUpdTitle('');
+      setUpdSummary('');
+      setUpdContent('');
+      await refreshAll();
+      notify(`Published "${data.title}".`);
+    } catch {
+      setErrorMsg('Network error while publishing update.');
+    } finally {
+      setSubmitting(false);
     }
-    setUpdTitle('');
-    setUpdSummary('');
-    setUpdContent('');
-    await onRefresh();
-    notify(`Published "${data.title}".`);
   }
 
   async function handleTicketStatusChange(id: string, status: 'Open' | 'In Review' | 'Resolved') {
-    const res = await fetch(`/api/v1/support/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status }),
-    });
-    if (res.ok) {
-      await onRefresh();
+    if (!adminToken || submitting) return;
+    setErrorMsg(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch(`/api/v1/support/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ status }),
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Could not update ticket status.');
+        return;
+      }
+      await refreshAll();
       notify('Support ticket status updated.');
+    } catch {
+      setErrorMsg('Network error while updating ticket status.');
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -267,13 +638,159 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
     tone: ToneKey;
     icon: typeof Boxes;
   }> = [
-    { id: 'products', label: 'Products', count: store.products.length, tone: 'violet', icon: Boxes },
-    { id: 'categories', label: 'Categories', count: store.categories.length, tone: 'sky', icon: FolderPlus },
-    { id: 'enquiries', label: 'Enquiries & Leads', count: store.enquiries.length, tone: 'coral', icon: Inbox },
-    { id: 'demos', label: 'Demo Bookings', count: store.demos.length, tone: 'amber', icon: CalendarClock },
-    { id: 'updates', label: 'Announcements & Blog', count: store.updates.length, tone: 'magenta', icon: Newspaper },
-    { id: 'tickets', label: 'Support Tickets', count: store.tickets.length, tone: 'mint', icon: LifeBuoy },
+    { id: 'products', label: 'Products', count: activeStore.products.length, tone: 'violet', icon: Boxes },
+    { id: 'categories', label: 'Categories', count: activeStore.categories.length, tone: 'sky', icon: FolderPlus },
+    { id: 'enquiries', label: 'Enquiries & Leads', count: activeStore.enquiries.length, tone: 'coral', icon: Inbox },
+    { id: 'demos', label: 'Demo Bookings', count: activeStore.demos.length, tone: 'amber', icon: CalendarClock },
+    { id: 'updates', label: 'Announcements & Blog', count: activeStore.updates.length, tone: 'magenta', icon: Newspaper },
+    { id: 'tickets', label: 'Support Tickets', count: activeStore.tickets.length, tone: 'mint', icon: LifeBuoy },
   ];
+
+  // Unauthenticated gate: show First-Run Setup or Passcode Login before rendering protected data
+  if (!adminToken) {
+    return (
+      <div className="bg-[#F7F7F5] text-[#111113]">
+        <section className="relative overflow-hidden studio-alabaster-glow py-12 sm:py-16">
+          <AuroraField variant="soft" />
+          <GridCurtain variant="light" />
+          <div className="relative z-10 max-w-md mx-auto px-4 sm:px-6">
+            <div className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] text-[#5B21B6] flex items-center justify-center">
+                  {authMode === 'unclaimed' ? (
+                    <KeyRound className="w-5 h-5" />
+                  ) : (
+                    <Lock className="w-5 h-5" />
+                  )}
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5B21B6]">
+                  {authMode === 'unclaimed' ? 'First-Run Setup' : 'Restricted Access'}
+                </span>
+              </div>
+
+              {authChecking ? (
+                <div className="py-6 text-center text-xs text-[#52525B]">
+                  Checking KLYRO admin security status...
+                </div>
+              ) : authMode === 'unclaimed' ? (
+                <form onSubmit={handleSetupPasscode} className="space-y-4">
+                  <div className="space-y-1.5">
+                    <h1 className="font-display text-xl font-bold text-[#111113]">
+                      Claim Admin Operations Console
+                    </h1>
+                    <p className="text-xs text-[#52525B] leading-relaxed">
+                      Set an administrator passcode to protect KLYRO catalogue updates, customer leads, demo bookings, and support tickets.
+                    </p>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div>
+                      <label htmlFor="admin-setup-pass" className="block text-xs font-medium text-[#111113] mb-1">
+                        New Admin Passcode (min. 8 characters)
+                      </label>
+                      <input
+                        id="admin-setup-pass"
+                        type="password"
+                        required
+                        minLength={8}
+                        value={passcodeInput}
+                        onChange={(e) => setPasscodeInput(e.target.value)}
+                        placeholder="Enter strong passcode"
+                        className={`w-full ${INPUT_CLASS}`}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="admin-setup-confirm" className="block text-xs font-medium text-[#111113] mb-1">
+                        Confirm Passcode
+                      </label>
+                      <input
+                        id="admin-setup-confirm"
+                        type="password"
+                        required
+                        minLength={8}
+                        value={confirmPasscodeInput}
+                        onChange={(e) => setConfirmPasscodeInput(e.target.value)}
+                        placeholder="Re-enter passcode"
+                        className={`w-full ${INPUT_CLASS}`}
+                      />
+                    </div>
+                  </div>
+
+                  {authError && (
+                    <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-700">
+                      {authError}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={authSubmitting}
+                    className="w-full py-2.5 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-semibold cursor-pointer transition-colors disabled:opacity-60"
+                  >
+                    {authSubmitting ? 'Saving Passcode...' : 'Set Passcode & Open Console'}
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleLogin} className="space-y-4">
+                  <div className="space-y-1.5">
+                    <h1 className="font-display text-xl font-bold text-[#111113]">
+                      KLYRO Admin Sign In
+                    </h1>
+                    <p className="text-xs text-[#52525B] leading-relaxed">
+                      Enter your administrator passcode to manage hardware SKUs, customer enquiries, demo bookings, and support tickets.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label htmlFor="admin-login-pass" className="block text-xs font-medium text-[#111113] mb-1">
+                      Administrator Passcode
+                    </label>
+                    <input
+                      id="admin-login-pass"
+                      type="password"
+                      required
+                      value={passcodeInput}
+                      onChange={(e) => setPasscodeInput(e.target.value)}
+                      placeholder="Enter passcode"
+                      className={`w-full ${INPUT_CLASS}`}
+                    />
+                  </div>
+
+                  {authError && (
+                    <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-700">
+                      {authError}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={authSubmitting}
+                    className="w-full py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer transition-colors disabled:opacity-60"
+                  >
+                    {authSubmitting ? 'Verifying...' : 'Sign In to Operations Console'}
+                  </button>
+                </form>
+              )}
+
+              <div className="pt-3 border-t border-[#E2E2DF] flex items-center justify-between text-[11px] text-[#52525B]">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#059669]" />
+                  <span>Session kept in memory only</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/')}
+                  className="text-[#1D4ED8] hover:underline cursor-pointer"
+                >
+                  Return Home
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#F7F7F5] text-[#111113]">
@@ -292,45 +809,55 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                 <span className={SPECTRUM_GRADIENT_TEXT}>Lead Operations Console</span>
               </h1>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/products')}
-              className="px-4 py-2 rounded-xl border border-[#E2E2DF] bg-[#FFFFFF] hover:border-[#6D28D9]/50 text-xs font-medium text-[#111113] whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto transition-colors"
-            >
-              View Public Catalogue →
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => onNavigate('/products')}
+                className="px-4 py-2 rounded-xl border border-[#E2E2DF] bg-[#FFFFFF] hover:border-[#6D28D9]/50 text-xs font-medium text-[#111113] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              >
+                View Public Catalogue →
+              </button>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E2E2DF] bg-[#FFFFFF] hover:border-rose-300 hover:text-rose-700 text-xs font-medium text-[#52525B] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign Out</span>
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <ChartChip
               label="Hardware SKUs"
-              value={`${store.products.length}`}
-              delta={`${store.categories.length} Tracks`}
+              value={`${activeStore.products.length}`}
+              delta={`${activeStore.categories.length} Tracks`}
               tone="violet"
               mode="bars"
-              data={[2, 3, 4, 5, 6, store.products.length]}
+              data={[2, 3, 4, 5, 6, activeStore.products.length]}
             />
             <ChartChip
               label="Enterprise Leads"
-              value={`${store.enquiries.length}`}
+              value={`${activeStore.enquiries.length}`}
               delta="Pipeline"
               tone="coral"
-              data={[1, 2, 2, 3, 4, store.enquiries.length]}
+              data={[1, 2, 2, 3, 4, activeStore.enquiries.length]}
             />
             <ChartChip
               label="NEXUS Demos"
-              value={`${store.demos.length}`}
+              value={`${activeStore.demos.length}`}
               delta="01 Jan 2027"
               tone="amber"
-              data={[1, 1, 2, 2, 3, store.demos.length]}
+              data={[1, 1, 2, 2, 3, activeStore.demos.length]}
             />
             <ChartChip
               label="Support Tickets"
-              value={`${store.tickets.length}`}
+              value={`${activeStore.tickets.length}`}
               delta="99.9% SLA"
               tone="mint"
               mode="bars"
-              data={[3, 2, 2, 1, 2, store.tickets.length]}
+              data={[3, 2, 2, 1, 2, activeStore.tickets.length]}
             />
           </div>
         </div>
@@ -338,13 +865,24 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
       <SpectrumRule />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        {loadingAdminStore && !adminStore && (
+          <div className="mb-4 rounded-xl border border-[#E2E2DF] bg-white px-4 py-3 text-xs text-[#52525B]">
+            Loading operational records...
+          </div>
+        )}
         {feedback && (
-          <div className="mb-4 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-2.5 text-xs font-medium text-[#059669]">
+          <div
+            role="status"
+            className="mb-4 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-2.5 text-xs font-medium text-[#059669]"
+          >
             {feedback}
           </div>
         )}
         {errorMsg && (
-          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
+          <div
+            role="alert"
+            className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700"
+          >
             {errorMsg}
           </div>
         )}
@@ -409,17 +947,19 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                     className={INPUT_CLASS}
                   />
                   <select
+                    aria-label="Product Category"
                     value={prodCat}
                     onChange={(e) => setProdCat(e.target.value)}
                     className={INPUT_CLASS}
                   >
-                    {store.categories.map((c) => (
+                    {activeStore.categories.map((c) => (
                       <option key={c.id} value={c.slug}>
                         {c.name}
                       </option>
                     ))}
                   </select>
                   <select
+                    aria-label="Development Status"
                     value={prodStatus}
                     onChange={(e) => setProdStatus(e.target.value as DevelopmentStatus)}
                     className={INPUT_CLASS}
@@ -447,6 +987,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                     className={INPUT_CLASS}
                   />
                   <select
+                    aria-label="Hardware Visual Style"
                     value={prodVariant}
                     onChange={(e) => setProdVariant(e.target.value as HardwareVisualVariant)}
                     className={INPUT_CLASS}
@@ -474,9 +1015,10 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer transition-colors"
+                  disabled={submitting}
+                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer transition-colors disabled:opacity-60"
                 >
-                  Publish to Catalogue
+                  {submitting ? 'Saving...' : 'Publish to Catalogue'}
                 </button>
               </form>
 
@@ -492,7 +1034,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E2E2DF] text-sm">
-                    {store.products.map((prod) => (
+                    {activeStore.products.map((prod) => (
                       <tr key={prod.id} className="hover:bg-[#F7F7F5]">
                         <td className="py-3 px-4 font-medium text-[#111113] whitespace-nowrap">
                           <button
@@ -518,6 +1060,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                             <StatusIndicator status={prod.status} />
                             <select
                               aria-label={`Change status for ${prod.name}`}
+                              disabled={submitting}
                               value={prod.status}
                               onChange={(e) =>
                                 handleUpdateProductStatus(
@@ -548,8 +1091,9 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                             {prod.slug !== 'klyro-nexus' && (
                               <button
                                 type="button"
+                                disabled={submitting}
                                 onClick={() => handleDeleteProduct(prod.id)}
-                                className="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-500 cursor-pointer"
+                                className="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-500 cursor-pointer disabled:opacity-50"
                                 aria-label={`Delete ${prod.name}`}
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -584,6 +1128,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                     className={INPUT_CLASS}
                   />
                   <select
+                    aria-label="Category Horizon Tier"
                     value={catTier}
                     onChange={(e) => setCatTier(e.target.value as 'initial' | 'future')}
                     className={INPUT_CLASS}
@@ -609,14 +1154,15 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer transition-colors"
+                  disabled={submitting}
+                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer transition-colors disabled:opacity-60"
                 >
-                  Save Category
+                  {submitting ? 'Saving...' : 'Save Category'}
                 </button>
               </form>
 
               <div className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] divide-y divide-[#E2E2DF]">
-                {store.categories.map((cat) => (
+                {activeStore.categories.map((cat) => (
                   <div key={cat.id} className="p-4 flex items-start justify-between gap-4">
                     <div>
                       <div className="font-display text-sm font-semibold text-[#111113]">
@@ -646,7 +1192,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E2E2DF] text-sm">
-                  {store.enquiries.map((enq) => (
+                  {activeStore.enquiries.map((enq) => (
                     <tr key={enq.id} className="hover:bg-[#F7F7F5]">
                       <td className="py-3 px-4">
                         <div className="font-medium text-[#111113]">{enq.organization}</div>
@@ -661,6 +1207,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                       <td className="py-3 px-4">
                         <select
                           aria-label={`Lead status for ${enq.organization}`}
+                          disabled={submitting}
                           value={enq.status}
                           onChange={(e) =>
                             handleLeadStatusChange(enq.id, e.target.value as LeadStatus)
@@ -694,7 +1241,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E2E2DF] text-sm">
-                  {store.demos.map((demo) => (
+                  {activeStore.demos.map((demo) => (
                     <tr key={demo.id} className="hover:bg-[#F7F7F5]">
                       <td className="py-3 px-4">
                         <div className="font-medium text-[#111113]">{demo.organization}</div>
@@ -710,6 +1257,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                       <td className="py-3 px-4">
                         <select
                           aria-label={`Demo status for ${demo.organization}`}
+                          disabled={submitting}
                           value={demo.status}
                           onChange={(e) =>
                             handleDemoStatusChange(
@@ -750,6 +1298,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                     className={INPUT_CLASS}
                   />
                   <select
+                    aria-label="Update Category"
                     value={updCat}
                     onChange={(e) => setUpdCat(e.target.value as typeof updCat)}
                     className={INPUT_CLASS}
@@ -777,14 +1326,15 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer transition-colors"
+                  disabled={submitting}
+                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer transition-colors disabled:opacity-60"
                 >
-                  Publish Update
+                  {submitting ? 'Publishing...' : 'Publish Update'}
                 </button>
               </form>
 
               <div className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] divide-y divide-[#E2E2DF]">
-                {store.updates.map((u) => (
+                {activeStore.updates.map((u) => (
                   <div key={u.id} className="p-4 space-y-1">
                     <div className="text-xs text-[#1D4ED8]">
                       {u.category} ·{' '}
@@ -804,7 +1354,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
 
           {section === 'tickets' && (
             <div className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] divide-y divide-[#E2E2DF]">
-              {store.tickets.map((tkt) => (
+              {activeStore.tickets.map((tkt) => (
                 <div
                   key={tkt.id}
                   className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
@@ -821,6 +1371,7 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
                   </div>
                   <select
                     aria-label={`Ticket status for ${tkt.subject}`}
+                    disabled={submitting}
                     value={tkt.status}
                     onChange={(e) =>
                       handleTicketStatusChange(
@@ -848,17 +1399,22 @@ export function AdminPage({ store, onRefresh, onNavigate }: AdminPageProps) {
           role="dialog"
           aria-modal="true"
           aria-label={`Preview ${previewProduct.name}`}
+          onClick={() => setPreviewProduct(null)}
         >
-          <div className="w-full max-w-lg rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 space-y-5 shadow-2xl">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 space-y-5 shadow-2xl"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-[#E2E2DF]">
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6]">
                 Catalogue Card Preview
               </span>
               <button
+                ref={modalCloseBtnRef}
                 type="button"
                 onClick={() => setPreviewProduct(null)}
                 aria-label="Close preview modal"
-                className="p-1.5 rounded-lg text-[#52525B] hover:bg-[#F7F7F5] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#52525B] hover:bg-[#F7F7F5] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9]"
               >
                 <X className="w-4 h-4" />
               </button>

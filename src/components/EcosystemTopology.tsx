@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Tilt3DCard } from './Tilt3DCard';
 import { GridCurtain, Sparkline } from './Ambient';

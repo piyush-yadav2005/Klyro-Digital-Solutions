@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'motion/react';
 import { CHART_PALETTE_HEX, TONES, type ToneKey } from '../theme/tones';
 
 export type AuroraVariant = 'hero' | 'warm' | 'cool' | 'dark' | 'soft';

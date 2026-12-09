@@ -10,26 +10,41 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   const [dispatchEmail, setDispatchEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribeError, setSubscribeError] = useState<string | null>(null);
 
   async function handleSubscribe(e: FormEvent) {
     e.preventDefault();
-    if (!dispatchEmail.trim()) return;
-    await fetch('/api/v1/enquiries', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        type: 'Product Information',
-        organization: 'Launch Dispatch Subscriber',
-        contactName: 'Newsletter Subscriber',
-        email: dispatchEmail.trim(),
-        industry: 'Corporate Offices',
-        productInterest: 'KLYRO NEXUS',
-        message: 'Subscribed to KLYRO architectural hardware updates from footer.',
-      }),
-    });
-    setSubscribed(true);
-    setDispatchEmail('');
+    if (!dispatchEmail.trim() || submitting) return;
+    setSubscribeError(null);
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/v1/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'Product Information',
+          organization: 'Launch Dispatch Subscriber',
+          contactName: 'Newsletter Subscriber',
+          email: dispatchEmail.trim(),
+          industry: 'Corporate Offices',
+          productInterest: 'KLYRO NEXUS',
+          message: 'Subscribed to KLYRO architectural hardware updates from footer.',
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setSubscribeError(data.error || 'Could not subscribe right now. Please check your email.');
+        return;
+      }
+      setSubscribed(true);
+      setDispatchEmail('');
+    } catch {
+      setSubscribeError('Network error while subscribing. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -61,23 +76,31 @@ export function Footer({ onNavigate }: FooterProps) {
                   Subscribed to KLYRO hardware updates.
                 </div>
               ) : (
-                <div className="flex items-center gap-2">
-                  <input
-                    type="email"
-                    required
-                    value={dispatchEmail}
-                    onChange={(e) => setDispatchEmail(e.target.value)}
-                    placeholder="you@organization.com"
-                    aria-label="Email for KLYRO updates"
-                    className="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl border border-[#27272A] bg-[#1C1C20] text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Subscribe to updates"
-                    className="w-9 h-9 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-                  >
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="email"
+                      required
+                      value={dispatchEmail}
+                      onChange={(e) => setDispatchEmail(e.target.value)}
+                      placeholder="you@organization.com"
+                      aria-label="Email for KLYRO updates"
+                      className="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl border border-[#27272A] bg-[#1C1C20] text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      aria-label="Subscribe to updates"
+                      className="w-9 h-9 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer disabled:opacity-60"
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                  {subscribeError && (
+                    <div role="alert" className="text-[11px] text-rose-400">
+                      {subscribeError}
+                    </div>
+                  )}
                 </div>
               )}
             </form>

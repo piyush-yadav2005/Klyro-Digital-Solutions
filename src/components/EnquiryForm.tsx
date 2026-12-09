@@ -115,14 +115,22 @@ export function EnquiryForm({
       className="rounded-2xl border border-[#E2E2DF] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
     >
       <div>
-        <label className="block text-xs font-medium text-[#111113] mb-2">
+        <span
+          id="enquiry-intent-label"
+          className="block text-xs font-medium text-[#111113] mb-2"
+        >
           Enquiry Intent
-        </label>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        </span>
+        <div
+          role="group"
+          aria-labelledby="enquiry-intent-label"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2"
+        >
           {INTENT_OPTIONS.map((item) => (
             <button
               key={item}
               type="button"
+              aria-pressed={type === item}
               onClick={() => setType(item)}
               className={`px-3 py-2 rounded-xl text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 type === item

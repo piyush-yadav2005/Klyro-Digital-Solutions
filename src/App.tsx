@@ -39,13 +39,20 @@ const ROUTE_TITLES: Record<string, string> = {
   '/team-preview': 'Team Portrait Preview — KLYRO',
 };
 
+function normalizePath(rawPath: string): string {
+  if (!rawPath || rawPath === '/') return '/';
+  const collapsed = rawPath.replace(/\/+$/, '');
+  return collapsed || '/';
+}
+
 function AppShell() {
-  const [currentPath, setCurrentPath] = useState<string>(() => {
-    return window.location.pathname || '/';
-  });
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePath(window.location.pathname),
+  );
   const [store, setStore] = useState<StoreData | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [adminToken, setAdminToken] = useState<string | null>(null);
 
   const fetchStore = useCallback(async () => {
     try {
@@ -69,26 +76,41 @@ function AppShell() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname || '/');
+      setCurrentPath(normalizePath(window.location.pathname));
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash) {
+        window.setTimeout(() => {
+          document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  const isKnownRoute =
+    Boolean(ROUTE_TITLES[currentPath]) ||
+    (currentPath.startsWith('/products/') &&
+      currentPath.slice('/products/'.length).length > 0 &&
+      !currentPath.slice('/products/'.length).includes('/'));
+
   useEffect(() => {
     const title =
       ROUTE_TITLES[currentPath] ||
-      (currentPath.startsWith('/products/')
+      (currentPath.startsWith('/products/') && isKnownRoute
         ? 'Product Specifications — KLYRO'
-        : 'KLYRO — Intelligent Hardware & Connected Technology');
+        : 'Page Not Found — KLYRO');
     document.title = title;
-  }, [currentPath]);
+  }, [currentPath, isKnownRoute]);
 
   function navigate(path: string) {
-    // Supports section deep links such as "/nexus#pricing".
-    const [pathname, hash] = path.split('#');
+    const [rawPathname, hash] = path.split('#');
+    const pathname = normalizePath(rawPathname);
+    const nextUrl = hash ? `${pathname}#${hash}` : pathname;
     if (pathname !== currentPath || (hash && window.location.hash !== `#${hash}`)) {
-      window.history.pushState({}, '', path);
+      window.history.pushState({}, '', nextUrl);
       setCurrentPath(pathname);
     }
     if (hash) {
@@ -132,7 +154,7 @@ function AppShell() {
       );
     }
 
-    if (currentPath === '/' || currentPath === '') {
+    if (currentPath === '/') {
       return (
         <HomePage
           products={store.products}
@@ -159,8 +181,9 @@ function AppShell() {
     }
 
     if (currentPath.startsWith('/products/')) {
-      const slug = currentPath.replace('/products/', '').split('/')[0];
-      const product = store.products.find((p) => p.slug === slug);
+      const rest = currentPath.slice('/products/'.length);
+      const slug = rest.includes('/') ? '' : rest;
+      const product = slug ? store.products.find((p) => p.slug === slug) : undefined;
       return (
         <ProductDetailPage
           product={product}
@@ -213,7 +236,15 @@ function AppShell() {
     }
 
     if (currentPath === '/admin') {
-      return <AdminPage store={store} onRefresh={fetchStore} onNavigate={navigate} />;
+      return (
+        <AdminPage
+          store={store}
+          adminToken={adminToken}
+          onAdminTokenChange={setAdminToken}
+          onRefresh={fetchStore}
+          onNavigate={navigate}
+        />
+      );
     }
 
     if (currentPath === '/team') {
@@ -225,13 +256,33 @@ function AppShell() {
     }
 
     return (
-      <HomePage
-        products={store.products}
-        categories={store.categories}
-        updates={store.updates}
-        onNavigate={navigate}
-        onEnquirySubmitted={fetchStore}
-      />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-24 text-center space-y-5">
+        <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6]">
+          404 · Route Not Found
+        </div>
+        <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111113]">
+          This KLYRO page could not be found
+        </h1>
+        <p className="text-sm text-[#52525B] max-w-md mx-auto">
+          The address <span className="font-mono text-[#111113]">{currentPath}</span> does not match an active platform route.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer transition-colors"
+          >
+            Back to Home
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/products')}
+            className="px-5 py-2.5 rounded-xl border border-[#E2E2DF] bg-white hover:border-[#6D28D9]/50 text-xs font-semibold text-[#111113] cursor-pointer transition-colors"
+          >
+            Explore Products
+          </button>
+        </div>
+      </div>
     );
   }
 

@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, type MouseEvent } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'motion/react';
 import type { DevelopmentStatus, HardwareVisualVariant } from '../types/klyro';
 import { StatusIndicator } from './StatusIndicator';
 

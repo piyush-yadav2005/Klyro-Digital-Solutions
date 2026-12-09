@@ -35,6 +35,7 @@ export function NexusSimulator() {
   const [activeTab, setActiveTab] = useState<'terminal' | 'digital-id' | 'dashboard'>('terminal');
   const [employeeIndex, setEmployeeIndex] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [scanError, setScanError] = useState<string | null>(null);
   const [lastLatency, setLastLatency] = useState<number | null>(142);
   const [records, setRecords] = useState<AttendanceRecord[]>([
     {
@@ -62,7 +63,9 @@ export function NexusSimulator() {
   const currentEmployee = SAMPLE_EMPLOYEES[employeeIndex];
 
   async function handleSimulateScan(action: 'CHECK_IN' | 'CHECK_OUT') {
+    if (submitting) return;
     setSubmitting(true);
+    setScanError(null);
     try {
       const response = await fetch('/api/v1/nexus/checkin', {
         method: 'POST',
@@ -74,7 +77,11 @@ export function NexusSimulator() {
           action,
         }),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setScanError(data.error || 'Terminal sync failed. Please try again.');
+        return;
+      }
       setLastLatency(data.latencyMs ?? 140);
 
       const now = new Date();
@@ -94,6 +101,8 @@ export function NexusSimulator() {
         overtime: action === 'CHECK_OUT' ? '01h 15m' : '00h 00m',
       };
       setRecords((prev) => [newEntry, ...prev.slice(0, 4)]);
+    } catch {
+      setScanError('Unable to reach KLYRO NEXUS terminal endpoint.');
     } finally {
       setSubmitting(false);
     }
@@ -228,6 +237,14 @@ export function NexusSimulator() {
                   Simulate QR Check-Out
                 </button>
               </div>
+              {scanError && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-rose-500/30 bg-rose-950/50 px-3.5 py-2 text-xs text-rose-200"
+                >
+                  {scanError}
+                </div>
+              )}
             </div>
           )}
 
