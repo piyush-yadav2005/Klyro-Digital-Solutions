@@ -64,16 +64,16 @@ const SYSTEM_CAPABILITIES = [
     description: 'Employees can mark attendance quickly using dynamic, encrypted QR codes at any entrance.',
     badge: 'Fast & Contactless',
     icon: QrCode,
-    image: '/src/assets/images/klyro_nexus_terminal_1796651536634.jpg',
-    imageAlt: 'Employee scanning a QR code on a smartphone at a KLYRO NEXUS entrance terminal',
+    image: '/src/assets/images/klyro_nexus_human_1796826168102.jpg',
+    imageAlt: 'Employee scanning a QR pass on a smartphone at a wall-mounted KLYRO NEXUS entrance terminal',
   },
   {
     title: 'Digital Employee ID',
     description: 'Cryptographic digital identification issued directly to employee mobile devices and smart badges.',
     badge: 'Easy Identification',
     icon: IdCard,
-    image: '/src/assets/images/klyro_digital_id_clean_1796652725662.jpg',
-    imageAlt: 'Smartphone displaying a KLYRO Digital Employee ID pass with QR credential',
+    image: '/src/assets/images/klyro_digital_id_single_1796826206007.jpg',
+    imageAlt: 'Person tapping an NFC employee credential card against a smartphone over an office desk',
   },
   {
     title: 'Check-in & Check-out Tracking',
@@ -416,8 +416,8 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
             <div className="flex items-center gap-3">
               <div className="w-28 h-24 sm:w-32 sm:h-24 shrink-0 rounded-xl overflow-hidden border border-[#E2E2DF] bg-[#F7F7F5]">
                 <img
-                  src="/src/assets/images/klyro_bioedge_scanner_1796651536275.jpg"
-                  alt="KLYRO fingerprint and infrared face-recognition access-control terminal"
+                  src="/src/assets/images/klyro_bioedge_human_1796826170759.jpg"
+                  alt="User touching the optical biometric sensor on a wall-mounted KLYRO BioEdge terminal"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
@@ -428,8 +428,8 @@ export function NexusPage({ nexusProduct, onDemoBooked }: NexusPageProps) {
               </div>
               <div className="w-28 h-24 sm:w-32 sm:h-24 shrink-0 rounded-xl overflow-hidden border border-[#E2E2DF] bg-[#F7F7F5]">
                 <img
-                  src="/src/assets/images/klyro_smart_lock_1796651580557.jpg"
-                  alt="KLYRO smart biometric door lock integration unit"
+                  src="/src/assets/images/klyro_security_v2_1796827989361.jpg"
+                  alt="Person unlocking an obsidian biometric smart door lock on an office door"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"

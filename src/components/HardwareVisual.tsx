@@ -27,48 +27,48 @@ const DEFAULT_MODEL_CODES: Record<HardwareVisualVariant, string> = {
 
 const VARIANT_IMAGES: Record<HardwareVisualVariant, { src: string; alt: string }> = {
   'nexus-terminal': {
-    src: '/src/assets/images/klyro_nexus_terminal_1796651536634.jpg',
-    alt: 'KLYRO NEXUS brushed titanium architectural smart-space control console',
+    src: '/src/assets/images/klyro_nexus_human_1796826168102.jpg',
+    alt: 'Employee presenting mobile QR pass to the wall-mounted KLYRO NEXUS smart entrance terminal beside a glass office door',
   },
   'qr-gate': {
-    src: '/src/assets/images/klyro_qr_gate_1796651924985.jpg',
-    alt: 'KLYRO Gate QR-200 anodized aluminum optical QR access terminal',
+    src: '/src/assets/images/klyro_qr_gate_human_1796826169131.jpg',
+    alt: 'Visitor scanning a mobile QR pass over the brushed stainless KLYRO Gate QR-200 speed-gate optical reader',
   },
   'digital-id': {
-    src: '/src/assets/images/klyro_digital_id_clean_1796652725662.jpg',
-    alt: 'KLYRO Identity Core brushed titanium NFC smart credential badge and mobile KLYRO PASS QR display',
+    src: '/src/assets/images/klyro_digital_id_single_1796826206007.jpg',
+    alt: 'Person tapping an unbranded matte NFC credential card against a smartphone over a warm oak office desk',
   },
   'biometric-node': {
-    src: '/src/assets/images/klyro_bioedge_scanner_1796651536275.jpg',
-    alt: 'KLYRO BioEdge S1 architectural wall-mounted optical biometric scanner',
+    src: '/src/assets/images/klyro_bioedge_human_1796826170759.jpg',
+    alt: 'User touching the illuminated optical glass biometric sensor on a slim wall-mounted KLYRO BioEdge S1 corridor unit',
   },
   'gps-tracker': {
-    src: '/src/assets/images/klyro_gps_tracker_1796651538620.jpg',
-    alt: 'KLYRO TransitTrack G4 rugged die-cast magnesium industrial GNSS asset tracker',
+    src: '/src/assets/images/klyro_gps_tracker_human_1796826168252.jpg',
+    alt: 'Technician mounting the compact finned matte-black KLYRO TransitTrack G4 GNSS unit onto an under-dash steel bracket',
   },
   'mobility-beacon': {
-    src: '/src/assets/images/klyro_mobility_beacon_1796652726077.jpg',
-    alt: 'KLYRO Transit Mobility Console and aerodynamic bus GNSS telemetry dome',
+    src: '/src/assets/images/klyro_mobility_v2_1796828013979.jpg',
+    alt: 'Installer plugging an automotive harness connector into a matte-black GNSS hub near a commercial shuttle cab pillar',
   },
   'workplace-hub': {
-    src: '/src/assets/images/klyro_workplace_slate_1796651538330.jpg',
-    alt: 'KLYRO RoomSlate M1 architectural meeting room scheduling display panel',
+    src: '/src/assets/images/klyro_workplace_v2_1796828019257.jpg',
+    alt: 'Employee tapping a slim glass wall room scheduler tablet with green status edge outside a frosted meeting room',
   },
   'classroom-display': {
-    src: '/src/assets/images/klyro_classroom_hub_clean_1796652725555.jpg',
-    alt: 'KLYRO ClassHub E1 flush-mounted smart classroom attendance and timetable console',
+    src: '/src/assets/images/klyro_classroom_v2_1796827988268.jpg',
+    alt: 'Student holding a mobile QR code beside a matte wall-mounted classroom check-in terminal next to an oak lecture door',
   },
   'security-lock': {
-    src: '/src/assets/images/klyro_smart_lock_1796651580557.jpg',
-    alt: 'KLYRO Sentinel Lock X1 matte obsidian biometric architectural smart door lock',
+    src: '/src/assets/images/klyro_security_v2_1796827989361.jpg',
+    alt: 'Person gripping brushed steel handle while unlocking an obsidian biometric smart door lock on a walnut office door',
   },
   'consumer-frame': {
-    src: '/src/assets/images/klyro_consumer_slate_1796651926705.jpg',
-    alt: 'KLYRO DeskSlate C1 machined titanium desktop companion display with rotary dial',
+    src: '/src/assets/images/klyro_consumer_v2_1796828016524.jpg',
+    alt: 'Hand turning the brushed aluminum rotary dial on an angled smart desk companion display next to a coffee mug',
   },
   'iot-sensor': {
-    src: '/src/assets/images/klyro_iot_gateway_1796651538003.jpg',
-    alt: 'KLYRO GridNode M4 industrial extruded aluminum DIN-rail edge IoT gateway',
+    src: '/src/assets/images/klyro_iot_v2_1796828017483.jpg',
+    alt: 'Technician plugging a blue Cat6 patch cable into an aluminum dual-antenna DIN-rail IoT gateway inside a steel control cabinet',
   },
 };
 
