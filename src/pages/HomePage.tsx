@@ -156,6 +156,7 @@ export function HomePage({
   const [showFutureEcosystem, setShowFutureEcosystem] = useState(true);
   const [activeIndustrySlug, setActiveIndustrySlug] = useState(INDUSTRIES_DATA[0].slug);
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
+  const [bvgLogoFailed, setBvgLogoFailed] = useState(false);
 
   const countdown = useCountdownTo2027();
 
@@ -181,7 +182,7 @@ export function HomePage({
   return (
     <div className="bg-[#F7F7F5] text-[#111113]">
       {/* Section 1: Architectural Alabaster Hero */}
-      <section className="relative overflow-hidden studio-alabaster-glow pt-14 sm:pt-20 pb-16">
+      <section className="relative overflow-hidden studio-alabaster-glow pt-10 sm:pt-14 pb-12">
         <AuroraField variant="hero" />
         <GridCurtain variant="light" />
         <div className="pointer-events-none opacity-40">
@@ -196,9 +197,30 @@ export function HomePage({
               transition={{ duration: 0.55, ease: KLYRO_EASE }}
               className="lg:col-span-6 space-y-6"
             >
-              <div className="pt-3 border-t border-black/10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#5B21B6] font-medium">
-                <span className="w-2 h-2 rounded-full bg-[#6D28D9]" aria-hidden="true" />
-                <span>A Belvo Ventures Group Venture</span>
+              <div className="pt-3 border-t border-black/10 flex items-center gap-3.5">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-[#090610] border border-[#27272A] shrink-0 flex items-center justify-center shadow-xs">
+                  {bvgLogoFailed ? (
+                    <span className="font-display text-xs font-extrabold tracking-[0.18em] text-white">
+                      BVG
+                    </span>
+                  ) : (
+                    <img
+                      src="/assets/aistudio/image_756f9620.png"
+                      alt="Belvo Ventures Group (BVG) logo"
+                      referrerPolicy="no-referrer"
+                      onError={() => setBvgLogoFailed(true)}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                </div>
+                <div className="min-w-0 space-y-0.5">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B21B6] font-semibold">
+                    A Venture by Belvo Ventures Group (BVG)
+                  </div>
+                  <div className="text-xs text-[#52525B]">
+                    Independent KLYRO hardware brand backed by BVG
+                  </div>
+                </div>
               </div>
 
               <h1 className="font-display text-[clamp(2.35rem,4.1vw,3.85rem)] font-extrabold tracking-[-0.04em] text-[#111113] leading-[0.98]">
@@ -209,7 +231,7 @@ export function HomePage({
               </h1>
 
               <p className="text-base sm:text-lg text-[#52525B] leading-relaxed max-w-xl">
-                Intelligent hardware and connected technology solutions for businesses, institutions, industries, and everyday life.
+                KLYRO is an independent hardware technology venture by Belvo Ventures Group (BVG)—building intelligent hardware and connected systems for businesses, institutions, industries, and everyday life.
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
@@ -262,32 +284,28 @@ export function HomePage({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.28, ease: KLYRO_EASE }}
-            className="mt-16 pt-6 border-t border-[#E2E2DF] flex flex-wrap items-center justify-between gap-6"
+            className="mt-10 pt-5 border-t border-[#E2E2DF] flex flex-wrap items-center justify-between gap-4"
           >
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#52525B]">
-              Engineered Inside Belvo Ventures Group (BVG)
-            </span>
-            <div className="flex flex-wrap items-center gap-6 sm:gap-10 font-display text-xs sm:text-sm font-semibold tracking-wider text-[#52525B]">
-              <span className="inline-flex items-center gap-1.5 text-[#111113]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#6D28D9]" aria-hidden="true" />
-                BELVO VENTURES
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" aria-hidden="true" />
-                KLYRO NEXUS
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C026D3]" aria-hidden="true" />
-                KLYRO LABS
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" aria-hidden="true" />
-                KLYRO FUTURE
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#0369A1]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" aria-hidden="true" />
-                7+ INDUSTRIES
-              </span>
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#52525B]">
+              <span className="font-semibold text-[#111113]">Belvo Ventures Group (BVG)</span>
+              <span aria-hidden="true">·</span>
+              <span>Parent Venture for KLYRO Hardware</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-display text-xs sm:text-sm font-semibold tracking-wider text-[#52525B]">
+              <span className="text-[#111113]">KLYRO NEXUS</span>
+              <span aria-hidden="true" className="text-[#A1A1AA]">·</span>
+              <span>KLYRO LABS</span>
+              <span aria-hidden="true" className="text-[#A1A1AA]">·</span>
+              <span>KLYRO FUTURE</span>
+              <span aria-hidden="true" className="text-[#A1A1AA]">·</span>
+              <button
+                type="button"
+                onClick={() => onNavigate('/about')}
+                className="inline-flex items-center gap-1 text-[#5B21B6] hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap"
+              >
+                <span>About KLYRO &amp; BVG</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
             </div>
           </motion.div>
         </div>
@@ -1058,6 +1076,47 @@ export function HomePage({
               );
             })}
           </RevealStagger>
+
+          {/* Belvo Ventures Group (BVG) Institutional Venture Endorsement Band */}
+          <div className="relative overflow-hidden rounded-2xl bg-[#121215] border border-[#27272A] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[2px] spectrum-rule" />
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-[#090610] border border-white/15 shrink-0 flex items-center justify-center">
+                {bvgLogoFailed ? (
+                  <span className="font-display text-lg font-extrabold tracking-[0.18em] text-white">
+                    BVG
+                  </span>
+                ) : (
+                  <img
+                    src="/assets/aistudio/image_756f9620.png"
+                    alt="Belvo Ventures Group (BVG) brand emblem"
+                    referrerPolicy="no-referrer"
+                    onError={() => setBvgLogoFailed(true)}
+                    className="w-full h-full object-cover"
+                  />
+                )}
+              </div>
+              <div className="space-y-2 max-w-2xl">
+                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C4B5FD]">
+                  Parent Organization · Belvo Ventures Group (BVG)
+                </div>
+                <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-white">
+                  KLYRO is a venture by Belvo Ventures Group (BVG).
+                </h3>
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  KLYRO operates with an independent product identity and architectural design system, supported by Belvo Ventures Group&apos;s venture infrastructure, Mumbai HQ operations, and multi-sector enterprise network.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/about')}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-[#111113] hover:bg-zinc-100 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
+            >
+              <span>Explore KLYRO &amp; BVG</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </RevealSection>
 
