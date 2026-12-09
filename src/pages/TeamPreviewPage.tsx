@@ -12,7 +12,7 @@ const BATCH_1_PORTRAITS = [
     name: 'Rachna Reddy',
     role: 'Product Developer',
     department: '04 · Product Development & Intelligence',
-    src: '/src/assets/images/team_rachna_reddy_real_1796756963997.jpg',
+    src: '/src/assets/images/team_rachna_reddy_realphoto_1796824351368.jpg',
     filename: 'rachna-reddy-klyro.jpg',
   },
   {

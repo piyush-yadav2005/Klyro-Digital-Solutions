@@ -109,7 +109,7 @@ const TEAM_HIERARCHY: TeamTier[] = [
         name: 'Rachna Reddy',
         role: 'Product Developer',
         initials: 'RR',
-        photo: '/src/assets/images/team_rachna_reddy_real_1796756963997.jpg',
+        photo: '/src/assets/images/team_rachna_reddy_realphoto_1796824351368.jpg',
       },
       {
         name: 'Supriya Kilari',
